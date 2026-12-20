@@ -137,6 +137,62 @@ body.home{margin:0;font:17px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Se
 @media(max-width:1100px){.home .site-header nav{gap:14px 20px}.home .hero-grid{gap:46px}.home .wrap,.home .site-header{padding-left:30px;padding-right:30px}.home .hero{padding:68px 0}.home .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.home .site-header{padding-top:16px;padding-bottom:16px}.home .wordmark{flex-basis:100%;font-size:17px}.home .wordmark img{width:38px;height:38px}.home .site-header nav{gap:10px 16px}.home .header-link{font-size:13px}.home .language{padding:3px 8px}.home .hero{padding:46px 0 40px}.home .hero-grid,.home .research-list,.home .theory-grid,.home .archive-grid,.home .current ul,.home .cards{grid-template-columns:1fr;gap:18px}.home .hero h1{font-size:clamp(2.9rem,9vw,4.2rem);margin-bottom:18px}.home:lang(zh) h1{font-size:clamp(3.1rem,11vw,4.4rem)}.home .research-figure>a{padding:5px}.home .research-figure img{max-height:350px}.home .current-work{padding:28px 0}.home .current li{padding-left:14px}.home .section{padding:46px 0}.home .wrap,.home .site-header{padding-left:22px;padding-right:22px}.home .theory-grid{gap:0}.home .theory-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px}.home .evidence-row{grid-template-columns:1fr;gap:10px;padding:22px 0}.home .research-item{padding:22px 0}.home .subtitle{font-size:21px}.home .topic{padding:22px 0}.home .cards{gap:0}.home .intro{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Editorial visual system: spacious typography, centered research introduction,
+   large-scale primary evidence, and neutral surfaces. */
+:root{--ink:#192125;--muted:#515d62;--paper:#ffffff;--line:#dce1e3;--accent:#14676d;--panel:#f4f5f6;--dark:#111a1e;--gold:#cfab75}
+body.home{background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.home h1,.home h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;font-weight:700;letter-spacing:-.055em}
+.home:lang(zh) h1{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-weight:750;letter-spacing:-.035em}
+.home h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.12;letter-spacing:-.045em}
+.home .site-header{background:#fff;border-bottom:1px solid #e9ebed;padding-top:15px;padding-bottom:15px}
+.home .site-header nav{max-width:1260px;gap:22px}.home .wordmark{font-size:16px;letter-spacing:-.02em}.home .wordmark img{width:36px;height:36px}.home .wordmark small{font-size:11px;color:#677276}
+.home .header-link{font-size:13px;font-weight:500;color:#2c3639}.home .language{border:0;border-left:1px solid #dce1e3;padding:6px 0 6px 15px;color:var(--accent)}
+.home .wrap{max-width:1260px}
+.home .hero{background:#fafbfb;border-bottom:0;color:var(--ink);padding:72px 0 0}
+.home .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px;text-align:center}
+.home .hero-grid>div{max-width:980px;margin:0 auto}
+.home .hero h1{font-size:clamp(3.4rem,6.2vw,6.4rem);line-height:1.05;letter-spacing:-.065em;color:#162125;margin:0 0 22px}
+.home:lang(zh) .hero h1{font-size:clamp(3.5rem,7.4vw,6.8rem);letter-spacing:-.045em}
+.home .subtitle{font-size:clamp(1.35rem,2.8vw,2.05rem);line-height:1.35;font-weight:550;letter-spacing:-.02em;color:#344d53;margin:0 auto 19px;max-width:900px}
+.home .intro{font-size:17px;color:#536368;line-height:1.72;margin:0 auto 17px;max-width:820px}
+.home .author{color:#637478;font-size:13px;letter-spacing:.01em;margin:0 0 13px}
+.home .hero-links{justify-content:center;gap:12px 28px;font-size:16px}
+.home .hero-links a,.home .hero-links a:first-child{color:var(--accent);background:none;border:0;padding:6px 0;font-weight:600}
+.home .hero-links a:first-child{background:#17656c;color:white;padding:9px 20px;border-radius:24px}
+.home .research-figure{width:100%;max-width:1120px;margin:0 auto;background:#111a1e;padding:26px 40px 23px;border-radius:24px 24px 0 0}
+.home .research-figure>a{border:0;padding:0;margin:auto;max-width:820px;box-shadow:none;background:#000}
+.home .research-figure img{max-height:420px;object-fit:contain;width:100%}
+.home .research-figure figcaption{text-align:left;color:#c0ced0;margin:12px auto 0;max-width:820px;font-size:13px}
+.home .research-figure figcaption a{color:#d4ba8e}
+.home .current-work{background:#111a1e;color:#e8efef;border:0;padding:36px 0 42px}
+.home .current h2{color:#aebfc1;font-size:15px;margin:0 0 19px}.home .current li{border-left:1px solid #59676a;padding-left:20px}
+.home .current li a{color:#f4f8f8;font-size:19px}.home .current li span{color:#b9c8c9;font-size:14px}
+.home .section{padding:92px 0;background:white;border-bottom:0}
+.home .section.alt{background:#f4f5f6}
+.home .section .lead{max-width:940px;font-size:17px;color:#506065}
+.home .research-list{gap:18px 26px}
+.home .research-item{padding:36px 32px;background:#f5f6f7;border-top:0;border-radius:16px}
+.home .research-item h3{font-size:25px;line-height:1.3;letter-spacing:-.03em}
+.home .research-item p{font-size:16px;color:#54636a}
+.home .theory-grid{border:0;background:transparent;gap:18px}
+.home .theory-step{border:0;background:#fff;border-radius:16px;padding:30px 27px}
+.home .theory-step h3{font-size:24px;letter-spacing:-.035em}
+.home #engineering{background:#fff}
+.home #engineering .theory-step{background:#f4f5f6}
+.home .evidence-list{border-top:1px solid #cbd4d7}.home .evidence-row{padding:32px 0;border-color:#dbe2e4}.home .evidence-row h3{font-size:22px}
+.home .scope{background:#e8edef;border-color:#7a9095}
+.home .cards{gap:18px 18px}
+.home .topic{background:#f5f6f7;border:0;padding:29px 27px;border-radius:16px;gap:13px;min-height:242px}
+.home .topic h3{font:650 26px/1.2 system-ui,-apple-system,"Noto Sans SC",sans-serif;letter-spacing:-.035em}
+.home .topic .section-role{color:#38666a}.home .topic p{color:#526066}
+.home .topic .topic-links{font-size:13px}
+.home .btn{border-radius:24px;border-color:#b5c5c7;color:var(--accent)}
+.home #publications{background:#f4f5f6}
+.home .archive-card{border-color:#cfd8da}.home .citation{background:white;border-color:#7d9598}
+.home .site-footer{background:#192528;color:#c7d1d3}
+@media(max-width:1100px){.home .site-header nav{gap:13px 18px}.home .hero{padding-top:60px}.home .hero-grid{gap:35px}.home .research-figure{padding:22px 24px}.home .hero h1{font-size:clamp(3rem,6.5vw,5.5rem)}}
+@media(max-width:760px){.home .site-header{padding-top:13px;padding-bottom:13px}.home .site-header nav{gap:9px 14px}.home .header-link{font-size:12px}.home .wordmark{font-size:16px}.home .hero{padding-top:44px}.home .hero .wrap{padding-left:17px;padding-right:17px}.home .hero-grid{gap:24px}.home .hero h1{font-size:clamp(2.55rem,9.6vw,4rem);margin-bottom:15px;letter-spacing:-.055em}.home:lang(zh) .hero h1{font-size:clamp(3rem,12vw,4.8rem)}.home .subtitle{font-size:20px;line-height:1.4;margin-bottom:16px}.home .intro{font-size:15px;line-height:1.75;text-align:left}.home .author{font-size:12px}.home .hero-links{gap:8px 15px;font-size:13px}.home .hero-links a:first-child{padding:7px 13px}.home .research-figure{border-radius:15px 15px 0 0;padding:13px 12px 18px}.home .research-figure img{max-height:280px}.home .research-figure figcaption{font-size:11px}.home .current-work{padding:27px 0 30px}.home .current li a{font-size:17px}.home .section{padding:58px 0}.home h2{font-size:clamp(2rem,8vw,2.8rem)}.home .research-item{padding:24px 20px}.home .research-item h3{font-size:22px}.home .theory-grid,.home .cards{gap:14px}.home .theory-step{padding:24px 20px}.home .topic{padding:24px 20px;min-height:0}.home .evidence-row{padding:22px 0}}
 """
 def home_page(zh):
     lang='zh-CN' if zh else 'en'
@@ -231,7 +287,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v5.css')}"></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v6.css')}"></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#research">{T('Research','研究方向')}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a></nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('Self-Manifestation Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('The research investigates what structural and dynamical conditions are necessary for a system to generate an observer within itself and establish its own reality. Instead of treating the observer as a pre-existing subject, Self-Manifestation Theory seeks to formalize its generation, using sedimentation-field dynamics and explicit construction and determination criteria. The engineering objective is to construct a self-manifestation field and investigate whether the proposed conditions can be realized.','本研究追问：一个系统需要具备怎样的结构和动力条件，才能在自身内部生成观者并成立其现实？自显论不预设观者，而是从生成条件出发，以沉积场动力学展开形式论证，并研究可构造、可计算及可判定的条件。工程目标是构造自显场，检验所提出的条件能否实现。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="research-figure"><a href="{doc('07-engineering/field-concretization/00-master-map')}"><img src="{url('images/zh/fig11.jpg' if zh else 'images/en/fig10.jpg')}" alt="{T('Schematic of sedimentation-field ontological structure','沉积场本体结构示意图')}" width="1133" height="896"></a><figcaption>{T('Sedimentation-field ontological structure (schematic v0.4).','沉积场本体结构示意图（v0.4）。')} <a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Source: Field-Concretization Group Form, master map, §2.1','原图出处：场具化组式总图 §2.1')}</a></figcaption></figure></div></section>
 <section class="current-work"><div class="wrap current"><h2>{T('Current documented research','已公开的研究工作')}</h2><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Model-internal results, not a determination of self-manifestation in a real system.','模型内检验，不作为现实系统的自显性判定。')}</span></li></ul></div></section>
@@ -253,6 +309,7 @@ def home_page(zh):
 with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=list(pool.map(build,((n,p) for n,p in sources.items() if n != "README.md")))
 (OUT/"research-v4.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v5.css").write_text(HOME_CSS, encoding="utf-8")
+(OUT/"research-v6.css").write_text(HOME_CSS, encoding="utf-8")
 pages.extend([home_page(False),home_page(True)])
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:

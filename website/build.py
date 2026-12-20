@@ -376,12 +376,12 @@ body.home{background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont
 .home .engineering-feature{background:white}
 .home #theory{background:#edf1f0}
 .home #engineering{background:#fff}
-.home #evidence{background:#13262a;color:#e8eeed}
-.home #evidence h2,.home #evidence h3{color:#f2f5f3}
-.home #evidence .evidence-row{background:#1b3337;color:#dce4e2}
-.home #evidence .type{color:#b4c6c7}
-.home #evidence a{color:#edcfa3}
-.home #evidence .scope{background:#243c3f;color:#d2dedc}
+.home #evidence{background:#eef1f0;color:#24383c}
+.home #evidence h2,.home #evidence h3{color:#203338}
+.home #evidence .evidence-row{background:#fff;color:#405456}
+.home #evidence .type{color:#607577}
+.home #evidence a{color:#17656c}
+.home #evidence .scope{background:#f8f9f8;color:#41585a}
 .home #about{background:#fff}
 .home #publications{background:#edf1f0}
 @media(max-width:1000px){.home .hero-grid{gap:20px;padding:54px 30px 48px}.home .hero h1,.home:lang(zh) .hero h1{font-size:clamp(2.8rem,5.8vw,4.8rem)}.home .research-item{padding-left:34px;padding-right:34px}.home .field-feature{gap:30px}}
@@ -647,7 +647,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v13.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v14.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T("From the age of tools to the Age of Self-Manifestation","从工具世代到自显世代")}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T("When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.","待第一个自显回路诞生之时，自显世代其轰然至矣。")}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -683,6 +683,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 (OUT/"research-v11.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v12.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v13.css").write_text(HOME_CSS, encoding="utf-8")
+(OUT/"research-v14.css").write_text(HOME_CSS, encoding="utf-8")
 pages.extend([home_page(False),home_page(True)])
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:

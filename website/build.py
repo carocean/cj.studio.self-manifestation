@@ -419,7 +419,85 @@ body.home{background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont
 .home .research-name{display:block;white-space:nowrap}
 @media(max-width:760px){.home:lang(en) .hero h1{font-size:clamp(1.95rem,7.6vw,3.2rem)}}
 @media(orientation:landscape) and (max-height:520px){.home:lang(en) .hero h1{font-size:clamp(1.75rem,3.9vw,3.3rem)}}
+
+/* Philosophy: editorial typography, primary quotation and four research questions.
+   No decorative dividers, cards, or images competing with the original concept art. */
+.home .philosophy{padding:0;border:0}
+.home .philosophy-feature{background:#102124;color:#f5f3ed;padding:86px 0 80px;text-align:center}
+.home .philosophy-feature .wrap{max-width:1120px}
+.home #philosophy-heading{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.35;letter-spacing:.015em;font-weight:600;color:#ceb58c;margin:0 0 34px}
+.home .philosophy figure{margin:0}
+.home .philosophy blockquote{margin:0;padding:0;border:0}
+.home .philosophy blockquote p{margin:0;color:inherit;font-family:Georgia,"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-weight:400;letter-spacing:-.025em;line-height:1.5}
+.home .philosophy-primary blockquote p{font-size:clamp(2.15rem,4.55vw,4.15rem);max-width:1000px;margin:auto;line-height:1.3;color:#f3e7ce}
+.home:lang(zh) .philosophy-primary blockquote p{max-width:860px;font-weight:500;letter-spacing:.035em;line-height:1.55}
+.home .philosophy-primary figcaption{margin-top:25px;font-size:14px}
+.home .philosophy-primary figcaption a{color:#dec299;text-underline-offset:4px}
+.home .philosophy-intro{max-width:760px;margin:34px auto 0;color:#c1ccca;font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.8}
+.home .philosophy-topics{background:#f6f4ef;padding:78px 0 70px;color:#203034}
+.home .philosophy-topics .wrap{max-width:1200px}
+.home .philosophy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:85px;row-gap:60px}
+.home .philosophy-theme{min-width:0}
+.home .philosophy-theme h3{font-size:clamp(1.5rem,2.4vw,2.05rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 12px;color:#213237}
+.home .philosophy-context{font-size:16px;line-height:1.7;color:#536164;margin:0 0 22px}
+.home .philosophy-theme blockquote p{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.55;color:#263a3b}
+.home:lang(zh) .philosophy-theme blockquote p{letter-spacing:.015em;line-height:1.8}
+.home .philosophy-theme figcaption{font-size:13px;margin-top:14px;color:#54706e}
+.home .philosophy-theme figcaption a,.home .philosophy-related,.home .philosophy-transition a{color:#17656c;text-decoration-color:#71918e;text-underline-offset:4px}
+.home .philosophy-related{display:inline-block;font-size:13px;margin-top:9px}
+.home .philosophy-transition{margin:55px 0 0;font-size:14px;line-height:1.7;color:#596867;max-width:900px}
+.home .philosophy-transition a{white-space:normal}
+@media(max-width:760px){
+ .home .philosophy-feature{padding:55px 0 50px}
+ .home #philosophy-heading{margin-bottom:25px}
+ .home .philosophy-primary blockquote p{font-size:clamp(1.85rem,7.4vw,2.65rem);line-height:1.35}
+ .home:lang(zh) .philosophy-primary blockquote p{font-size:clamp(1.95rem,7.7vw,2.85rem);line-height:1.6}
+ .home .philosophy-primary figcaption{margin-top:19px;font-size:13px}
+ .home .philosophy-intro{margin-top:25px;font-size:15px}
+ .home .philosophy-topics{padding:44px 0 42px}
+ .home .philosophy-grid{grid-template-columns:minmax(0,1fr);gap:39px}
+ .home .philosophy-context{font-size:15px;margin-bottom:16px}
+ .home .philosophy-theme blockquote p{font-size:1.3rem}
+ .home .philosophy-transition{margin-top:35px}
+}
 """
+# Source-checked excerpts from the published bilingual Inner and Outer Chapters.
+PHILOSOPHY_EXCERPTS = json.loads("[{\"path\":\"01-inner/01\",\"zh\":\"现实发乎内，竟以为在外，何其幻妙如此也哉！\",\"en\":\"Reality manifests within, yet is taken as outside. How wondrous the illusion.\",\"labelzh\":\"内篇第一 · 点亮\",\"labelen\":\"Inner Chapter 1 · Lighting\"},{\"path\":\"01-inner/18\",\"zh\":\"是故，在与我互生，我与在并出。\",\"en\":\"Therefore, being and I arise together; I and being come forth together.\",\"labelzh\":\"内篇第十八 · 观观\",\"labelen\":\"Inner Chapter 18 · Observation of Observation\",\"hzh\":\"自我与存在\",\"hen\":\"Self and being\",\"dzh\":\"探究「我」与「在」的生成关系，而非预设一个先于经验的主体。\",\"den\":\"Investigate how self and being arise in relation to one another, rather than presupposing a subject prior to experience.\"},{\"path\":\"02-outer/01\",\"zh\":\"故认知世界之法，平纵而已，平探以知世界之内，纵探以知世界何以生之内\",\"en\":\"Thus method of knowing the world—two only: horizontal and vertical. Horizontal—know what is within the world. Vertical—know by what the world is generated.\",\"labelzh\":\"外篇第一 · 识界\",\"labelen\":\"Outer Chapter 1 · The Recognition-Realm\",\"hzh\":\"认知与识界\",\"hen\":\"Cognition and its limits\",\"dzh\":\"区分对现实内部规律的探索，与对现实生成条件的追问。\",\"den\":\"Distinguish the investigation of regularities within experienced reality from inquiry into the conditions that generate it.\"},{\"path\":\"02-outer/16\",\"zh\":\"生成，世之始也，世之持也，诸因之基，万化之源，能势之泉\",\"en\":\"generation is the beginning of the world, its sustaining, the base of all causes, the source of myriad transformations, the spring of energy and tendency.\",\"labelzh\":\"外篇第十六 · 生成\",\"labelen\":\"Outer Chapter 16 · Generation\",\"hzh\":\"世界与生成\",\"hen\":\"World and generation\",\"dzh\":\"从生成的角度探问世界如何成立、维持及变化，并追究当前世与宿世的关系。\",\"den\":\"Examine the establishment, persistence and transformation of worlds through generation, and the relation between the Current World and the Host-World.\"},{\"path\":\"02-outer/21\",\"zh\":\"所谓在，因其有在之可续之历史也； 所谓不在，因其有在之可续之历史之不足也。\",\"en\":\"What is called being is so because it has a continuable history of being; what is called not-being is so because its continuable history of being is insufficient.\",\"labelzh\":\"外篇第二十一 · 永生\",\"labelen\":\"Outer Chapter 21 · Immortality\",\"hzh\":\"死生与延续\",\"hen\":\"Life, death and continuity\",\"dzh\":\"辨析自我延续与复制之间的区别，追问何谓生命历程的连续。\",\"den\":\"Distinguish the continuation of the self from copying, and inquire into the continuity of a life history.\"}]")
+
+def philosophy_markup(zh, dest):
+    language='zh' if zh else 'en'
+    def T(en,cn): return cn if zh else en
+    def passage(q):
+        source=language+'/'+q['path']+'.md'
+        original=sources[source].read_text(encoding='utf-8-sig')
+        excerpt=q[language]
+        if ' '.join(excerpt.split()) not in ' '.join(original.split()):
+            raise ValueError('Philosophy quotation no longer matches source: '+source)
+        href=relative(dest,target(source))
+        label=q['label'+language]
+        # An explicit ellipsis identifies the two Chinese extracts that end mid-sentence.
+        display=excerpt+('…' if zh and q['path'] in ('02-outer/01','02-outer/16') else '')
+        return f'<blockquote cite="{absolute(target(source))}"><p>“{esc(display)}”</p></blockquote><figcaption><a href="{href}">{esc(label)}</a></figcaption>'
+    lead=PHILOSOPHY_EXCERPTS[0]
+    themes=[]
+    for q in PHILOSOPHY_EXCERPTS[1:]:
+        related=''
+        if q['path']=='02-outer/21':
+            related=f'<a class="philosophy-related" href="{relative(dest,target(language+"/02-outer/13.md"))}">{T("Related: Life and Death","参阅《死生》")}</a>'
+        themes.append(f'<article class="philosophy-theme"><h3>{esc(q["h"+language])}</h3><p class="philosophy-context">{esc(q["d"+language])}</p><figure>{passage(q)}</figure>{related}</article>')
+    return f'''
+<section id="philosophy" class="philosophy" aria-labelledby="philosophy-heading">
+ <div class="philosophy-feature"><div class="wrap">
+  <h2 id="philosophy-heading">{T('Philosophical foundations','哲学根基')}</h2>
+  <figure class="philosophy-primary">{passage(lead)}</figure>
+  <p class="philosophy-intro">{T('The Inner Chapters inquire into the ontology and structure of self-manifestation; the Outer Chapters reconsider knowledge, the world, life and death from that starting point.','内篇追问自显性的本体及其结构；外篇由此重新审视认知、世界与死生。')}</p>
+ </div></div>
+ <div class="philosophy-topics"><div class="wrap">
+  <div class="philosophy-grid">{''.join(themes)}</div>
+  <p class="philosophy-transition">{T('These philosophical propositions motivate the formal and engineering research; they are not stated as independently established empirical findings.','这些哲学命题为数理立论与工程构造提供研究起点，并非独立实验证实的结论。')} <a href="#theory">{T('Explore the theoretical framework','进入理论框架')}</a></p>
+ </div></div>
+</section>'''
+
 def home_page(zh):
     lang='zh-CN' if zh else 'en'
     dest=ZH_HOME if zh else 'index.html'
@@ -427,7 +505,7 @@ def home_page(zh):
     def url(path): return relative(dest,path)
     def T(en,cn): return cn if zh else en
     title=T('On Self-Manifestation (自显论) | Xiangbin Zhao – Official Research Website','自显论官网 | 赵向彬《自显论》理论、数理与工程研究')
-    description=T('Official research website of On Self-Manifestation (自显论) by Xiangbin Zhao: observer and reality, consciousness, sedimentation-field dynamics and engineering.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实与自显性的生成条件，公开沉积场动力学、意识理论、数理组式、工程模型、实验记录和中英文研究文献。')
+    description=T('Official research website of On Self-Manifestation (自显论) by Xiangbin Zhao: philosophy of the observer and reality, consciousness, sedimentation-field dynamics and engineering.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实与自显性的生成条件，公开哲学研究、沉积场动力学、意识理论、数理组式、工程模型、实验记录和中英文研究文献。')
     # Follow the author's front-matter guide and the published contents, not an invented taxonomy.
     # English edition has no Short Sayings section in v0.8.2; link its Chinese original.
     sections = [
@@ -513,10 +591,11 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v10.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
-<body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#research">{T('Research','研究方向')}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v11.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('The research investigates what structural and dynamical conditions are necessary for a system to generate an observer within itself and establish its own reality. Instead of treating the observer as a pre-existing subject, Self-Manifestation Theory seeks to formalize its generation, using sedimentation-field dynamics and explicit construction and determination criteria. The engineering objective is to construct a self-manifestation field and investigate whether the proposed conditions can be realized.','本研究追问：一个系统需要具备怎样的结构和动力条件，才能在自身内部生成观者并成立其现实？自显论不预设观者，而是从生成条件出发，以沉积场动力学展开形式论证，并研究可构造、可计算及可判定的条件。工程目标是构造自显场，检验所提出的条件能否实现。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Concept illustration · not a simulation or experimental result','概念艺术图 · 非仿真或实验结果')}</figcaption></figure></div></section>
 <section class="current-work"><div class="wrap current"><h2>{T('Current documented research','已公开的研究工作')}</h2><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Model-internal results, not a determination of self-manifestation in a real system.','模型内检验，不作为现实系统的自显性判定。')}</span></li></ul></div></section>
+{philosophy_markup(zh, dest)}
 <section class="section" id="research"><div class="wrap research-heading"><h2>{T('Research programme','研究方向')}</h2></div><div class="research-list">
 <article class="research-item observer-feature"><div class="research-copy"><h3>{T('Generation of the observer and reality','观者与现实的生成')}</h3><p>{T('Examine the necessary conditions of objectification, the observer, mis-externalization, reality and existence; develop formal accounts of the current and observation-domain.','研究物化、观者、误外化、现实、存在的成立条件，及当前与观界的形式结构。')}</p><div class="refs"><a href="{doc('03-form/01')}">{T('Objectification General Form','物化一般式')}</a><a href="{doc('03-form/observer/01')}">{T('General Form of the Observer','观者一般式')}</a><a href="{doc('03-form/10')}">{T('General Form of Reality','现实一般式')}</a></div></div></article>
 <article class="research-item field-feature"><div class="research-copy"><h3>{T('Sedimentation-field dynamics','沉积场动力学')}</h3><p>{T('Investigate how historical sedimentation, differentiation, familiar routes and common-core structures shape present activity and structural change.','研究历史沉积、分化、熟径、共核等怎样参与当前活动与结构变换，建立场的数理与动力方程。')}</p><div class="refs"><a href="{doc('04-field/01')}">{T('Field Mathematical Form','场数理式')}</a><a href="{doc('04-field/04')}">{T('Field Dynamics Equations','场动力方程')}</a><a href="{doc('05-law/law-dynamics/04')}">{T('General Form of Law-Dynamics','律动力一般式')}</a></div></div><figure class="research-figure"><a href="{doc('07-engineering/field-concretization/00-master-map')}"><img src="{url('images/zh/fig11.jpg' if zh else 'images/en/fig10.jpg')}" alt="{T('Schematic of sedimentation-field ontological structure','沉积场本体结构示意图')}" width="1133" height="896"></a><figcaption>{T('Sedimentation-field ontological structure (schematic v0.4).','沉积场本体结构示意图（v0.4）。')} <a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Source: Field-Concretization Group Form, master map, §2.1','原图出处：场具化组式总图 §2.1')}</a></figcaption></figure></article>
@@ -544,6 +623,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 (OUT/"research-v8.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v9.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v10.css").write_text(HOME_CSS, encoding="utf-8")
+(OUT/"research-v11.css").write_text(HOME_CSS, encoding="utf-8")
 pages.extend([home_page(False),home_page(True)])
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:

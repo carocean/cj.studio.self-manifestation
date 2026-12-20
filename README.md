@@ -6,6 +6,14 @@
 
 ![logo](images/logo.png)
 
+## 自显论官网 · Official Research Website
+
+- [自显论研究门户（中文）](https://carocean.github.io/zh/)
+- [On Self-Manifestation — Official Research Website (English)](https://carocean.github.io/)
+
+官网汇集赵向彬《自显论》的理论、数理与工程研究、双语全文及学术资源。
+The research website brings together Xiangbin Zhao’s theoretical, formal and engineering research, bilingual texts, and scholarly resources.
+
 ## 阅读 · Read
 
 - [中文版目录](zh/README.md)

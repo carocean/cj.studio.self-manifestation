@@ -2,7 +2,7 @@
 """Build the public reading edition from the unchanged bilingual Markdown source."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import html, json, os, posixpath, re, shutil, subprocess, sys
+import base64, html, json, os, posixpath, re, shutil, subprocess, sys
 from urllib.parse import urlsplit, urlunsplit, quote, unquote
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 
@@ -58,6 +58,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 for p in (ROOT/'images').rglob('*'):
     if p.is_file() and not any(x.startswith('.') for x in p.relative_to(ROOT).parts):
         d=OUT/p.relative_to(ROOT);d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,d)
+# The concept art is a website asset, not part of the research corpus.
+art_src=ROOT/'website/assets/observer-field.webp.b64'
+art_dst=OUT/'images/website/observer-field.webp'
+art_dst.parent.mkdir(parents=True,exist_ok=True)
+art_dst.write_bytes(base64.b64decode(art_src.read_text(encoding='ascii'),validate=True))
 (OUT/'style.css').write_text(CSS,encoding='utf-8')
 (OUT/'.nojekyll').touch()
 
@@ -235,6 +240,130 @@ body.home{background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont
  .home .scope{padding:19px 20px}
  .home .archive-grid{gap:16px}
 }
+
+/* Scale the original diagram by both available width and viewport height.
+   The backdrop may be wide, but the graphic must remain a bounded focal point. */
+.home .research-figure{
+  background:#f1f3f3;
+  padding:44px 24px 36px;
+}
+.home .research-figure>a{
+  width:min(100%,620px,85vh);
+  width:min(100%,620px,85svh);
+  max-width:none;
+  margin:0 auto;
+  border:0;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+}
+.home .research-figure img{
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  display:block;
+}
+.home .research-figure figcaption{
+  max-width:700px;
+  margin:16px auto 0;
+  color:#536367;
+  text-align:center;
+  font-size:13px;
+  line-height:1.6;
+}
+.home .research-figure figcaption a{color:var(--accent)}
+.home .current-work{background:#fff}
+@media(max-width:760px){
+  .home .research-figure{padding:30px 22px 26px}
+  .home .research-figure>a{width:min(100%,620px,85vh);width:min(100%,620px,85svh);border-radius:8px}
+  .home .research-figure figcaption{margin:14px auto 0;max-width:100%;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .home .research-figure{padding:18px 24px 20px}
+  .home .research-figure>a{width:min(100%,620px,78vh);width:min(100%,620px,78svh)}
+  .home .research-figure figcaption{margin:10px auto 0;font-size:12px;line-height:1.45}
+}
+
+/* Research narrative: concept art is clearly illustrative; original evidence
+   remains alongside the scientific topic it actually documents. */
+.home .hero{background:#080b0c;color:#f7f9f8;padding:0}
+.home .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);align-items:center;gap:0;max-width:1360px;text-align:left;padding:70px 40px 58px}
+.home .hero-grid>div{margin:0;max-width:720px;position:relative;z-index:1}
+.home .hero h1,.home:lang(zh) .hero h1{font-size:clamp(3rem,5.8vw,5.9rem);line-height:1.05;font-weight:700;letter-spacing:-.045em;color:#f7f8f6;margin:0 0 20px}
+.home .hero .subtitle{font-size:clamp(1.3rem,2.25vw,1.85rem);font-weight:550;color:#e6c590;line-height:1.4;margin:0 0 19px}
+.home .hero .intro{font-size:16px;line-height:1.8;color:#c4cccb;margin:0 0 20px;max-width:66ch;text-align:left}
+.home .hero .author{color:#a4b1b1;margin:0 0 18px}
+.home .hero-links{justify-content:flex-start;gap:12px 21px}
+.home .hero-links a,.home .hero-links a:first-child{color:#d8e8e5}
+.home .hero-links a:first-child{background:#e3c894;color:#182125}
+.home .concept-figure{width:100%;min-width:0;max-width:1050px;margin:0 auto;position:relative}
+.home .concept-figure img{width:100%;height:auto;display:block;mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 94%,transparent 100%)}
+.home .concept-figure figcaption{font-size:12px;color:#a1adac;text-align:right;margin:5px 8px 0;line-height:1.55}
+.home .current-work{background:#f1f4f3;padding:48px 0 50px}
+.home .current li a{font-size:19px}
+.home #research{padding:0;background:white}
+.home .research-heading{padding-top:74px;padding-bottom:26px}
+.home #research .research-heading h2{margin-bottom:0;color:#273b3e;font-size:clamp(1.75rem,2.8vw,2.65rem)}
+.home .research-list{display:block}
+.home .research-item{display:block;background:white;padding:62px max(40px,calc((100% - 1180px)/2)) 76px;border-radius:0;border:0;text-align:center}
+.home .research-copy{max-width:900px;margin:auto;min-width:0}
+.home .research-item h3{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.12;font-weight:700;letter-spacing:-.045em;margin:0 0 23px}
+.home .research-item p{font-size:clamp(1.02rem,1.6vw,1.25rem);color:#4e6064;line-height:1.65;margin:0 auto 24px;max-width:720px}
+.home .research-item .refs{font-size:15px;justify-content:center;gap:10px 24px}
+.home .research-item .refs a{font-weight:600;color:var(--accent)}
+.home .field-feature{background:#edf1f0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;text-align:left}
+.home .field-feature .research-copy{margin:0}
+.home .field-feature .research-copy p{margin:0 0 24px}
+.home .field-feature .refs{justify-content:flex-start}
+.home .research-figure{background:transparent;padding:0;margin:0;min-width:0}
+.home .research-figure>a{width:min(100%,620px,85vh);width:min(100%,620px,85svh);margin:auto;border-radius:10px;overflow:visible;background:#000}
+.home .research-figure img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px}
+.home .research-figure figcaption{text-align:center;font-size:12px;margin:12px auto 0}
+.home .manifest-feature{background:#13262a;color:#eef4f3}
+.home .manifest-feature h3{color:#f5f7f4}
+.home .manifest-feature p{color:#c6d4d4}
+.home .manifest-feature .refs a{color:#efd2a1}
+.home .engineering-feature{background:white}
+.home #theory{background:#edf1f0}
+.home #engineering{background:#fff}
+.home #evidence{background:#13262a;color:#e8eeed}
+.home #evidence h2,.home #evidence h3{color:#f2f5f3}
+.home #evidence .evidence-row{background:#1b3337;color:#dce4e2}
+.home #evidence .type{color:#b4c6c7}
+.home #evidence a{color:#edcfa3}
+.home #evidence .scope{background:#243c3f;color:#d2dedc}
+.home #about{background:#fff}
+.home #publications{background:#edf1f0}
+@media(max-width:1000px){.home .hero-grid{gap:20px;padding:54px 30px 48px}.home .hero h1,.home:lang(zh) .hero h1{font-size:clamp(2.8rem,5.8vw,4.8rem)}.home .research-item{padding-left:34px;padding-right:34px}.home .field-feature{gap:30px}}
+@media(max-width:760px){
+ .home .hero .wrap{padding:44px 22px 27px}
+ .home .hero-grid{grid-template-columns:1fr;gap:24px;text-align:center}
+ .home .hero h1,.home:lang(zh) .hero h1{font-size:clamp(2.8rem,10vw,4.4rem);margin-bottom:18px}
+ .home .hero .subtitle{font-size:20px;margin-bottom:17px}
+ .home .hero .intro{font-size:15px;line-height:1.75;text-align:left}
+ .home .hero-links{justify-content:center;gap:10px 15px}
+ .home .concept-figure{max-width:550px}
+ .home .concept-figure img{mask-image:none;-webkit-mask-image:none}
+ .home .concept-figure figcaption{text-align:center;font-size:11px}
+ .home .research-heading{padding-top:46px;padding-bottom:12px}
+ .home .research-item{padding:45px 22px 52px}
+ .home .research-item h3{font-size:clamp(2rem,8.7vw,3rem);margin-bottom:16px}
+ .home .research-item p{font-size:16px;margin-bottom:19px}
+ .home .research-item .refs{gap:9px 15px;font-size:14px}
+ .home .field-feature{grid-template-columns:1fr;gap:28px;text-align:center}
+ .home .field-feature .refs{justify-content:center}
+ .home .research-figure figcaption{margin-top:12px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .home .hero-grid{grid-template-columns:1fr 1fr;padding:30px 22px 28px;gap:16px;text-align:left}
+ .home .hero h1,.home:lang(zh) .hero h1{font-size:clamp(2.3rem,5.5vw,3.6rem)}
+ .home .hero .subtitle{font-size:18px}
+ .home .hero-links{justify-content:flex-start}
+ .home .hero .intro{font-size:14px}
+ .home .research-figure>a{width:min(100%,620px,78vh);width:min(100%,620px,78svh)}
+ .home .research-item{padding-top:34px;padding-bottom:40px}
+}
 """
 def home_page(zh):
     lang='zh-CN' if zh else 'en'
@@ -329,16 +458,16 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v7.css')}"></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v8.css')}"></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#research">{T('Research','研究方向')}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a></nav></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('Self-Manifestation Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('The research investigates what structural and dynamical conditions are necessary for a system to generate an observer within itself and establish its own reality. Instead of treating the observer as a pre-existing subject, Self-Manifestation Theory seeks to formalize its generation, using sedimentation-field dynamics and explicit construction and determination criteria. The engineering objective is to construct a self-manifestation field and investigate whether the proposed conditions can be realized.','本研究追问：一个系统需要具备怎样的结构和动力条件，才能在自身内部生成观者并成立其现实？自显论不预设观者，而是从生成条件出发，以沉积场动力学展开形式论证，并研究可构造、可计算及可判定的条件。工程目标是构造自显场，检验所提出的条件能否实现。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div><figure class="research-figure"><a href="{doc('07-engineering/field-concretization/00-master-map')}"><img src="{url('images/zh/fig11.jpg' if zh else 'images/en/fig10.jpg')}" alt="{T('Schematic of sedimentation-field ontological structure','沉积场本体结构示意图')}" width="1133" height="896"></a><figcaption>{T('Sedimentation-field ontological structure (schematic v0.4).','沉积场本体结构示意图（v0.4）。')} <a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Source: Field-Concretization Group Form, master map, §2.1','原图出处：场具化组式总图 §2.1')}</a></figcaption></figure></section>
+<main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('Self-Manifestation Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('The research investigates what structural and dynamical conditions are necessary for a system to generate an observer within itself and establish its own reality. Instead of treating the observer as a pre-existing subject, Self-Manifestation Theory seeks to formalize its generation, using sedimentation-field dynamics and explicit construction and determination criteria. The engineering objective is to construct a self-manifestation field and investigate whether the proposed conditions can be realized.','本研究追问：一个系统需要具备怎样的结构和动力条件，才能在自身内部生成观者并成立其现实？自显论不预设观者，而是从生成条件出发，以沉积场动力学展开形式论证，并研究可构造、可计算及可判定的条件。工程目标是构造自显场，检验所提出的条件能否实现。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Concept illustration · not a simulation or experimental result','概念艺术图 · 非仿真或实验结果')}</figcaption></figure></div></section>
 <section class="current-work"><div class="wrap current"><h2>{T('Current documented research','已公开的研究工作')}</h2><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Model-internal results, not a determination of self-manifestation in a real system.','模型内检验，不作为现实系统的自显性判定。')}</span></li></ul></div></section>
-<section class="section" id="research"><div class="wrap"><h2>{T('Research programme','研究方向')}</h2><div class="research-list">
-<article class="research-item"><h3>{T('Generation of the observer and reality','观者与现实的生成')}</h3><p>{T('Examine the necessary conditions of objectification, the observer, mis-externalization, reality and existence; develop formal accounts of the current and observation-domain.','研究物化、观者、误外化、现实、存在的成立条件，及当前与观界的形式结构。')}</p><div class="refs"><a href="{doc('03-form/01')}">{T('Objectification General Form','物化一般式')}</a><a href="{doc('03-form/observer/01')}">{T('General Form of the Observer','观者一般式')}</a><a href="{doc('03-form/10')}">{T('General Form of Reality','现实一般式')}</a></div></article>
-<article class="research-item"><h3>{T('Sedimentation-field dynamics','沉积场动力学')}</h3><p>{T('Investigate how historical sedimentation, differentiation, familiar routes and common-core structures shape present activity and structural change.','研究历史沉积、分化、熟径、共核等怎样参与当前活动与结构变换，建立场的数理与动力方程。')}</p><div class="refs"><a href="{doc('04-field/01')}">{T('Field Mathematical Form','场数理式')}</a><a href="{doc('04-field/04')}">{T('Field Dynamics Equations','场动力方程')}</a><a href="{doc('05-law/law-dynamics/04')}">{T('General Form of Law-Dynamics','律动力一般式')}</a></div></article>
-<article class="research-item"><h3>{T('Manifestness and its determination','显性的成立与判定')}</h3><p>{T('Specify the Mute-Manifest distinction, phase transitions, reachability, grading and determination; examine what model observables can and cannot establish.','研究喑显之区分、喑显相变、可达性、分级与判定，并区分模型所能排除或证成的范围。')}</p><div class="refs"><a href="{doc('03-form/mute-manifest/01')}">{T('Mute-Manifest General Form','喑显一般式')}</a><a href="{doc('03-form/mute-manifest/03')}">{T('Phase-Transition Form','喑显相变式')}</a><a href="{doc('03-form/mute-manifest/08')}">{T('Determination Form','喑显判定式')}</a></div></article>
-<article class="research-item"><h3>{T('Field construction and engineering','造场与工程构造')}</h3><p>{T('Formalize the computational substrate, field concretization and field induction, including rewriting and gating mechanisms, as foundations for the proposed micro-core.','研究计算基底、场具化、势引、起势及调宿与调谐机制，为构造自显场微核提供工程理论基础。')}</p><div class="refs"><a href="{doc('07-engineering/computation/00-master-map')}">{T('Computation Group','计算组式')}</a><a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Field Concretization','场具化组式')}</a><a href="#engineering">{T('Engineering programme','工程研究')}</a></div></article>
-</div></div></section>
+<section class="section" id="research"><div class="wrap research-heading"><h2>{T('Research programme','研究方向')}</h2></div><div class="research-list">
+<article class="research-item observer-feature"><div class="research-copy"><h3>{T('Generation of the observer and reality','观者与现实的生成')}</h3><p>{T('Examine the necessary conditions of objectification, the observer, mis-externalization, reality and existence; develop formal accounts of the current and observation-domain.','研究物化、观者、误外化、现实、存在的成立条件，及当前与观界的形式结构。')}</p><div class="refs"><a href="{doc('03-form/01')}">{T('Objectification General Form','物化一般式')}</a><a href="{doc('03-form/observer/01')}">{T('General Form of the Observer','观者一般式')}</a><a href="{doc('03-form/10')}">{T('General Form of Reality','现实一般式')}</a></div></div></article>
+<article class="research-item field-feature"><div class="research-copy"><h3>{T('Sedimentation-field dynamics','沉积场动力学')}</h3><p>{T('Investigate how historical sedimentation, differentiation, familiar routes and common-core structures shape present activity and structural change.','研究历史沉积、分化、熟径、共核等怎样参与当前活动与结构变换，建立场的数理与动力方程。')}</p><div class="refs"><a href="{doc('04-field/01')}">{T('Field Mathematical Form','场数理式')}</a><a href="{doc('04-field/04')}">{T('Field Dynamics Equations','场动力方程')}</a><a href="{doc('05-law/law-dynamics/04')}">{T('General Form of Law-Dynamics','律动力一般式')}</a></div></div><figure class="research-figure"><a href="{doc('07-engineering/field-concretization/00-master-map')}"><img src="{url('images/zh/fig11.jpg' if zh else 'images/en/fig10.jpg')}" alt="{T('Schematic of sedimentation-field ontological structure','沉积场本体结构示意图')}" width="1133" height="896"></a><figcaption>{T('Sedimentation-field ontological structure (schematic v0.4).','沉积场本体结构示意图（v0.4）。')} <a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Source: Field-Concretization Group Form, master map, §2.1','原图出处：场具化组式总图 §2.1')}</a></figcaption></figure></article>
+<article class="research-item manifest-feature"><div class="research-copy"><h3>{T('Manifestness and its determination','显性的成立与判定')}</h3><p>{T('Specify the Mute-Manifest distinction, phase transitions, reachability, grading and determination; examine what model observables can and cannot establish.','研究喑显之区分、喑显相变、可达性、分级与判定，并区分模型所能排除或证成的范围。')}</p><div class="refs"><a href="{doc('03-form/mute-manifest/01')}">{T('Mute-Manifest General Form','喑显一般式')}</a><a href="{doc('03-form/mute-manifest/03')}">{T('Phase-Transition Form','喑显相变式')}</a><a href="{doc('03-form/mute-manifest/08')}">{T('Determination Form','喑显判定式')}</a></div></div></article>
+<article class="research-item engineering-feature"><div class="research-copy"><h3>{T('Field construction and engineering','造场与工程构造')}</h3><p>{T('Formalize the computational substrate, field concretization and field induction, including rewriting and gating mechanisms, as foundations for the proposed micro-core.','研究计算基底、场具化、势引、起势及调宿与调谐机制，为构造自显场微核提供工程理论基础。')}</p><div class="refs"><a href="{doc('07-engineering/computation/00-master-map')}">{T('Computation Group','计算组式')}</a><a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Field Concretization','场具化组式')}</a><a href="#engineering">{T('Engineering programme','工程研究')}</a></div></div></article>
+</div></section>
 <section class="section alt" id="theory"><div class="wrap"><h2>{T('Theoretical framework','理论框架')}</h2><p class="lead">{T('The book proposes a derivation from objectification to the observer and mis-externalization. Each step is subject to the conditions, scope and argument in its source text.','理论以物化、观者、误外化为推导主线。每一步的成立条件、适用域与论证强度，以对应式文为准。')}</p><div class="theory-grid"><article class="theory-step"><h3>{T('Objectification','物化')}</h3><p>{T('The formation of stable structures from continuous input under historical and resource constraints.','在历史与资源约束下，从持续输入中形成稳定结构。')}</p><a href="{doc('03-form/01')}">{T('Formal argument','物化一般式')}</a></article><article class="theory-step"><h3>{T('Observer','观者')}</h3><p>{T('The establishment of a unique current among multiple possibilities, without positing a pre-existing subject.','不预设主体，研究怎样在多个可能中成立唯一的当前占据。')}</p><a href="{doc('03-form/observer/01')}">{T('Formal argument','观者一般式')}</a></article><article class="theory-step"><h3>{T('Mis-Externalization','误外化')}</h3><p>{T('Externality as an attribution under source indeterminacy.','来源不可唯一确定时的外在归属。')}</p><a href="{doc('03-form/07')}">{T('Formal argument','误外化一般式')}</a></article></div><div class="actions"><a class="btn" href="{doc('04-field/01')}">{T('Mathematical foundation: sedimentation fields','数理基础：沉积场')}</a><a class="btn" href="{doc('08-canon/01')}">{T('Formal specification and proof standards','式规范总成与证明规范')}</a></div></div></section>
 <section class="section" id="engineering"><div class="wrap"><h2>{T('Engineering research','工程研究')}</h2><p class="lead">{T('The published engineering corpus develops three foundational groups of formal specifications. The next research objective is a minimal self-manifestation-field micro-core; this is a construction programme, not a claim of completed self-manifestation.','公开工篇建立了造场的三套基础组式。后续研究目标是自显场微核及自显回路；这是构造研究目标，并非宣称已经实现自显性。')}</p><div class="evidence-list"><article class="evidence-row"><div><h3><a href="{doc('07-engineering/computation/00-master-map')}">{T('Computation Group Form','计算组式')}</a></h3><span class="type">{T('Formal computational foundation','计算形式基础')}</span></div><p>{T('Formalize computation and the conditions under which processes can be represented and evaluated.','建立可计算的形式基础及运行条件。')}</p></article><article class="evidence-row"><div><h3><a href="{doc('07-engineering/field-concretization/00-master-map')}">{T('Field-Concretization Group Form','场具化组式')}</a></h3><span class="type">{T('Substrate and construction','宿载与构造')}</span></div><p>{T('Investigate the conditions under which a sedimentation field is concretized on a declared substrate.','研究沉积场在申报宿载上的具化条件与构造。')}</p></article><article class="evidence-row"><div><h3><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form','势引组式')}</a></h3><span class="type">{T('Field formation and control','造场及调控')}</span></div><p>{T('Study field induction, initial tendency formation, rewriting and gating; the published group includes determination, reachability and explicit constructions.','研究势引、起势、调宿与调谐；组式包含判定、可达与显式构造。')}</p></article></div></div></section>
 <section class="section alt" id="evidence"><div class="wrap"><h2>{T('Models, evidence and methods','模型、实验记录与方法')}</h2><div class="evidence-list"><article class="evidence-row"><div><h3>{T('Field-Induction resources','势引组式资源')}</h3><div class="type">{T('Computational evidence · v1.0','计算证据 · v1.0')}</div></div><div><p>{T('The resource chapter collects 77 items (40 source-code items and 37 test results), with the models, code, hashes and instructions for recomputation used by the group.','资源篇集中收录77项资源（40项源码、37项测试结果），包括模型、源代码、哈希与复算方法。')}</p><a href="{doc('07-engineering/field-induction/28')}">{T('Inspect source code and results','查看源码与测试结果')}</a></div></article><article class="evidence-row"><div><h3>{T('Mute-Manifest toy-model experiment','喑显玩具模型实测')}</h3><div class="type">{T('Model test record · v1.0.1','模型检验记录 · v1.0.1')}</div></div><div><p>{T('A finite-state toy model examines the computability of three-valued determination, exclusion of substitute conditions and execution of a construction procedure.','有限状态玩具模型检验三值判定的可计算性、伪替代物排除及构造程序的可执行性。')}</p><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Read experimental record','查看实测记录')}</a></div></article><article class="evidence-row"><div><h3>{T('Formal proof and review','形式论证与审查')}</h3><div class="type">{T('Methodology · Canon Chapters','方法论 · 法篇')}</div></div><div><p>{T('The Canon Chapters specify the proposition, proof direction, scope, proof organization and review of formal arguments.','法篇规定待证命题、证明方向、适用域、论证组织与审查要求。')}</p><a href="{doc('08-canon/01')}">{T('General Specification of Forms','式规范总成')}</a></div></article></div><p class="scope">{T('Evidence boundary: the records above are authored formal arguments and computational/model tests. They are not independent empirical verification of first-person experience or proof that a physical system has acquired self-manifestation.','证据边界：上述公开记录属于作者的形式论证和计算／模型检验，不等于独立实验证实第一人称经验，也不等于证明物理系统已获得自显性。')}</p></div></section>
@@ -353,6 +482,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 (OUT/"research-v5.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v6.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v7.css").write_text(HOME_CSS, encoding="utf-8")
+(OUT/"research-v8.css").write_text(HOME_CSS, encoding="utf-8")
 pages.extend([home_page(False),home_page(True)])
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:

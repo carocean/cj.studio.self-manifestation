@@ -827,6 +827,51 @@ def publish_topics(zh):
 pages.extend([home_page(False),home_page(True)])
 pages.extend(publish_topics(False))
 pages.extend(publish_topics(True))
+# A single, unobtrusive back-to-top control on every generated page.
+TOP_CSS = """
+.back-to-top{position:fixed;z-index:80;right:24px;bottom:24px;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:44px;height:44px;padding:0;border:1px solid rgba(91,108,111,.22);border-radius:50%;background:rgba(246,248,248,.94);color:#344346;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease;-webkit-tap-highlight-color:transparent}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.back-to-top svg{display:block;width:22px;height:22px}
+.back-to-top:focus-visible{outline:2px solid #ae8c5a;outline-offset:3px}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){.back-to-top{background:rgba(246,248,248,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+@media(hover:hover){.back-to-top:hover{background:#fff;color:#182729}}
+@media(max-width:600px){.back-to-top{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+@media print{.back-to-top{display:none!important}}
+"""
+TOP_JS = """
+(() => {
+  const button = document.querySelector('[data-back-to-top]');
+  if (!button) return;
+  let pending = false;
+  function update() {
+    button.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+    pending = false;
+  }
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('pageshow', schedule);
+  button.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+  update();
+})();
+"""
+(OUT/'back-to-top-v1.css').write_text(TOP_CSS,encoding='utf-8')
+(OUT/'back-to-top-v1.js').write_text(TOP_JS,encoding='utf-8')
+for dest in dict.fromkeys(pages):
+    p=OUT/dest
+    page=p.read_text(encoding='utf-8')
+    zh=dest.startswith('zh/')
+    label='返回顶部' if zh else 'Back to top'
+    assets=f'<link rel="stylesheet" href="{relative(dest,"back-to-top-v1.css")}"><script defer src="{relative(dest,"back-to-top-v1.js")}"></script>'
+    button=f'<button type="button" class="back-to-top" data-back-to-top aria-label="{label}" title="{label}"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>'
+    assert page.count('</head>') == page.count('</body>') == 1
+    page=page.replace('</head>',assets+'</head>',1).replace('</body>',button+'</body>',1)
+    p.write_text(page,encoding='utf-8')
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:
     entry=SubElement(root,'{'+ns+'}url'); SubElement(entry,'{'+ns+'}loc').text=absolute(p)

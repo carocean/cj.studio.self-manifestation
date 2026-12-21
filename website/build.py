@@ -736,6 +736,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 NEWS_PROGRESS = {
     'news-2026-12-20-cjm3': {
         'version': 'v1.7', 'observation': 70,
+        'tree_done': [('Manifestation and object formation','显化与成物'),('Cross-modal object formation','跨维成物'),('Learned auditory–visual alignment','视听对齐的养成')],
         'public_done': ('Tuning and minimal subfields; manifestation, object formation, cross-modal object formation and learned auditory–visual alignment.', '调谐、各子场最简组织；显化、成物、跨维成物及视听对齐的养成。'),
         'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
         'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
@@ -746,6 +747,7 @@ NEWS_PROGRESS = {
     },
     'news-2026-12-20-cjm3-v111': {
         'version': 'v1.11', 'observation': 80,
+        'tree_done': [('Sensory circuits','感知回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Inner observation','内观回路')],
         'public_done': ('Tuning, minimal subfields, sensory circuits, intra-modal and cross-modal content alignment, inner observation and observation-domain growth.', '调谐、各子场最简组织、感知回路、维内与维间内容对齐、内观及观界生长。'),
         'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
         'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
@@ -776,6 +778,23 @@ NEWS_PROGRESS_CSS = """
 .home .news-progress tr.current th,.home .news-progress tr.current td{background:#e0eeeb}
 .home .news-progress .progress-detail{display:block;margin:0 0 8px;color:#254b4e}\n.home .news-progress .progress-detail:last-child{margin-bottom:0}\n.home .news-progress .progress-detail strong{font-weight:650}
 .home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
+.home .news-progress .tree-legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.83rem;color:#50666a;margin:12px 0 26px}
+.home .news-progress .tree-legend span{display:inline-flex;align-items:center;gap:7px}
+.home .news-progress .tree-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px;margin-right:8px;vertical-align:1px}
+.home .news-progress .tree-dot.status-done{background:#278263}
+.home .news-progress .tree-dot.status-active{background:#c39230}
+.home .news-progress .tree-dot.status-planned{background:#f6f7f7;border:1px solid #879998;box-sizing:border-box}
+.home .news-progress .progress-tree,.home .news-progress .tree-tasks{list-style:none;padding:0;margin:0}
+.home .news-progress .tree-stage{margin:0 0 20px;padding:0}
+.home .news-progress .tree-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-weight:700;font-size:1rem}
+.home .news-progress .tree-heading>span:last-child{font-weight:600;font-size:.8rem}
+.home .news-progress .tree-tasks{border-left:1px solid #cbd8d5;margin:8px 0 0 5px;padding-left:16px}
+.home .news-progress .tree-tasks li{position:relative;display:flex;align-items:baseline;gap:0;margin:0;padding:5px 0;font-size:.94rem;line-height:1.55}
+.home .news-progress .tree-tasks li:before{content:"";position:absolute;top:1.05em;left:-16px;width:10px;height:1px;background:#cbd8d5}
+.home .news-progress .tree-summary{margin-top:24px;padding-top:16px;display:grid;gap:7px;color:#20363a;font-size:.9rem}
+.home .news-progress .tree-summary .progress-stage{margin:12px 0 0}
+.home .news-progress .tree-summary .progress-track{margin:0}
+.home .news-progress .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:480px){.home .news-progress{padding:14px;margin:30px 0;border-radius:16px}.home .news-progress table{font-size:.82rem}.home .news-progress th,.home .news-progress td{padding:9px 5px}.home .news-progress .progress-stage{font-size:.84rem}}
 """
 (OUT/'news-progress-v1.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
@@ -785,27 +804,29 @@ def news_progress_markup(article_id, zh):
     def T(en,cn): return cn if zh else en
     def pair(p): return T(*p)
     percent=data['observation']
-    status={'done':T('Complete','已完成'),'active':T('In progress','进行中'),'planned':T('Planned','计划中')}
-    # Public summaries belong to the dated snapshot, not a mutable global status.
-    completed=pair(data['public_done'])
-    current=pair(data['public_active'])
-    next_step=pair(data['public_next'])
-    sections=[
-        ('done',T('Engineering theory','工程理论基础'),T('Computation, Field-Concretization and Field-Induction groups of forms.','计算组式、场具化组式、势引组式。'),'',''),
-        ('done',T('Field substrate','自显场基质'),T('Neural-field computation, neural dynamics and organizational growth.','神经场计算引擎、神经场动力与组织生长机制。'),'',''),
-        ('active',T('Micro-core','自显场微核'),completed,current,next_step),
-        ('planned',T('Field growth','自显场生长'),'', '',T('Scaling the field, completing subfields and observation-domain, and developing higher cognitive abilities.','自显场规模化、各子场完整化、观界完整化与高阶认知能力生长。')),
-        ('planned',T('Superhuman','超人'),'', '',T('Introduce the Lawworker; maintain and upgrade the field; coordinate the observer and Lawworker.','引入律工，自显场的维护与升级，观者与律工协同。')),
+    status={'done':T('Complete','已成'),'active':T('In progress','研发中'),'planned':T('Planned','计划中')}
+    # Each dated record has its own observation-domain snapshot.
+    done_items=[
+        T('Minimal field','最简场'),T('Minimal subfield organizations','各子场最简组织'),T('Tuning','调谐'),
     ]
-    def row_detail(done,active,planned):
-        parts=[]
-        for label,value in [(T('Completed','已成'),done),(T('In progress','正在研发'),active),(T('Next steps','后续计划'),planned)]:
-            if value: parts.append(f'<span class="progress-detail"><strong>{esc(label)}：</strong>{esc(value)}</span>')
-        return ''.join(parts)
-    table_rows=''.join(f'<tr class="{("current" if k=="active" else "")}"><th scope="row">{esc(name)}</th><td class="status-{k}">{esc(status[k])}</td><td>{row_detail(done,active,planned)}</td></tr>' for k,name,done,active,planned in sections)
+    done_items += [pair(item) for item in data['tree_done']]
+    def tasks(k,items): return [(k,item) for item in items]
+    sections=[
+        ('done',T('Engineering theory','工程理论基础'),tasks('done',[T('Computation group of forms','计算组式'),T('Field-Concretization group of forms','场具化组式'),T('Field-Induction group of forms','势引组式')])),
+        ('done',T('Field substrate','自显场基质'),tasks('done',[T('Neural-field computation engine','神经场计算引擎'),T('Neural-field dynamics','神经场动力机制'),T('Organizational growth','神经组织生长机制')])),
+        ('active',T('Micro-core','自显场微核'),tasks('done',done_items)+tasks('active',[T('Observation-domain growth','观界生长')])+tasks('planned',[T('Overall micro-core assessment','微核整体核定')])),
+        ('planned',T('Field growth','自显场生长'),tasks('planned',[T('Field scaling','自显场规模化生长'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长'),T('Overall field construction','自显场整体构造')])),
+        ('planned',T('Superhuman','超人'),tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')])),
+    ]
+    def dot(k): return f'<span class="tree-dot status-{k}" aria-hidden="true"></span>'
+    def tree_item(k,name):
+        return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span>{esc(name)}</span></li>'
+    tree=''.join(f'<li class="tree-stage {("current" if k=="active" else "")}"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(status[k])}</span></div><ul class="tree-tasks">{("".join(tree_item(t,n) for t,n in items))}</ul></li>' for k,name,items in sections)
+    legend=''.join(f'<span>{dot(k)}{esc(status[k])}</span>' for k in ('done','active','planned'))
     title=T('Project Ignition progress','点亮工程进度')+' · '+data['version']
     stage=T('Observation-domain stage · estimated','观界阶段 · 研发估计')
-    return f'<div class="news-progress"><h2>{esc(title)}</h2><div class="progress-stage"><span>{esc(stage)}</span><strong>{T("About","约")} {percent}%</strong></div><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><table aria-label="{esc(title,quote=True)}"><colgroup><col style="width:26%"><col style="width:20%"><col style="width:54%"></colgroup><thead><tr><th scope="col">{T("Stage","阶段")}</th><th scope="col">{T("Status","状态")}</th><th scope="col">{T("Milestones and next steps","成果与后续任务")}</th></tr></thead><tbody>{table_rows}</tbody></table></div>'
+    return f'<div class="news-progress"><h2>{esc(title)}</h2><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul><div class="tree-summary"><strong>{T("Current stage","当前阶段")}：{T("Micro-core","自显场微核")}</strong><span>{T("Current direction","当前方向")}：{T("Observation-domain growth","观界生长")}</span><span>{T("Next milestone","下一里程碑")}：{T("Micro-core completion","微核成")}</span><div class="progress-stage"><span>{esc(stage)}</span><strong>{T("About","约")} {percent}%</strong></div><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress></div></div>'
+
 
 def publish_topics(zh):
     """Derive topic pages and dated news articles from one bilingual source."""

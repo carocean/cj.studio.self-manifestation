@@ -736,7 +736,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 NEWS_PROGRESS = {
     'news-2026-12-20-cjm3': {
         'version': 'v1.7', 'observation': 70,
-        'tree_done': [('Manifestation and object formation','显化与成物'),('Cross-modal object formation','跨维成物'),('Learned auditory–visual alignment','视听对齐的养成')],
+        'tree_done': [('Manifestation','显化'),('Object formation','成物'),('Cross-modal object formation','跨维成物'),('Learned auditory–visual alignment','视听对齐的养成')],
         'public_done': ('Tuning and minimal subfields; manifestation, object formation, cross-modal object formation and learned auditory–visual alignment.', '调谐、各子场最简组织；显化、成物、跨维成物及视听对齐的养成。'),
         'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
         'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
@@ -747,7 +747,7 @@ NEWS_PROGRESS = {
     },
     'news-2026-12-20-cjm3-v111': {
         'version': 'v1.11', 'observation': 80,
-        'tree_done': [('Sensory circuits','感知回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Inner observation','内观回路')],
+        'tree_done': [('Sensory circuits','感知回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Inner observation','内观'),('Observation-domain growth to date','观界阶段性生长')],
         'public_done': ('Tuning, minimal subfields, sensory circuits, intra-modal and cross-modal content alignment, inner observation and observation-domain growth.', '调谐、各子场最简组织、感知回路、维内与维间内容对齐、内观及观界生长。'),
         'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
         'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
@@ -807,15 +807,15 @@ def news_progress_markup(article_id, zh):
     status={'done':T('Complete','已成'),'active':T('In progress','研发中'),'planned':T('Planned','计划中')}
     # Each dated record has its own observation-domain snapshot.
     done_items=[
-        T('Minimal field','最简场'),T('Minimal subfield organizations','各子场最简组织'),T('Tuning','调谐'),
+        T('Tuning','调谐'),T('Minimal subfield organizations','各子场最简组织'),
     ]
     done_items += [pair(item) for item in data['tree_done']]
     def tasks(k,items): return [(k,item) for item in items]
     sections=[
         ('done',T('Engineering theory','工程理论基础'),tasks('done',[T('Computation group of forms','计算组式'),T('Field-Concretization group of forms','场具化组式'),T('Field-Induction group of forms','势引组式')])),
         ('done',T('Field substrate','自显场基质'),tasks('done',[T('Neural-field computation engine','神经场计算引擎'),T('Neural-field dynamics','神经场动力机制'),T('Organizational growth','神经组织生长机制')])),
-        ('active',T('Micro-core','自显场微核'),tasks('done',done_items)+tasks('active',[T('Observation-domain growth','观界生长')])+tasks('planned',[T('Overall micro-core assessment','微核整体核定')])),
-        ('planned',T('Field growth','自显场生长'),tasks('planned',[T('Field scaling','自显场规模化生长'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长'),T('Overall field construction','自显场整体构造')])),
+        ('active',T('Micro-core','自显场微核'),tasks('done',done_items)+tasks('active',[pair(data['public_active']).rstrip('。').rstrip('.')])+tasks('planned',[T('Complete the observation-domain','完善观界'),T('Assess the micro-core as a whole','核定微核整体组织')])),
+        ('planned',T('Field growth','自显场生长'),tasks('planned',[T('Field scaling','自显场规模化'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长')])),
         ('planned',T('Superhuman','超人'),tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')])),
     ]
     def dot(k): return f'<span class="tree-dot status-{k}" aria-hidden="true"></span>'

@@ -691,7 +691,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v16.css')}"><link rel="stylesheet" href="{url('news-progress-v3.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v16.css')}"><link rel="stylesheet" href="{url('news-progress-v4.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("News","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -746,7 +746,7 @@ NEWS_PROGRESS = {
                    '列偏、主次机制及复调试验。'),
     },
     'news-2026-12-20-cjm3-v111': {
-        'version': 'v1.11', 'observation': 80,
+        'version': 'v1.11', 'observation': 80, 'roadmap_revision': 2,
         'tree_done': [('Sensory circuits','感知回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Inner observation','内观'),('Observation-domain growth to date','观界阶段性生长')],
         'public_done': ('Tuning, minimal subfields, sensory circuits, intra-modal and cross-modal content alignment, inner observation and observation-domain growth.', '调谐、各子场最简组织、感知回路、维内与维间内容对齐、内观及观界生长。'),
         'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
@@ -759,74 +759,84 @@ NEWS_PROGRESS = {
 }
 
 NEWS_PROGRESS_CSS = """
-.home .news-progress{margin:40px 0 26px;padding:clamp(16px,3.5vw,30px);background:#f0f3f2;border-radius:22px;color:#20363a}
-.home .news-progress h2{font-size:clamp(1.25rem,2.5vw,1.8rem);line-height:1.35;letter-spacing:-.015em;margin:0 0 14px;border:0;padding:0}
-.home .news-progress .progress-stage{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.94rem;font-weight:600;margin:0 0 8px}
-.home .news-progress .progress-track{display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;background:#dce5e3;accent-color:#17656c;margin:0 0 22px}
-.home .news-progress .progress-track::-webkit-progress-bar{background:#dce5e3;border-radius:99px}
-.home .news-progress .progress-track::-webkit-progress-value{background:#17656c;border-radius:99px}
-.home .news-progress .progress-track::-moz-progress-bar{background:#17656c;border-radius:99px}
-.home .news-progress table{display:table;width:100%;table-layout:fixed;border:0;border-collapse:separate;border-spacing:0 4px;margin:0;font-size:.91rem;line-height:1.5;overflow:visible}
-.home .news-progress th,.home .news-progress td{border:0;text-align:left;vertical-align:top;padding:10px 8px;overflow-wrap:break-word}
-.home .news-progress thead th{color:#50666a;font-weight:600;font-size:.8rem}
-.home .news-progress tbody th,.home .news-progress tbody td{background:#fff}
-.home .news-progress tbody th{width:26%;font-weight:650;border-radius:10px 0 0 10px}
-.home .news-progress tbody td:last-child{border-radius:0 10px 10px 0}
-.home .news-progress .status-done{color:#246353;font-weight:650}
-.home .news-progress .status-active{color:#17656c;font-weight:750}
-.home .news-progress .status-planned{color:#59686a;font-weight:600}
-.home .news-progress tr.current th,.home .news-progress tr.current td{background:#e0eeeb}
-.home .news-progress .progress-detail{display:block;margin:0 0 8px;color:#254b4e}\n.home .news-progress .progress-detail:last-child{margin-bottom:0}\n.home .news-progress .progress-detail strong{font-weight:650}
-.home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
-.home .news-progress .tree-legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.83rem;color:#50666a;margin:12px 0 26px}
-.home .news-progress .tree-legend span{display:inline-flex;align-items:center;gap:7px}
-.home .news-progress .tree-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px;margin-right:8px;vertical-align:1px}
-.home .news-progress .tree-dot.status-done{background:#278263}
-.home .news-progress .tree-dot.status-active{background:#c39230}
-.home .news-progress .tree-dot.status-planned{background:#f6f7f7;border:1px solid #879998;box-sizing:border-box}
+.home .news-progress{margin:40px 0 26px;padding:clamp(16px,3.5vw,34px);background:#101819;color:#f2f5f4;border-radius:22px;color-scheme:dark}
+.home .news-progress h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;letter-spacing:-.015em;margin:0 0 8px;border:0;padding:0;color:#fff}
+.home .news-progress .ignition-kicker{font-size:.74rem;font-weight:650;letter-spacing:.14em;color:#c4ac80;margin:0 0 10px}
+.home .news-progress .ignition-date{font-size:.84rem;color:#a9b8ba;margin:0 0 24px}
+.home .news-progress .ignition-dashboard{background:#202c2e;border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:32px;display:block}
+.home .news-progress .ignition-label{color:#abbabc;font-size:.85rem;margin:0 0 4px;display:block}
+.home .news-progress .ignition-stage{font-size:clamp(1.25rem,2.5vw,1.65rem);font-weight:700;color:#fff;margin:0 0 12px;line-height:1.4}
+.home .news-progress .ignition-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:.87rem;color:#abbabc;margin:0 0 8px}
+.home .news-progress .ignition-percent{display:block;font-size:clamp(2.1rem,5vw,3rem);line-height:1.2;font-weight:700;color:#d9bc85;font-variant-numeric:tabular-nums;margin:12px 0}
+.home .news-progress .progress-track{display:block;width:100%;height:7px;border:0;border-radius:99px;overflow:hidden;background:#38494b;accent-color:#c4a471;margin:0 0 10px}
+.home .news-progress .progress-track::-webkit-progress-bar{background:#38494b;border-radius:99px}
+.home .news-progress .progress-track::-webkit-progress-value{background:#c4a471;border-radius:99px}
+.home .news-progress .progress-track::-moz-progress-bar{background:#c4a471;border-radius:99px}
+.home .news-progress .ignition-next{margin:20px 0 0}
+.home .news-progress .ignition-next strong{color:#ecd4a3;font-size:1rem}
+.home .news-progress .ignition-plan-heading{font-size:1.25rem;font-weight:700;color:#fff;margin:0 0 12px}
+.home .news-progress .tree-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.78rem;color:#a9b8ba;margin:0 0 26px}
+.home .news-progress .tree-legend>span{display:inline-flex;align-items:center;gap:6px}
+.home .news-progress .tree-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px;vertical-align:1px}
+.home .news-progress .status-done{color:#75cda3}
+.home .news-progress .status-active{color:#d9bc85}
+.home .news-progress .status-planned,.home .news-progress .status-pending{color:#a9b8ba}
+.home .news-progress .tree-dot.status-done{background:#63bc92}
+.home .news-progress .tree-dot.status-active{background:#d9bc85}
+.home .news-progress .tree-dot.status-planned,.home .news-progress .tree-dot.status-pending{background:transparent;border:1px solid #a9b8ba;box-sizing:border-box}
 .home .news-progress .progress-tree,.home .news-progress .tree-tasks{display:block;list-style:none;padding:0;margin:0}
-.home .news-progress .tree-stage{margin:0 0 20px;padding:0}
-.home .news-progress .tree-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-weight:700;font-size:1rem}
-.home .news-progress .tree-heading>span:last-child{font-weight:600;font-size:.8rem}
-.home .news-progress .tree-tasks{display:block;border-left:1px solid #cbd8d5;margin:8px 0 0 5px;padding-left:16px}
-.home .news-progress .tree-tasks li{position:relative;display:flex;align-items:baseline;gap:0;margin:0;padding:5px 0;font-size:.94rem;line-height:1.55}
-.home .news-progress .tree-tasks li:before{content:"";position:absolute;top:1.05em;left:-16px;width:10px;height:1px;background:#cbd8d5}
-.home .news-progress .tree-summary{margin-top:24px;padding-top:16px;display:grid;gap:7px;color:#20363a;font-size:.9rem}
-.home .news-progress .tree-summary .progress-stage{margin:12px 0 0}
-.home .news-progress .tree-summary .progress-track{margin:0}
+.home .news-progress .tree-stage{display:block;margin:0 0 24px;padding:0}
+.home .news-progress .tree-stage:last-child{margin-bottom:0}
+.home .news-progress .tree-heading{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;font-weight:700;font-size:1.02rem;color:#fff;line-height:1.45}
+.home .news-progress .tree-heading>span:last-child{font-weight:600;font-size:.8rem;white-space:nowrap;flex-shrink:0}
+.home .news-progress .tree-tasks{display:block;border:0;margin:8px 0 0 8px;padding:0}
+.home .news-progress .tree-tasks>li{position:relative;display:flex;align-items:baseline;gap:9px;margin:0;padding:6px 0 6px 18px;font-size:.94rem;line-height:1.5;color:#dae3e3;list-style:none}
+.home .news-progress .tree-tasks>li:before{content:"";position:absolute;top:1.1em;left:0;width:12px;height:1px;background:#536568}
+.home .news-progress .tree-tasks>li:after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:#536568}
+.home .news-progress .tree-tasks>li:last-child:after{bottom:auto;height:1.1em}
+.home .news-progress .tree-tasks>li>.tree-dot{align-self:flex-start;margin-top:.43em}
+.home .news-progress .tree-task-name{flex:1;min-width:0;overflow-wrap:break-word}
+.home .news-progress .tree-task-state{font-size:.75rem;white-space:nowrap}
+.home .news-progress .tree-milestone{margin:8px 0 0;font-size:.79rem;font-weight:550;line-height:1.5}
 .home .news-progress .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:480px){.home .news-progress{padding:14px;margin:30px 0;border-radius:16px}.home .news-progress table{font-size:.82rem}.home .news-progress th,.home .news-progress td{padding:9px 5px}.home .news-progress .progress-stage{font-size:.84rem}}
+.home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
+@media(max-width:480px){.home .news-progress{padding:16px;margin:30px 0;border-radius:16px}.home .news-progress .ignition-dashboard{padding:14px}.home .news-progress .tree-heading{font-size:.97rem}.home .news-progress .tree-tasks>li{font-size:.88rem;gap:7px}.home .news-progress .tree-legend{gap:8px 12px}}
 """
-(OUT/'news-progress-v3.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
+(OUT/'news-progress-v4.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
 
 def news_progress_markup(article_id, zh):
     data=NEWS_PROGRESS[article_id]
     def T(en,cn): return cn if zh else en
     def pair(p): return T(*p)
     percent=data['observation']
-    status={'done':T('Complete','已成'),'active':T('In progress','研发中'),'planned':T('Planned','计划中')}
-    # Each dated record has its own observation-domain snapshot.
-    done_items=[
-        T('Tuning','调谐'),T('Minimal subfield organizations','各子场最简组织'),
-    ]
+    status={'done':T('Complete','已成'),'active':T('In progress','研发中'),'planned':T('Planned','计划中'),'pending':T('Pending assessment','待核定')}
+    # Dated public snapshots: keep earlier news at its own recorded milestone.
+    done_items=[T('Tuning','调谐'),T('Minimal subfield organizations','各子场最简组织')]
     done_items += [pair(item) for item in data['tree_done']]
     def tasks(k,items): return [(k,item) for item in items]
+    micro_tasks=tasks('done',done_items)+tasks('active',[pair(data['public_active']).rstrip('。').rstrip('.')])+tasks('planned',[T('Complete the observation-domain','完善观界'),T('Assess the micro-core as a whole','核定微核整体组织')])
+    if data.get('roadmap_revision')==2:
+        # Author-approved public roadmap, 2026-12-20. No internal implementation detail.
+        micro_tasks=tasks('done',[T('Minimal field','最简场'),T('Minimal subfield organizations','各子场最简组织'),T('Tuning','调谐'),T('Sensory circuits','感知回路'),T('Intra-modal content alignment','维内内容对齐'),T('Cross-modal content alignment','维间内容对齐'),T('Inner observation circuit','内观回路')])+tasks('active',[T('Observation-domain growth','观界生长')])+tasks('pending',[T('Standard field-domain assessment','标准场域核定')])+tasks('planned',[T('Overall micro-core assessment','微核整体核定')])
     sections=[
-        ('done',T('Engineering theory','工程理论基础'),tasks('done',[T('Computation group of forms','计算组式'),T('Field-Concretization group of forms','场具化组式'),T('Field-Induction group of forms','势引组式')])),
-        ('done',T('Field substrate','自显场基质'),tasks('done',[T('Neural-field computation engine','神经场计算引擎'),T('Neural-field dynamics','神经场动力机制'),T('Organizational growth','神经组织生长机制')])),
-        ('active',T('Micro-core','自显场微核'),tasks('done',done_items)+tasks('active',[pair(data['public_active']).rstrip('。').rstrip('.')])+tasks('planned',[T('Complete the observation-domain','完善观界'),T('Assess the micro-core as a whole','核定微核整体组织')])),
-        ('planned',T('Field growth','自显场生长'),tasks('planned',[T('Field scaling','自显场规模化'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长')])),
-        ('planned',T('Superhuman','超人'),tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')])),
+        ('done',T('1. Engineering theory foundations','一、工程理论基础'),T('Finalized','已封版'),tasks('done',[T('Computation group of forms','计算组式'),T('Field-Concretization group of forms','场具化组式'),T('Field-Induction group of forms','势引组式')]),T('Theory foundations complete','理论基础成')),
+        ('done',T('2. Field substrate','二、自显场基质'),T('Substrate complete','基底成'),tasks('done',[T('Neural-field computation engine','神经场计算引擎'),T('Neural-field dynamics','神经场动力机制'),T('Neural organization growth','神经组织生长机制')]),T('Substrate complete','基底成')),
+        ('active',T('3. Field micro-core','三、自显场微核'),status['active'],micro_tasks,T('Micro-core complete','微核成')),
+        ('planned',T('4. Field growth','四、自显场生长'),status['planned'],tasks('planned',[T('Field scaling','自显场规模化生长'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长')]+([T('Overall field assessment','自显场整体核定')] if data.get('roadmap_revision')==2 else [])),T('Self-manifestation field complete','自显场成')),
+        ('planned',T('5. Superhuman','五、超人'),status['planned'],tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')]),T('Superhuman complete','超人成')),
     ]
     def dot(k): return f'<span class="tree-dot status-{k}" aria-hidden="true"></span>'
     def tree_item(k,name):
-        return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span>{esc(name)}</span></li>'
-    tree=''.join(f'<li class="tree-stage {("tree-stage-active" if k=="active" else "")}"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(status[k])}</span></div><ul class="tree-tasks">{("".join(tree_item(t,n) for t,n in items))}</ul></li>' for k,name,items in sections)
-    legend=''.join(f'<span>{dot(k)}{esc(status[k])}</span>' for k in ('done','active','planned'))
-    title=T('Project Ignition progress','点亮工程进度')+' · '+data['version']
-    stage=T('Observation-domain stage · estimated','观界阶段 · 研发估计')
-    return f'<div class="news-progress"><h2>{esc(title)}</h2><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul><div class="tree-summary"><strong>{T("Current stage","当前阶段")}：{T("Micro-core","自显场微核")}</strong><span>{T("Current direction","当前方向")}：{T("Observation-domain growth","观界生长")}</span><span>{T("Next milestone","下一里程碑")}：{T("Micro-core completion","微核成")}</span><div class="progress-stage"><span>{esc(stage)}</span><strong>{T("About","约")} {percent}%</strong></div><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress></div></div>'
-
+        pending=f'<span class="tree-task-state status-pending">{esc(status[k])}</span>' if k=='pending' else ''
+        return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span class="tree-task-name">{esc(name)}</span>{pending}</li>'
+    tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}">{T("Milestone","里程碑")} · {esc(milestone)}</div></li>' for k,name,label,items,milestone in sections)
+    legend=''.join(f'<span>{dot(k)}{esc(label)}</span>' for k,label in [('done',status['done']),('active',status['active']),('planned',T("Planned / pending assessment","计划中／待核定"))])
+    title=T('Project Ignition progress','点亮工程进度')
+    stage=T('Estimated observation-domain progress','观界阶段研发进度估计')
+    from datetime import date
+    day=date.fromisoformat(article_id.removeprefix('news-')[:10])
+    stamp=T(day.strftime('%B ')+str(day.day)+day.strftime(', %Y'),f'{day.year}年{day.month}月{day.day}日')+' · cjm3 '+data['version']
+    return f'<div class="news-progress"><div class="ignition-kicker">PROJECT IGNITION</div><h2>{esc(title)}</h2><div class="ignition-date">{esc(stamp)}</div><div class="ignition-dashboard"><span class="ignition-label">{T("Current stage","当前阶段")}</span><div class="ignition-stage">{T("Field micro-core","自显场微核")}</div><div class="ignition-row"><span>{T("Current focus: observation-domain growth","当前主攻：观界生长")}</span><strong class="status-active">{esc(status["active"])}</strong></div><strong class="ignition-percent">{T("About","约")} {percent}%</strong><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><span class="ignition-label">{esc(stage)}</span><div class="ignition-row ignition-next"><span>{T("Next milestone","下一里程碑")}</span><strong>{T("Micro-core complete","微核成")}</strong></div></div><h3 class="ignition-plan-heading">{T("Project Ignition plan","点亮工程计划")}</h3><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul></div>'
 
 def publish_topics(zh):
     """Derive topic pages and dated news articles from one bilingual source."""
@@ -874,7 +884,7 @@ def publish_topics(zh):
         if article_date: schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20')})
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
-        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v16.css"><link rel="stylesheet" href="{BASE}/news-progress-v3.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v16.css"><link rel="stylesheet" href="{BASE}/news-progress-v4.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     def intro(title,description):

@@ -831,12 +831,12 @@ def news_progress_markup(article_id, zh):
         return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span class="tree-task-name">{esc(name)}</span>{pending}</li>'
     tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}">{T("Milestone","里程碑")} · {esc(milestone)}</div></li>' for k,name,label,items,milestone in sections)
     legend=''.join(f'<span>{dot(k)}{esc(label)}</span>' for k,label in [('done',status['done']),('active',status['active']),('planned',T("Planned / pending assessment","计划中／待核定"))])
-    title=T('Project Lighting progress','点亮工程进度')
+    title=T('Lighting Project Progress','点亮工程进度')
     stage=T('Estimated observation-domain progress','观界阶段研发进度估计')
     from datetime import date
     day=date.fromisoformat(article_id.removeprefix('news-')[:10])
     stamp=T(day.strftime('%B ')+str(day.day)+day.strftime(', %Y'),f'{day.year}年{day.month}月{day.day}日')+' · cjm3 '+data['version']
-    return f'<div class="news-progress"><div class="ignition-kicker">PROJECT LIGHTING</div><h2>{esc(title)}</h2><div class="ignition-date">{esc(stamp)}</div><div class="ignition-dashboard"><span class="ignition-label">{T("Current stage","当前阶段")}</span><div class="ignition-stage">{T("Field micro-core","自显场微核")}</div><div class="ignition-row"><span>{T("Current focus: observation-domain growth","当前主攻：观界生长")}</span><strong class="status-active">{esc(status["active"])}</strong></div><strong class="ignition-percent">{T("About","约")} {percent}%</strong><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><span class="ignition-label">{esc(stage)}</span><div class="ignition-row ignition-next"><span>{T("Next milestone","下一里程碑")}</span><strong>{T("Micro-core complete","微核成")}</strong></div></div><div class="ignition-plan-heading" role="heading" aria-level="3">{T("Project Lighting plan","点亮工程计划")}</div><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul></div>'
+    return f'<div class="news-progress"><div class="ignition-kicker">LIGHTING PROJECT</div><h2>{esc(title)}</h2><div class="ignition-date">{esc(stamp)}</div><div class="ignition-dashboard"><span class="ignition-label">{T("Current stage","当前阶段")}</span><div class="ignition-stage">{T("Field micro-core","自显场微核")}</div><div class="ignition-row"><span>{T("Current focus: observation-domain growth","当前主攻：观界生长")}</span><strong class="status-active">{esc(status["active"])}</strong></div><strong class="ignition-percent">{T("About","约")} {percent}%</strong><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><span class="ignition-label">{esc(stage)}</span><div class="ignition-row ignition-next"><span>{T("Next milestone","下一里程碑")}</span><strong>{T("Micro-core complete","微核成")}</strong></div></div><div class="ignition-plan-heading" role="heading" aria-level="3">{T("Lighting Project Plan","点亮工程计划")}</div><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul></div>'
 
 def publish_topics(zh):
     """Derive topic pages and dated news articles from one bilingual source."""
@@ -913,12 +913,12 @@ def publish_topics(zh):
         detail=detail.replace('</article>',news_progress_markup(article_id,zh)+'</article>',1)
         write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date)
         progress=NEWS_PROGRESS[article_id]['observation']
-        preview=f'<article class="news-preview" id="{article_id}">{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p><div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div><a class="news-read" href="{item_url}">{T("Read research update and Project Lighting progress","查看全文与点亮工程进度")}</a></article>'
+        preview=f'<article class="news-preview" id="{article_id}">{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p><div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div><a class="news-read" href="{item_url}">{T("Read research update and Lighting Project progress","查看全文与点亮工程进度")}</a></article>'
         records.append((date,preview,article,item_url))
     if not records: raise ValueError('No research news records')
     records.sort(key=lambda row:row[0],reverse=True)
     news_title=T('Research news','科研动态')
-    news_desc=T('Dated research findings, engineering developments and Project Lighting progress in Self-Manifestation.','持续发布自显论研究成果、工程研发动态及点亮工程进度。')
+    news_desc=T('Dated research findings, engineering developments and Lighting Project progress in Self-Manifestation.','持续发布自显论研究成果、工程研发动态及点亮工程进度。')
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+'<section class="news-archive"><div class="wrap">'+''.join(row[1] for row in records)+'</div></section>')
     # Home shows only the latest preview; all news links target permanent article pages.
     for _,preview,article,item_url in records:

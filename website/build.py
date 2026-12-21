@@ -746,9 +746,18 @@ def publish_topics(zh):
         match=re.search(pattern,page,re.S)
         if not match: raise ValueError('Missing section: '+key)
         return match.group(0)
+    update_section=extract_section('updates')
+    articles=re.findall(r'<article class="research-news" id="news-[^"]+"[^>]*>.*?</article>',update_section,re.S)
+    news_urls={}
+    for article in articles:
+        article_id=re.search(r'\bid="([^"]+)"',article).group(1)
+        news_urls['#'+article_id]=absolute(prefix+'news/'+article_id.removeprefix('news-')+'.html')
     def rebase(markup):
         def replace(m):
-            return m.group(1)+esc(urljoin(home_url,html.unescape(m.group(2))),quote=True)+'"'
+            value=html.unescape(m.group(2))
+            if m.group(1)=='href="' and value in news_urls:
+                value=news_urls[value]
+            return m.group(1)+esc(urljoin(home_url,value),quote=True)+'"'
         return re.sub(r'((?:href|src|cite)=")([^"]*)"',replace,markup)
     header=rebase(re.search(r'<header class="site-header">.*?</header>',page,re.S).group(0))
     footer=rebase(re.search(r'<footer class="site-footer">.*?</footer>',page,re.S).group(0))
@@ -781,8 +790,6 @@ def publish_topics(zh):
     eng_title=T('Engineering research and experimental methods','工程研究与实验方法')
     eng_desc=T('Foundational forms, the engineering roadmap, dnet, computational evidence and verification methods.','工程理论组式、自显场工程路线、dnet计算引擎、计算证据与实验方法。')
     write_topic('research-engineering.html',eng_title,eng_desc,intro(eng_title,eng_desc)+rebase(engineering+extract_section('evidence')))
-    update_section=extract_section('updates')
-    articles=re.findall(r'<article class="research-news" id="news-[^"]+"[^>]*>.*?</article>',update_section,re.S)
     records=[]
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -802,7 +809,7 @@ def publish_topics(zh):
     news_title=T('Research news','科研动态')
     news_desc=T('Dated research findings and developments in Self-Manifestation.','持续发布自显论研究成果与工程研发进展。')
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+'<section class="news-archive"><div class="wrap">'+''.join(row[1] for row in records)+'</div></section>')
-    # Home remains an overview. Retain the original anchor for previously shared news links.
+    # Home shows only the latest preview; all news links target permanent article pages.
     for _,preview,article,item_url in records:
         page=page.replace(article,preview if item_url==records[0][3] else '')
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)

@@ -736,6 +736,9 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 NEWS_PROGRESS = {
     'news-2026-12-20-cjm3': {
         'version': 'v1.7', 'observation': 70,
+        'public_done': ('Tuning and minimal subfields; manifestation, object formation, cross-modal object formation and learned auditory–visual alignment.', '调谐、各子场最简组织；显化、成物、跨维成物及视听对齐的养成。'),
+        'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
+        'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
         'done': ('Manifestation, object formation, cross-modal object formation and learned auditory–visual alignment.',
                  '显化、成物、跨维成物、视听成一对齐的养成。'),
         'active': ('Column bias and primary–secondary relations; retuning trials.',
@@ -743,6 +746,9 @@ NEWS_PROGRESS = {
     },
     'news-2026-12-20-cjm3-v111': {
         'version': 'v1.11', 'observation': 80,
+        'public_done': ('Tuning, minimal subfields, sensory circuits, intra-modal and cross-modal content alignment, inner observation and observation-domain growth.', '调谐、各子场最简组织、感知回路、维内与维间内容对齐、内观及观界生长。'),
+        'public_active': ('Further growth of the observation-domain.', '观界的进一步生长。'),
+        'public_next': ('Complete the observation-domain and assess the micro-core as a whole.', '完善观界，核定微核整体组织。'),
         'done': ('Manifestation, object formation, cross-modal object formation, learned spatial correspondence across touch, hearing and vision, sensory priority and coordinated convergence under noxious stimulation.',
                  '显化、成物、跨维成物、触听视方位对应的养成、主次及伤害性刺激下的三维联合收束。'),
         'active': ('Retuning established correspondences, ordinary-touch alignment, synchronous tuning for unified formation, vocalization and retention in retrospective recall.',
@@ -768,7 +774,7 @@ NEWS_PROGRESS_CSS = """
 .home .news-progress .status-active{color:#17656c;font-weight:750}
 .home .news-progress .status-planned{color:#59686a;font-weight:600}
 .home .news-progress tr.current th,.home .news-progress tr.current td{background:#e0eeeb}
-.home .news-progress .progress-active{display:block;margin-top:6px;color:#254b4e}
+.home .news-progress .progress-detail{display:block;margin:0 0 8px;color:#254b4e}\n.home .news-progress .progress-detail:last-child{margin-bottom:0}\n.home .news-progress .progress-detail strong{font-weight:650}
 .home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
 @media(max-width:480px){.home .news-progress{padding:14px;margin:30px 0;border-radius:16px}.home .news-progress table{font-size:.82rem}.home .news-progress th,.home .news-progress td{padding:9px 5px}.home .news-progress .progress-stage{font-size:.84rem}}
 """
@@ -780,16 +786,24 @@ def news_progress_markup(article_id, zh):
     def pair(p): return T(*p)
     percent=data['observation']
     status={'done':T('Complete','已完成'),'active':T('In progress','进行中'),'planned':T('Planned','计划中')}
-    rows=[
-        ('done',T('Theoretical foundation','理论基础'),T('Three foundational engineering groups sealed.','三大工程理论基础组式已封版。')),
-        ('done',T('Substrate','基底'),T('Computational and neural-field substrate established.','计算与神经场基底已成。')),
-        ('done',T('Micro-core · minimal subfields','微核 · 调谐与各子场'),T('Tuning and minimal subfields established.','调谐及各子场最简版已成。')),
-        ('active',T('Micro-core · observation-domain','微核 · 观界'),esc(T('Completed: ','已成：')+pair(data['done']))+'<span class="progress-active">'+esc(T('Current work: ','正在研发：')+pair(data['active']))+'</span>'),
-        ('planned',T('Self-manifestation field','自显场'),T('Scale growth; construction and determination of the self-manifestation field and circuits.','场的规模化生长、自显场与自显回路的构造及判定。')),
-        ('planned',T('Superhuman','超人'),T('Subsequent stage after the self-manifestation field.','自显场成之后的后续阶段。')),
+    # Public summaries belong to the dated snapshot, not a mutable global status.
+    completed=pair(data['public_done'])
+    current=pair(data['public_active'])
+    next_step=pair(data['public_next'])
+    sections=[
+        ('done',T('Engineering theory','工程理论基础'),T('Computation, Field-Concretization and Field-Induction groups of forms.','计算组式、场具化组式、势引组式。'),'',''),
+        ('done',T('Field substrate','自显场基质'),T('Neural-field computation, neural dynamics and organizational growth.','神经场计算引擎、神经场动力与组织生长机制。'),'',''),
+        ('active',T('Micro-core','自显场微核'),completed,current,next_step),
+        ('planned',T('Field growth','自显场生长'),'', '',T('Scaling the field, completing subfields and observation-domain, and developing higher cognitive abilities.','自显场规模化、各子场完整化、观界完整化与高阶认知能力生长。')),
+        ('planned',T('Superhuman','超人'),'', '',T('Introduce the Lawworker; maintain and upgrade the field; coordinate the observer and Lawworker.','引入律工，自显场的维护与升级，观者与律工协同。')),
     ]
-    table_rows=''.join(f'<tr class="{("current" if k=="active" else "")}"><th scope="row">{esc(name)}</th><td class="status-{k}">{esc(status[k])}</td><td>{desc if k=="active" else esc(desc)}</td></tr>' for k,name,desc in rows)
-    title=T('Overall research progress','整体研发进度')+' · '+data['version']
+    def row_detail(done,active,planned):
+        parts=[]
+        for label,value in [(T('Completed','已成'),done),(T('In progress','正在研发'),active),(T('Next steps','后续计划'),planned)]:
+            if value: parts.append(f'<span class="progress-detail"><strong>{esc(label)}：</strong>{esc(value)}</span>')
+        return ''.join(parts)
+    table_rows=''.join(f'<tr class="{("current" if k=="active" else "")}"><th scope="row">{esc(name)}</th><td class="status-{k}">{esc(status[k])}</td><td>{row_detail(done,active,planned)}</td></tr>' for k,name,done,active,planned in sections)
+    title=T('Project Ignition progress','点亮工程进度')+' · '+data['version']
     stage=T('Observation-domain stage · estimated','观界阶段 · 研发估计')
     return f'<div class="news-progress"><h2>{esc(title)}</h2><div class="progress-stage"><span>{esc(stage)}</span><strong>{T("About","约")} {percent}%</strong></div><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><table aria-label="{esc(title,quote=True)}"><colgroup><col style="width:26%"><col style="width:20%"><col style="width:54%"></colgroup><thead><tr><th scope="col">{T("Stage","阶段")}</th><th scope="col">{T("Status","状态")}</th><th scope="col">{T("Milestones and next steps","成果与后续任务")}</th></tr></thead><tbody>{table_rows}</tbody></table></div>'
 
@@ -836,7 +850,7 @@ def publish_topics(zh):
             breadcrumb+=f' · <a href="{absolute(prefix+"news.html")}">{T("Research news","科研动态")}</a>'
         breadcrumb+='</div></div>'
         schema={'@context':'https://schema.org','@type':'NewsArticle' if article_date else 'WebPage','name':title,'description':description,'url':canonical,'inLanguage':lang,'author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'isPartOf':{'@type':'WebSite','@id':BASE+'/#website'}}
-        if article_date: schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical})
+        if article_date: schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20')})
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v16.css"><link rel="stylesheet" href="{BASE}/news-progress-v1.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
@@ -868,12 +882,12 @@ def publish_topics(zh):
         detail=detail.replace('</article>',news_progress_markup(article_id,zh)+'</article>',1)
         write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date)
         progress=NEWS_PROGRESS[article_id]['observation']
-        preview=f'<article class="news-preview" id="{article_id}">{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p><div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div><a class="news-read" href="{item_url}">{T("Read full research update and progress","查看全文与进度表")}</a></article>'
+        preview=f'<article class="news-preview" id="{article_id}">{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p><div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div><a class="news-read" href="{item_url}">{T("Read research update and Project Ignition progress","查看全文与点亮工程进度")}</a></article>'
         records.append((date,preview,article,item_url))
     if not records: raise ValueError('No research news records')
     records.sort(key=lambda row:row[0],reverse=True)
     news_title=T('Research news','科研动态')
-    news_desc=T('Dated research findings and developments in Self-Manifestation.','持续发布自显论研究成果与工程研发进展。')
+    news_desc=T('Dated research findings, engineering developments and Project Ignition progress in Self-Manifestation.','持续发布自显论研究成果、工程研发动态及点亮工程进度。')
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+'<section class="news-archive"><div class="wrap">'+''.join(row[1] for row in records)+'</div></section>')
     # Home shows only the latest preview; all news links target permanent article pages.
     for _,preview,article,item_url in records:
@@ -948,6 +962,8 @@ for dest in dict.fromkeys(pages):
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:
     entry=SubElement(root,'{'+ns+'}url'); SubElement(entry,'{'+ns+'}loc').text=absolute(p)
+    if p in ('index.html',ZH_HOME,'news.html','zh/news.html','research-engineering.html','zh/research-engineering.html') or re.fullmatch(r'(?:zh/)?news/2026-12-20-cjm3(?:-v111)?\.html',p):
+        SubElement(entry,'{'+ns+'}lastmod').text='2026-12-20'
     if p in ('index.html',ZH_HOME):
         for lang_path in [('en','index.html'),('zh-CN',ZH_HOME),('x-default','index.html')]:
             SubElement(entry,'{'+xhtml+'}link',{'rel':'alternate','hreflang':lang_path[0],'href':absolute(lang_path[1])})

@@ -851,7 +851,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('rd-flash-v1.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -918,6 +918,22 @@ NEWS_PROGRESS = {
                    '既有对应的复调、成一调谐同步式、发声、内观回路长入主本及回顾之持。'),
     },
 }
+
+RD_FLASH_CSS = """
+/* Homepage-only latest R&D strip. All content comes from the dated R&D archive. */
+.home .rd-flash{background:#244d50;color:#fff;border-bottom:1px solid #35676a}
+.home .rd-flash .rd-flash-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 20px;padding:11px 40px;color:#fff;text-decoration:none;min-height:48px;box-sizing:border-box}
+.home .rd-flash .rd-flash-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 9px;font-size:13px;line-height:1.35;color:#d4e7e5}
+.home .rd-flash .rd-flash-label{color:#fff;font-weight:700}
+.home .rd-flash .rd-flash-meta time{font-size:inherit;color:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+.home .rd-flash .rd-flash-title{color:#fff;font-size:15px;font-weight:620;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.home .rd-flash .rd-flash-arrow{color:#f5f9f8;font-size:24px;font-weight:400;line-height:1}
+.home .rd-flash .rd-flash-link:hover .rd-flash-title{text-decoration:underline;text-underline-offset:4px}
+.home .rd-flash .rd-flash-link:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+@media(max-width:1100px){.home .rd-flash .rd-flash-link{padding-left:30px;padding-right:30px}}
+@media(max-width:760px){.home .rd-flash .rd-flash-link{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:10px 22px}.home .rd-flash .rd-flash-meta{grid-column:1;grid-row:1;font-size:12px}.home .rd-flash .rd-flash-title{grid-column:1;grid-row:2;font-size:14px}.home .rd-flash .rd-flash-arrow{grid-column:2;grid-row:1/3;align-self:center}}
+"""
+(OUT/'rd-flash-v1.css').write_text(RD_FLASH_CSS, encoding='utf-8')
 
 NEWS_PROGRESS_CSS = """
 .home.news-detail-page .news-archive{padding:36px 0 76px}
@@ -1138,6 +1154,17 @@ def publish_topics(zh):
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
+    # Use the latest actual R&D record, not the latest general news or a separately maintained announcement.
+    latest_rd=next((row for row in records if row[4]=='development'),None)
+    if latest_rd:
+        flash_date=re.search(r'<time[^>]*>.*?</time>',latest_rd[2],re.S).group(0)
+        flash_label=T('R&D Update','研发快讯')
+        flash=(f'<aside class="rd-flash" aria-label="{esc(flash_label,quote=True)}"><a class="wrap rd-flash-link" href="{esc(latest_rd[3],quote=True)}">'
+               f'<span class="rd-flash-meta"><strong class="rd-flash-label">{esc(flash_label)}</strong><span aria-hidden="true">·</span>{flash_date}</span>'
+               f'<span class="rd-flash-title">{esc(latest_rd[5])}</span><span class="rd-flash-arrow" aria-hidden="true">›</span></a></aside>')
+        hero_start='<main><section class="hero">'
+        if page.count(hero_start)!=1: raise ValueError('Missing or duplicate homepage hero for R&D update strip')
+        page=page.replace(hero_start,'<main>'+flash+'<section class="hero">',1)
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
     def archive_body(rows,active):

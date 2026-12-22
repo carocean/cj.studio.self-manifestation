@@ -851,7 +851,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v4.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v5.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -961,10 +961,20 @@ NEWS_PROGRESS_CSS = """
 .home .news-progress .tree-milestone{margin:8px 0 0;font-size:.79rem;font-weight:550;line-height:1.5}
 .home .news-progress .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
-.home .news-category-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px;padding:0}
-.home .news-category-nav a{display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #ccd9d8;color:#275d57;font-size:15px;font-weight:600;text-decoration:none}
-.home .news-category-nav a:hover,.home .news-category-nav a[aria-current="page"]{background:#e6efee;border-color:#76a6a1}
-.home .news-category-label{display:inline-block;color:#17656c;font-size:14px;font-weight:650;margin:0 0 10px}
+.home .news-list{padding-top:24px}
+.home .news-category-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 28px;padding:0}
+.home .news-list .news-category-nav{margin-top:0}
+.home .news-category-nav a{display:inline-flex;min-height:40px;align-items:center;justify-content:center;white-space:nowrap;padding:8px 16px;border-radius:9px;border:1px solid #d5dfdf;background:#fff;color:#275d57;font-size:15px;font-weight:600;line-height:1.35;text-decoration:none}
+.home .news-category-nav a:hover{background:#edf4f2;border-color:#76a6a1}
+.home .news-category-nav a[aria-current="page"]{background:#215f60;border-color:#215f60;color:#fff}
+.home .news-category-nav a:focus-visible{outline:2px solid #b48b58;outline-offset:3px}
+.home .news-meta{display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:5px;min-height:25px;margin:0 0 10px}
+.home .news-meta .news-category-label{display:inline-block;color:#17656c;font-size:14px;font-weight:650;padding:2px 8px;border-radius:4px;background:#e8f1ef;text-decoration:none;line-height:1.5}
+.home .news-meta .news-meta-separator{font-size:12px;color:#8da1a1}
+.home .news-meta time{display:inline-block;margin:0;font-size:13px;line-height:1.5;color:#617376;font-weight:500;font-variant-numeric:tabular-nums}
+.home .news-list .news-preview{margin-top:22px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid #e1e9e8}
+.home .news-list .news-preview:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:760px){.home .news-list{padding-top:16px}.home .news-category-nav{gap:7px;margin-bottom:22px}.home .news-category-nav a{font-size:14px;min-height:40px;padding:8px 12px}.home .news-meta{column-gap:8px}.home .news-list .news-preview{margin-top:18px;margin-bottom:26px;padding-bottom:21px}}
 .home .news-archive .research-news h2{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.35;margin:30px 0 14px;border:0;padding:0;color:#20363a}
 .home .news-archive .research-news ul{padding-left:1.4em;margin:0 0 18px;line-height:1.8;color:#45585b}
 .home .news-related-category{font-size:14px;color:#4b5f61;margin:14px 0}
@@ -972,6 +982,7 @@ NEWS_PROGRESS_CSS = """
 @media(max-width:480px){.home .news-progress{padding:16px;margin:30px 0;border-radius:16px}.home .news-progress .ignition-dashboard{padding:14px}.home .news-progress .tree-heading{font-size:.97rem}.home .news-progress .tree-tasks>li{font-size:.88rem;gap:7px}.home .news-progress .tree-legend{gap:8px 12px}}
 """
 (OUT/'news-progress-v4.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
+(OUT/'news-progress-v5.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
 
 def news_progress_markup(article_id, zh):
     data=NEWS_PROGRESS[article_id]
@@ -1057,7 +1068,7 @@ def publish_topics(zh):
         if category: schema['articleSection']=category[1]
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
-        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v4.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v5.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     def intro(title,description):
@@ -1080,7 +1091,7 @@ def publish_topics(zh):
         for key,path,name in entries:
             current=' aria-current="page"' if key==active else ''
             items.append(f'<a href="{absolute(prefix+path)}"{current}>{esc(name)}</a>')
-        return f'<div class="news-category-nav" role="navigation" aria-label="{T("Research update categories","科研动态分类")}">{"".join(items)}</div>'
+        return f'<div class="news-category-nav" role="navigation" aria-label="{T("Research update categories","科研动态分类")}">{" ".join(items)}</div>'
     records=[]
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1098,7 +1109,8 @@ def publish_topics(zh):
         category_path,category_title,_=categories[category]
         category_label=f'<a class="news-category-label" href="{absolute(prefix+category_path)}">{esc(category_title)}</a>'
         detail=re.sub(r'<h3([^>]*)>(.*?)</h3>',r'<h1\1>\2</h1>',article,count=1,flags=re.S)
-        detail=detail.replace(date_markup,category_label+date_markup,1)
+        meta=f'<div class="news-meta">{category_label} <span class="news-meta-separator" aria-hidden="true">·</span> {date_markup}</div>'
+        detail=detail.replace(date_markup,meta,1)
         snapshot=''
         summary=''
         if category=='development':
@@ -1112,7 +1124,7 @@ def publish_topics(zh):
         detail=detail.replace('</article>',snapshot+'</article>',1)
         write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date,categories[category])
         read_label=T("Read R&D update and Lighting Project progress","查看研发全文与点亮工程进度") if category=='development' else T("Read full news article","阅读全文")
-        preview=f'<article class="news-preview" id="{article_id}" data-category="{category}">{category_label}{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></article>'
+        preview=f'<article class="news-preview" id="{article_id}" data-category="{category}">{meta}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></article>'
         records.append((date,preview,article,item_url,category,headline))
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
@@ -1120,7 +1132,7 @@ def publish_topics(zh):
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
     def archive_body(rows,active):
-        return '<section class="news-archive"><div class="wrap">'+categories_nav(active)+''.join(row[1] for row in rows)+'</div></section>'
+        return '<section class="news-archive news-list"><div class="wrap">'+categories_nav(active)+''.join(row[1] for row in rows)+'</div></section>'
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+archive_body(records,'all'))
     for category,(path,title,description) in categories.items():
         selected=[row for row in records if row[4]==category]

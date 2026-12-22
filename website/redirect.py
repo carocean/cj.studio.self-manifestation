@@ -39,3 +39,16 @@ for page in sorted(OUT.rglob('*.html')):
 <script>location.replace({json.dumps(dest)} + location.search + location.hash);</script>
 </head><body><main><h1>{title}</h1><p><a href="{dest_html}">{message}</a></p></main></body></html>''', encoding='utf-8')
 print(f'Generated {len(list(OUT.rglob("*.html")))} permanent migration pages.')
+
+# Do not leave a second machine-readable theory identity at the migrated site.
+# The HTML overview still redirects one-to-one to its official root URL.
+for filename in ('theory-index.json', 'glossary.json', 'research-status.json'):
+    (OUT / filename).unlink(missing_ok=True)
+(OUT / 'llms.txt').write_text(
+    '# On Self-Manifestation (自显论) — official website moved\n\n'
+    '- [Official research website](' + ROOT + ')\n'
+    '- [Official machine-readable reading guide](' + ROOT + 'llms.txt)\n'
+    '- [English theory overview](' + ROOT + 'overview.html)\n'
+    '- [中文理论总述](' + ROOT + 'zh/overview.html)\n',
+    encoding='utf-8',
+)

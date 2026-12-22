@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Regression gate for theory discovery; verify actual generated HTML and public indexes."""
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree as ET
+
+OUT = Path(sys.argv[1]).resolve()
+BASE = (sys.argv[2] if len(sys.argv) > 2 else 'https://carocean.github.io').rstrip('/') + '/'
+NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+def load(name):
+    return json.loads((OUT/name).read_text(encoding='utf-8'))
+
+def local_path(url):
+    u = urlsplit(url)
+    require(url.startswith(BASE) and not u.query, 'Not a canonical public URL: ' + url)
+    path = unquote(urlsplit(BASE).path)
+    relative = unquote(u.path)[len(path):]
+    return OUT/(relative+'index.html' if relative.endswith('/') or not relative else relative)
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.ids = set()
+        self.canonical = []
+        self.alternates = {}
+        self.schemas = []
+        self.lang = None
+        self.script = None
+        self.feed(path.read_text(encoding='utf-8'))
+        self.close()
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        if 'id' in attrs:
+            self.ids.add(attrs['id'])
+        if tag == 'a' and 'href' in attrs:
+            self.links.append(attrs['href'])
+        if tag == 'html':
+            self.lang = attrs.get('lang')
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonical.append(attrs['href'])
+        if tag == 'link' and attrs.get('rel') == 'alternate':
+            self.alternates[attrs['hreflang']] = attrs['href']
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.script = []
+
+    def handle_data(self, data):
+        if self.script is not None:
+            self.script.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.script is not None:
+            self.schemas.append(json.loads(''.join(self.script)))
+            self.script = None
+
+cache = {}
+def page(url):
+    p = local_path(url)
+    require(p.is_file(), f'Broken generated URL: {url}')
+    if p not in cache:
+        cache[p] = Page(p)
+    parsed = cache[p]
+    require(parsed.canonical == [url.split('#')[0]], 'Canonical mismatch: ' + url)
+    fragment = urlsplit(url).fragment
+    if fragment:
+        require(unquote(fragment) in parsed.ids, 'Broken section anchor: ' + url)
+    return parsed
+
+def has_link(parsed, source, destination):
+    return destination in {urljoin(source, x) for x in parsed.links}
+
+index, glossary, status = map(load, ('theory-index.json','glossary.json','research-status.json'))
+editions = index['editions']
+require(set(editions) == {'zh-CN','en'}, 'Missing edition')
+require(index['identity'] == glossary['identity'] == status['identity'], 'Conflicting identities')
+require(index['identity']['official_website'] == BASE, 'Wrong site identity')
+sitemap = {a.text for a in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',NS)}
+all_catalogued = set()
+for lang, ed in editions.items():
+    zh = lang == 'zh-CN'
+    overview = ed['overview_url']
+    home = BASE+('zh/' if zh and BASE=='https://carocean.github.io/' else 'zh/home.html' if zh else '')
+    o = page(overview)
+    toc = page(ed['contents_url'])
+    require(o.lang == lang, 'Wrong overview language: ' + lang)
+    require(o.alternates == {k:v['overview_url'] for k,v in editions.items()}, 'Missing reciprocal overview alternates')
+    require(overview in sitemap, 'Overview missing in sitemap')
+    require(has_link(page(home), home, overview), 'Homepage missing overview entry')
+    require(has_link(o, overview, ed['contents_url']), 'Overview missing contents entry')
+    require(o.schemas[0]['mainEntity']['@id'] == BASE+'#book', 'Wrong book identity on overview')
+    for href in o.links:
+        url = urljoin(overview, href)
+        if url.startswith(ed['contents_url']+'#') or url.startswith(editions['zh-CN']['contents_url']+'#'):
+            page(url)
+
+    require(len(ed['sections']) == ed['section_count'], 'Section count mismatch')
+    count = 0
+    for section in ed['sections']:
+        # Every section link points to the real directory anchor; every chapter
+        # points back to the overview/section, including the whole book corpus.
+        section_url = overview+'#'+section['id']
+        page(section_url)
+        require(section['name'] and section['description'], 'Missing section name or role')
+        toc_anchor = ed['contents_url']+'#'+section['name'].lower().replace(' ','-')
+        page(toc_anchor)
+        entries = section['chapters'] + [r for g in section['groups'] for r in g['chapters']]
+        require(set(section['ordered_chapter_urls']) == {r['url'] for r in entries} and len(entries)==len(section['ordered_chapter_urls']), 'Lost or duplicated chapter order')
+        for row in entries:
+            url = row['url']
+            require(url not in all_catalogued and url in sitemap, 'Duplicate or unlisted chapter: '+url)
+            all_catalogued.add(url)
+            ch = page(url)
+            require(ch.lang == lang,'Wrong chapter language: '+url)
+            require(has_link(ch,url,overview) and has_link(ch,url,section_url) and has_link(ch,url,ed['contents_url']), 'Chapter cannot navigate back to whole theory: '+url)
+            require(ch.schemas[0]['isPartOf']['@id']==BASE+'#book','Chapter has inconsistent book identity: '+url)
+            require(has_link(toc,ed['contents_url'],url),'Chapter missing in actual contents HTML: '+url)
+            count += 1
+    require(count == ed['catalog_chapter_count'], 'Catalog count mismatch')
+    for entry in ed['front_matter']:
+        require(has_link(o,overview,entry['url']) and page(entry['url']).lang==lang, 'Broken front matter path')
+    for file in ('llms.txt','theory-index.json','glossary.json','research-status.json'):
+        require(has_link(o,overview,BASE+file), 'Overview missing machine-readable file '+file)
+    for record in status['languages'][lang]['records']:
+        require(record['url'] in sitemap and page(record['url']).lang == lang, 'News URL is not a public article')
+        require(record['summary'] and record['title'], 'Missing public news summary')
+        if record['category']=='development':
+            value=record['observation_domain_estimate_percent']
+            require(isinstance(value,int) and 0<=value<=100 and f'value="{value}"' in local_path(record['url']).read_text(encoding='utf-8'), 'Status estimate does not match public progress dashboard')
+        else:
+            require('observation_domain_estimate_percent' not in record, 'General news has an R&D progress estimate')
+    latest = status['languages'][lang]['latest_development']
+    first_rd = next((r for r in status['languages'][lang]['records'] if r['category']=='development'),None)
+    require(latest and first_rd and latest['date']==first_rd['date'] and latest['url']==first_rd['url'], 'Latest public development does not match archive order')
+    require(has_link(o,overview,latest['url']), 'Overview not linked to latest actual public development')
+    print(f'{lang}: {count} catalog entries, {len(ed["sections"])} sections, overview, identity, return paths and public R&D link verified')
+for item in index['additional_published_pages']:
+    require(item['url'] not in all_catalogued and item['url'] in sitemap, 'Auxiliary page not published')
+    page(item['url'])
+for term in glossary['terms']:
+    require(set(term['primary_source'])==set(editions), 'Missing term source')
+    for lang, url in term['primary_source'].items():
+        require(url in all_catalogued and page(url).lang==lang, 'Glossary source not catalogued')
+llms=(OUT/'llms.txt').read_text(encoding='utf-8')
+for link in re.findall(r'\]\((https://[^)]+)\)',llms):
+    if link.startswith(BASE):
+        require(local_path(link).is_file(), 'llms.txt has broken public URL '+link)
+for lang in editions:
+    require(editions[lang]['overview_url'] in llms, 'llms.txt lacks bilingual overview')
+print(f'Discovery verification passed: {len(all_catalogued)} chapters, {len(glossary["terms"])} bilingual term notes, {len(sitemap)} canonical pages.')

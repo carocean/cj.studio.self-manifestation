@@ -851,7 +851,7 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v6.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -920,6 +920,14 @@ NEWS_PROGRESS = {
 }
 
 NEWS_PROGRESS_CSS = """
+.home.news-detail-page .news-archive{padding:36px 0 76px}
+.home.news-detail-page .research-news{max-width:820px;margin:0 auto 40px}
+.home.news-detail-page .research-news{font-size:17px}
+.home.news-detail-page .research-news h1{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.035em;line-height:1.18;margin:18px 0 24px}
+.home.news-detail-page .research-news .news-lead{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.55;color:#344e50;margin:0 0 30px}
+.home.news-detail-page .research-news p{font-size:17px;line-height:1.78}
+.home #updates .news-category-nav{margin:0 0 24px}
+@media(max-width:680px){.home.news-detail-page .news-archive{padding:24px 0 46px}.home.news-detail-page .research-news h1{font-size:clamp(1.8rem,7.2vw,2.4rem);margin:15px 0 20px}.home.news-detail-page .research-news p{font-size:16px;line-height:1.75}}
 .home .news-progress{margin:40px 0 26px;padding:clamp(16px,3.5vw,34px);background:#101819;color:#f2f5f4;border-radius:22px;color-scheme:dark}
 .home .news-progress h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;letter-spacing:-.015em;margin:0 0 8px;border:0;padding:0;color:#fff}
 .home .news-progress .ignition-kicker{font-size:.74rem;font-weight:650;letter-spacing:.14em;color:#c4ac80;margin:0 0 10px}
@@ -961,55 +969,19 @@ NEWS_PROGRESS_CSS = """
 .home .news-progress .tree-milestone{margin:8px 0 0;font-size:.79rem;font-weight:550;line-height:1.5}
 .home .news-progress .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
-
-/* Editorial design: a purposeful, spacious newsroom, with existing research branding. */
-.home.news-hub main{background:#f4f6f5}
-.home.news-hub .topic-breadcrumb{background:#f4f6f5;padding:18px 0 6px}
-.home.news-hub .news-list{padding:34px 0 76px;background:#f4f6f5}
-.home.news-hub .news-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 30px}
-.home.news-hub .news-heading h1{font-size:clamp(2.7rem,5.6vw,4.35rem);line-height:1.07;letter-spacing:-.04em;margin:0;color:#1a2f33;font-weight:740;text-wrap:balance}
-.home .news-category-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;border-bottom:1px solid #d9e2e0}
+.home .news-list{padding-top:24px}
+.home .news-category-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin:0 0 28px;padding:0;border-bottom:1px solid #d9e2e0}
 .home .news-category-nav a{display:inline-flex;position:relative;min-height:46px;align-items:center;white-space:nowrap;padding:8px 0;border:0;border-bottom:2px solid transparent;background:none;color:#687b7e;font-size:15px;font-weight:560;line-height:1.35;text-decoration:none}
 .home .news-category-nav a:hover{color:#155e61}
 .home .news-category-nav a[aria-current="page"]{color:#173d40;border-bottom-color:#277d79;font-weight:700}
 .home .news-category-nav a:focus-visible{outline:2px solid #b48b58;outline-offset:3px}
-.home .news-meta{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:5px;min-height:24px;margin:0 0 12px}
-.home .news-meta .news-category-label{color:#17656c;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.015em;text-decoration:none}
-.home .news-meta .news-meta-separator{font-size:13px;color:#9aabab}
-.home .news-meta time{display:inline-block;margin:0;font-size:13px;line-height:1.5;color:#64777b;font-weight:500;font-variant-numeric:tabular-nums}
-.home .news-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
-.home .news-preview.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6eae8;border-radius:24px;overflow:hidden;max-width:none;margin:0;padding:0;min-width:0;box-shadow:0 2px 10px rgba(23,50,50,.035);transition:border-color .18s,box-shadow .18s}
-.home .news-preview.news-card:hover{border-color:#cddbd8;box-shadow:0 5px 18px rgba(23,50,50,.07)}
-.home .news-card .news-card-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;padding:35px}
-.home .news-card .news-card-copy h3{font-size:clamp(1.45rem,2.35vw,2.05rem);line-height:1.24;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance;overflow-wrap:anywhere;color:#1d3539;font-weight:730}
-.home .news-card .news-card-copy h3 a{color:inherit;text-decoration:none}
-.home .news-card .news-card-copy h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.home .news-card .news-card-copy p{font-size:16px;line-height:1.65;color:#526669;margin:0 0 20px;max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.home .news-card .news-progress-summary{display:block;margin:0 0 18px;font-size:13px;font-weight:550;color:#426c6c;line-height:1.5}
-.home .news-card .news-read{margin-top:auto;color:#17656c;font-size:15px;font-weight:630;text-decoration:none;padding:3px 0}
-.home .news-card .news-read:hover{text-decoration:underline;text-underline-offset:4px}
-.home .news-card.news-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-.home .news-card.news-feature.news-feature-text{grid-template-columns:minmax(0,1fr)}
-.home .news-card.news-feature .news-card-copy{padding:clamp(32px,4.5vw,60px);justify-content:center}
-.home .news-card.news-feature .news-card-copy h3{font-size:clamp(2rem,3.5vw,3.1rem);letter-spacing:-.035em}
-.home .news-card.news-feature .news-card-copy p{font-size:clamp(1rem,1.45vw,1.16rem);-webkit-line-clamp:4}
-.home .news-card.news-feature .news-read{margin-top:8px}
-.home .news-card .news-cover{margin:0;min-width:0;min-height:330px;background:#182b2f;display:block;position:relative;overflow:hidden}
-.home .news-card .news-cover img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.home #updates{background:#f4f6f5}
-.home #updates .news-category-nav{margin:0 0 24px}
-.home #updates .news-card.news-home-latest{margin:0 0 18px}
-.home #updates .news-card.news-home-latest .news-card-copy{padding:34px 40px}
-.home #updates .news-related-category{margin:16px 0 24px}
-.home.news-detail-page .news-archive{padding:36px 0 76px}
-.home.news-detail-page .research-news{max-width:820px;margin:0 auto 40px}
-.home.news-detail-page .research-news{font-size:17px}
-.home.news-detail-page .research-news h1{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.035em;line-height:1.18;margin:18px 0 24px}
-.home.news-detail-page .research-news .news-lead{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.55;color:#344e50;margin:0 0 30px}
-.home.news-detail-page .research-news p{font-size:17px;line-height:1.78}
-@media(max-width:900px){.home.news-hub .news-heading{display:block;margin-bottom:23px}.home.news-hub .news-heading h1{margin-bottom:18px}.home .news-editorial-grid{gap:18px}.home .news-card.news-feature .news-card-copy{padding:32px}.home .news-card.news-feature .news-card-copy h3{font-size:clamp(1.75rem,4vw,2.5rem)}}
-@media(max-width:680px){.home.news-hub .topic-breadcrumb{padding:14px 0 4px}.home.news-hub .news-list{padding:20px 0 46px}.home.news-hub .news-heading{margin-bottom:20px;gap:0}.home.news-hub .news-heading h1{font-size:2.55rem;line-height:1.1;margin:0 0 16px}.home .news-category-nav{gap:6px 21px;flex-wrap:wrap}.home .news-category-nav a{font-size:14px;min-height:42px;padding:8px 0}.home .news-editorial-grid{grid-template-columns:minmax(0,1fr);gap:16px}.home .news-card.news-feature{display:flex;flex-direction:column;grid-column:auto}.home .news-card.news-feature .news-card-copy,.home .news-card .news-card-copy,.home #updates .news-card.news-home-latest .news-card-copy{padding:23px}.home .news-card .news-cover{aspect-ratio:16/9;min-height:0}.home .news-preview.news-card{border-radius:18px}.home .news-card.news-feature .news-card-copy h3{font-size:clamp(1.65rem,6.2vw,2.1rem);line-height:1.24}.home .news-card .news-card-copy h3{font-size:clamp(1.4rem,5.5vw,1.75rem);line-height:1.3}.home .news-card .news-card-copy p{font-size:16px;line-height:1.6;-webkit-line-clamp:3}.home .news-card.news-feature .news-card-copy p{font-size:16px}.home .news-meta{margin-bottom:9px}.home.news-detail-page .news-archive{padding:24px 0 46px}.home.news-detail-page .research-news h1{font-size:clamp(1.8rem,7.2vw,2.4rem);margin:15px 0 20px}.home.news-detail-page .research-news p{font-size:16px;line-height:1.75}}
-@media(prefers-reduced-motion:reduce){.home .news-preview.news-card{transition:none}}
+.home .news-meta{display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:5px;min-height:25px;margin:0 0 10px}
+.home .news-meta .news-category-label{display:inline-block;color:#17656c;font-size:14px;font-weight:650;padding:2px 8px;border-radius:4px;background:#e8f1ef;text-decoration:none;line-height:1.5}
+.home .news-meta .news-meta-separator{font-size:12px;color:#8da1a1}
+.home .news-meta time{display:inline-block;margin:0;font-size:13px;line-height:1.5;color:#617376;font-weight:500;font-variant-numeric:tabular-nums}
+.home .news-list .news-preview{margin-top:22px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid #e1e9e8}
+.home .news-list .news-preview:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:760px){.home .news-list{padding-top:16px}.home .news-category-nav{gap:6px 21px;margin-bottom:22px}.home .news-category-nav a{font-size:14px;min-height:42px;padding:8px 0}.home .news-meta{column-gap:8px}.home .news-list .news-preview{margin-top:18px;margin-bottom:26px;padding-bottom:21px}}
 .home .news-archive .research-news h2{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.35;margin:30px 0 14px;border:0;padding:0;color:#20363a}
 .home .news-archive .research-news ul{padding-left:1.4em;margin:0 0 18px;line-height:1.8;color:#45585b}
 .home .news-related-category{font-size:14px;color:#4b5f61;margin:14px 0}
@@ -1019,6 +991,7 @@ NEWS_PROGRESS_CSS = """
 (OUT/'news-progress-v4.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
 (OUT/'news-progress-v5.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
 (OUT/'news-progress-v6.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
+(OUT/'news-progress-v7.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
 
 def news_progress_markup(article_id, zh):
     data=NEWS_PROGRESS[article_id]
@@ -1104,7 +1077,7 @@ def publish_topics(zh):
         if category: schema['articleSection']=category[1]
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
-        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v6.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     def intro(title,description):
@@ -1160,41 +1133,22 @@ def publish_topics(zh):
         detail=detail.replace('</article>',snapshot+'</article>',1)
         write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date,categories[category],layout='news-detail-page')
         read_label=T("Read R&D update and Lighting Project progress","查看研发全文与点亮工程进度") if category=='development' else T("Read full news article","阅读全文")
-        preview=f'<article class="news-preview news-card" id="{article_id}" data-category="{category}"><div class="news-card-copy">{meta}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></div></article>'
+        preview=f'<article class="news-preview" id="{article_id}" data-category="{category}">{meta}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></article>'
         records.append((date,preview,article,item_url,category,headline))
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
-    def decorate_feature(row,home=False):
-        preview=row[1]
-        if home:
-            return preview.replace('class="news-preview news-card"','class="news-preview news-card news-home-latest"',1)
-        # Only the current general-news feature uses the already-published conceptual art.
-        # It is an editorial illustration, not a model visualization or an experimental result.
-        if row[4]=='news' and row[3].endswith('/news/2026-12-22-ai-engineering.html'):
-            image=absolute('images/website/observer-field.webp')
-            cover=f'<figure class="news-cover"><img src="{image}" alt="{T("Lighting Project concept art","点亮工程概念艺术图")}" width="1536" height="1024" decoding="async"></figure>'
-            preview=preview.replace('<div class="news-card-copy">',cover+'<div class="news-card-copy">',1)
-            return preview.replace('class="news-preview news-card"','class="news-preview news-card news-feature"',1)
-        return preview.replace('class="news-preview news-card"','class="news-preview news-card news-feature news-feature-text"',1)
-    def archive_body(rows,active,title):
-        cards=[]
-        for i,row in enumerate(rows):
-            # The general-news/combined archive highlights its first item; R&D stays a comparable two-column catalogue.
-            cards.append(decorate_feature(row) if i==0 and active!='development' else row[1])
-        return ('<section class="news-archive news-list"><div class="wrap"><div class="news-heading">'
-                f'<h1>{esc(title)}</h1>{categories_nav(active)}</div>'
-                +'<div class="news-editorial-grid">'+''.join(cards)+'</div></div></section>')
-    write_topic('news.html',news_title,news_desc,archive_body(records,'all',news_title),layout='news-hub')
+    def archive_body(rows,active):
+        return '<section class="news-archive news-list"><div class="wrap">'+categories_nav(active)+''.join(row[1] for row in rows)+'</div></section>'
+    write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+archive_body(records,'all'))
     for category,(path,title,description) in categories.items():
         selected=[row for row in records if row[4]==category]
-        write_topic(path,title,description,archive_body(selected,category,title),layout='news-hub')
-    # Keep a single latest preview on the homepage; use the editorial card geometry without repeating the hero image.
-    for row in records:
-        _,preview,article,item_url,_,_=row
-        page=page.replace(article,categories_nav()+decorate_feature(row,home=True) if item_url==records[0][3] else '')
+        write_topic(path,title,description,intro(title,description)+archive_body(selected,category))
+    # Keep a single latest preview on the homepage, and provide direct links to both categories.
+    for _,preview,article,item_url,_,_ in records:
+        page=page.replace(article,categories_nav()+preview if item_url==records[0][3] else '')
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
         page=page.replace('href="#'+article_id+'"','href="'+item_url+'"')
     latest_by_category=[]

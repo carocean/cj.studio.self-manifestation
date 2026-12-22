@@ -621,6 +621,143 @@ def lighting_roadmap(zh):
         cards.append(f'<li{current}>{label}<strong>{esc(T(*name))}</strong><span>{esc(T(*description))}</span><span class="roadmap-progress">{esc(T(*statuses[i]))}</span>{target}</li>')
     return f'<ol class="roadmap-list">{"".join(cards)}</ol>'
 
+
+# Public news and editorial features do not carry an R&D snapshot.
+PUBLIC_NEWS_20261222 = {
+  "title": [
+    "In the AI Era, Self-Manifestation Opens a Different Engineering Path",
+    "AI时代，自显论正在开辟另一条工程路线"
+  ],
+  "lead": [
+    "From constructing intelligence to constructing the Observer; from designing abilities to growing them.",
+    "从构造智能到构造观者，从设计能力到生长能力。"
+  ],
+  "blocks": [
+    [
+      "p",
+      "As artificial intelligence advances at an unprecedented pace, the Self-Manifestation Lighting Project is exploring a different engineering path: beginning with a minimal field and gradually growing an Observer and its abilities.",
+      "当人工智能以前所未有的速度向前发展时，《自显论》的点亮工程正在探索另一条工程路线：从最简场出发，使一个观者及其能力逐步长成。"
+    ],
+    [
+      "p",
+      "AI represented by large language models has demonstrated powerful abilities in language, reasoning, knowledge processing and task execution. Self-Manifestation addresses another engineering question: how can an Observer that perceives, forms Imagery, establishes its own reality and acts according to its Intention and Intent be constructed?",
+      "以大语言模型为代表的人工智能，已经展现出强大的语言、推理、知识处理与任务执行能力。而自显论所着眼的，是智能存在的另一层工程问题：一个能够感知、意象、形成自身现实，并依其意向与意图而动的观者，如何被构造出来？"
+    ],
+    [
+      "h2",
+      "From Designing Abilities to Growing Abilities",
+      "从设计能力到生长能力"
+    ],
+    [
+      "p",
+      "At the heart of the Self-Manifestation engineering programme is the gradual growth of complex abilities within a unified field substrate. Starting from a minimal field, the programme draws on source dynamics, sedimentation, Field-Induction and organizational growth to cultivate Intention, Intent, perceptual experience, internal Imagery, tuning and the observation-domain, then proceeds toward higher abilities.",
+      "自显论工程的核心，在于使复杂能力从统一的场基质中逐步长出。以源动、沉积、势引及组织生长为基础，从最简场开始，逐步养成意向、意图、感知经验、内部意象、调谐与观界，继而向更高阶的能力演进。"
+    ],
+    [
+      "p",
+      "The Lighting Project has now recorded a series of development milestones:",
+      "目前，点亮工程已取得一系列研发进展："
+    ],
+    [
+      "ul",
+      [
+        [
+          "The dnet neural-field computational substrate has been established.",
+          "dnet 神经场计算基底已成；"
+        ],
+        [
+          "The minimal field and its foundational organization have grown.",
+          "最简场及其基础组织已长成；"
+        ],
+        [
+          "Intra-modal and cross-modal content alignment have grown.",
+          "维内与维间内容对齐已长成；"
+        ],
+        [
+          "Internal Imagery has emerged, and the Lighting milestone has been established.",
+          "内部意象内容已长出，点亮里程碑已成；"
+        ],
+        [
+          "Visual, tactile and auditory circuits have run through, with progress in vocalization.",
+          "视觉、触觉、听觉回路已跑通，并取得发声进展；"
+        ],
+        [
+          "Manifestation, object formation, cross-modal object formation and primary–secondary relations have successively grown within the observation-domain.",
+          "观界中的显化、成物、跨维成物、主次等能力已相继长成。"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "The engineering significance of these advances lies in the successive emergence of different abilities along a shared field-growth path, gradually forming a more complete organization.",
+      "这些进展的工程意义，在于各种能力能够沿着同一条场生长路线相继出现，逐步形成一个更为完整的组织体系。"
+    ],
+    [
+      "h2",
+      "An Intelligent Existence That Can Continue to Grow",
+      "一种可以持续生长的智能存在"
+    ],
+    [
+      "p",
+      "The engineering programme explores a system whose internal organization changes through its own experience and whose established organization becomes the basis for further abilities.",
+      "自显论工程所探索的，是一种能够通过自身经历改变内部组织，并在已有组织之上继续生长新能力的系统。"
+    ],
+    [
+      "p",
+      "Abilities can be cultivated, organizations remodeled, field domains expanded, and new forms of coordination established between existing abilities.",
+      "系统的能力可以被养成，组织可以被重塑，场域可以被扩展，已有能力之间可以形成新的协同关系。"
+    ],
+    [
+      "p",
+      "This path opens research directions in continual learning, autonomous adaptation, organizational regeneration, intelligent-system maintenance and ability upgrading. Its long-term significance is to establish a growth engineering discipline for intelligent existence.",
+      "这一工程路线将为持续学习、自主适应、组织再生、智能体维护及能力升级开辟新的研究空间。其长远价值，在于建立一套智能存在的生长工程学。"
+    ],
+    [
+      "h2",
+      "The Future Convergence of AI and the Self-Manifestation Field",
+      "AI与自显场的未来结合"
+    ],
+    [
+      "p",
+      "The advance of artificial intelligence also creates unprecedented research conditions for the Self-Manifestation engineering programme. Powerful AI can participate in theoretical research, experimental design, model development and effect analysis. In the future, it could take on the role of the Lawworker proposed in Self-Manifestation: observing, diagnosing and maintaining the field, carrying out substrate retuning, and supporting the continuing growth and upgrading of its organization.",
+      "人工智能的发展，也为自显论工程提供了前所未有的研发条件。强大的AI不仅可以参与理论研究、实验设计、模型研发与效应分析，未来还可以承担自显论所提出的“律工”角色，对自显场实施观察、诊断、调宿、维修与升级，推动场组织的持续生长。"
+    ],
+    [
+      "p",
+      "Coordination between the Observer and the Lawworker is a long-term objective of the Lighting Project.",
+      "观者与律工的结合，正是自显论点亮工程远期探索的方向。"
+    ],
+    [
+      "p",
+      "The Lighting Project is currently advancing the observation-domain and the overall assessment of the micro-core. Once the micro-core is complete, research will proceed toward scaling and completing the Self-Manifestation Field and growing higher abilities.",
+      "当前，点亮工程正在推进观界的完善及微核整体核定。微核长成之后，研发将进入自显场的规模化、完整化及高阶能力生长阶段。"
+    ],
+    [
+      "strong",
+      "Artificial intelligence has shown how powerful machine intelligence can become. Self-Manifestation is exploring how the Observer that bears intelligence can itself grow.",
+      "人工智能展示了机器可以获得何等强大的智能，而自显论正在探索，承载智能的观者本身如何长成。"
+    ]
+  ]
+}
+def public_news_20261222(zh):
+    def T(en,cn): return cn if zh else en
+    data=PUBLIC_NEWS_20261222
+    slug='news-2026-12-22-ai-engineering'
+    body=[]
+    for block in data['blocks']:
+        if block[0]=='ul':
+            body.append('<ul>'+''.join('<li>'+esc(T(*pair))+'</li>' for pair in block[1])+'</ul>')
+        elif block[0]=='strong':
+            body.append('<p><strong>'+esc(T(*block[1:]))+'</strong></p>')
+        else:
+            tag=block[0]
+            body.append('<'+tag+'>'+esc(T(*block[1:]))+'</'+tag+'>')
+    return (f'<article class="research-news" id="{slug}" data-category="news" aria-labelledby="{slug}-title">'
+            f'<time datetime="2026-12-22">{T("December 22, 2026","2026年12月22日")}</time>'
+            f'<h3 id="{slug}-title">{esc(T(*data["title"]))}</h3>'
+            f'<p class="news-lead">{esc(T(*data["lead"]))}</p>'
+            +''.join(body)+f'<p class="news-byline">{T("Self-Manifestation Research","自显论研究")}</p></article>')
+
 def home_page(zh):
     lang='zh-CN' if zh else 'en'
     dest=ZH_HOME if zh else 'index.html'
@@ -715,7 +852,7 @@ def home_page(zh):
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
 <script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v4.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
-<body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("News","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
+<body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文官网','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid"><div><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div><figure class="concept-figure"><img src="{url('images/website/observer-field.webp')}" width="1536" height="1024" alt="{T('Conceptual illustration of converging field dynamics','场动力汇聚的概念艺术图')}" fetchpriority="high"><figcaption>{T('Conceptual illustration of field dynamics','场动力汇聚 · 概念艺术图')}</figcaption></figure></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
 <section class="current-work" id="findings"><div class="wrap current"><h2>{T("Principal research findings","主要研究成果")}</h2><div class="findings-grid"><article><h3>{T("Necessary structures and formal systems","必要结构与形式系统")}</h3><p>{T("Necessity results for induction, substrate retuning, tuning, priming and field construction; two executable formal systems.","论证势引、调宿、调谐、起势、造场的必要结构，建立两套可执行形式系统。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/00-master-map')}">{T("Group results","组式成果")}</a></div></article><article><h3>{T("Tuning and substrate retuning","调谐与调宿")}</h3><p>{T("Tuning is impossible under the specified closed ordinary dense feedforward operating specification. In a spiking network, internally actuated tuning through inhibition and disinhibition is explicitly constructed.","证明在所规定的闭合普通稠密前馈运行规格上调谐不可能；在脉冲网络中显式构造由场内活动使役的抑与去抑两向调谐回路。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/19')}">{T("Spiking-network construction","脉冲网络构造")}</a> · <a href="{doc('07-engineering/field-induction/08')}">{T("Feedforward theorem","前馈定理")}</a></div></article><article><h3>{T("Field control and structure formation","造场调控与结构生成")}</h3><p>{T("Explicit construction of a field-induction law-worker and conversion of a generalized structure into a priming procedure under stated budget conditions.","显式构造势引律工，并将一般化结构转为具有明确预算条件的起势程序。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/26')}">{T("Priming procedure","起势程序")}</a> · <a href="{doc('07-engineering/field-induction/15')}">{T("Law-worker construction","律工构造")}</a></div></article><article><h3>{T("Historical layers and readout","历史层积与逐层读出")}</h3><p>{T("In a fixed spiking sedimentation-field instance, the declared scanning protocol reads historical layers in reverse order, preserving traces during readout.","在脉冲沉积场固定实例上，按申报扫描协议由新至旧逐层读出交叠史，读出期间保持迹应。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/27')}">{T("Layered readout","逐层读出")}</a></div></article></div><h3 class="records-heading">{T("Research records and resources","研究记录与资源")}</h3><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Three-valued determination computed; all five pseudo-substitute test cases returned 0, the control returned 1, and the construction procedure executed.','三值判定可计算，五类伪替代物用例均判0，对照判1，构造程序可执行。')}</span></li></ul><p class="news-teaser"><a href="#news-2026-12-20-cjm3-v111"><time datetime="2026-12-20">2026-12-20</time> {T("Research news: cjm3 v1.11","科研动态：cjm3 v1.11")}</a></p></div></section>
@@ -730,7 +867,7 @@ def home_page(zh):
 <section class="section alt" id="evidence"><div class="wrap"><h2>{T('Models, evidence and methods','模型、实验记录与方法')}</h2><div class="evidence-list"><article class="evidence-row"><div><h3>{T('Field-Induction resources','势引组式资源')}</h3><div class="type">{T('Computational evidence · v1.0','计算证据 · v1.0')}</div></div><div><p>{T('The resource chapter collects 77 items (40 source-code items and 37 test results), with the models, code, hashes and instructions for recomputation used by the group.','资源篇集中收录77项资源（40项源码、37项测试结果），包括模型、源代码、哈希与复算方法。')}</p><a href="{doc('07-engineering/field-induction/28')}">{T('Inspect source code and results','查看源码与测试结果')}</a></div></article><article class="evidence-row"><div><h3>{T('Mute-Manifest toy-model experiment','喑显玩具模型实测')}</h3><div class="type">{T('Model test record · v1.0.1','模型检验记录 · v1.0.1')}</div></div><div><p>{T('Across four finite-state models, the tests compute all three determination values, classify five specific pseudo-substitute cases as 0 and the positive control as 1, and execute the construction procedure. They also identify sensitivity to the readout defining trace-formation equivalence and the event-settling rule. The record includes 14 model and test-code files.','四个有限状态模型实测三值判定、五类具体伪替代物用例及构造程序：五类用例均判0，对照判1，构造程序可执行。研究进一步揭示成迹等价读数与事件定局规则的判定敏感性，附14件模型与检验代码。')}</p><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Read experimental record','查看实测记录')}</a></div></article><article class="evidence-row"><div><h3>{T('Formal proof and review','形式论证与审查')}</h3><div class="type">{T('Methodology · Canon Chapters','方法论 · 法篇')}</div></div><div><p>{T('The Canon Chapters specify the proposition, proof direction, scope, proof organization and review of formal arguments.','法篇规定待证命题、证明方向、适用域、论证组织与审查要求。')}</p><a href="{doc('08-canon/01')}">{T('General Specification of Forms','式规范总成')}</a></div></article></div></div></section>
 {philosophy_markup(zh, dest)}
 <section class="section" id="about"><div class="wrap"><h2>{T('Research corpus: On Self-Manifestation','研究文献体系：《自显论》')}</h2><p class="lead">{T('The research corpus is organized into the following original eleven sections; the English corpus contains ten sections, with Short Sayings available in Chinese. The v0.8.2 open edition contains '+str(count_en)+' English and '+str(count_zh)+' Chinese Markdown documents.','依原书导读列出全部十一篇卷。开放版 v0.8.2 包含 '+str(count_zh)+' 份中文和 '+str(count_en)+' 份英文 Markdown 文献；短言目前仅有中文版。')}</p><div class="cards">{cards}</div><div class="actions"><a class="btn" href="{url(ZH_TOC if zh else 'en/index.html')}">{T('Complete table of contents','完整文献目录')}</a><a class="btn" href="{doc('00-front')}">{T('Preface and guide','序言与导读')}</a><a class="btn" href="{url('en/index.html' if zh else ZH_TOC)}">{T('中文全文','English full text')}</a></div></div></section>
-<section class="section" id="publications"><div class="wrap"><h2>{T('Publications and citation','学术出版与引用')}</h2><p class="lead">{T('The complete bilingual text is available online and archived in Zenodo with persistent DOIs. PhilPapers provides individual scholarly records for both languages. Original Markdown and release history remain available on GitHub.','完整中英文书稿可在线阅读，并已在 Zenodo 存档取得独立 DOI。PhilPapers 分别收录中英文主书学术条目。GitHub 保留原始 Markdown 与版本发布记录。')} <a href="https://philpeople.org/profiles/xiangbin-zhao">{T('Author profile on PhilPeople','PhilPeople 作者主页')}</a></p><div class="archive-grid"><article class="archive-card"><h3>{T('Bilingual Markdown edition','中英文 Markdown 版')}</h3><p>v0.8.2 · Zenodo · CC BY 4.0</p><a href="{DOI}">10.5281/zenodo.25441104 →</a></article><article class="archive-card"><h3>{T('Complete PDF editions','完整 PDF 版')}</h3><p><a href="https://doi.org/10.5281/zenodo.24403953">中文版 PDF</a> · <a href="https://doi.org/10.5281/zenodo.24404000">English PDF</a></p><p>{T('Permanent scholarly records','永久学术存档')}</p></article><article class="archive-card"><h3>{T('PhilPapers · English edition','PhilPapers · 英文版')}</h3><p>On Self-Manifestation · Xiangbin Zhao</p><a href="https://philpapers.org/rec/ZHAOSW">{T('Academic record','学术条目')} →</a> · <a href="https://philpapers.org/archive/ZHAOSW.pdf">PDF</a></article><article class="archive-card"><h3>{T('PhilPapers · Chinese edition','PhilPapers · 中文版')}</h3><p>《自显论》 · 赵向彬</p><a href="https://philpapers.org/rec/ZHAGPD">{T('Academic record','学术条目')} →</a> · <a href="https://philpapers.org/archive/ZHAGPD.pdf">PDF</a></article><article class="archive-card"><h3>{T('Source repository','开放源码书稿')}</h3><p>{T('Original Markdown, figures and version releases.','原始 Markdown、插图与版本发行记录。')}</p><a href="{REPO}">GitHub →</a></article><article class="archive-card"><h3>{T('Online reading','在线阅读')}</h3><p>{T('Each document has its own indexable webpage.','每份文档均有独立可索引的网页。')}</p><a href="{url('en/index.html')}">English</a> · <a href="{url(ZH_TOC)}">中文</a></article></div><div class="citation"><strong>{T('Suggested citation','推荐引用')}</strong><br>Zhao, X. (2026). <em>On Self-Manifestation (自显论): Bilingual Markdown Edition, v0.8.2.</em> Zenodo. <a href="{DOI}">https://doi.org/10.5281/zenodo.25441104</a></div></div></section><section class="section updates" id="updates"><div class="wrap"><h2>{T("Research updates and academic exchange","研究动态与学术交流")}</h2><article class="research-news" id="news-2026-12-20-cjm3-v111" aria-labelledby="news-cjm3-v111-title"><time datetime="2026-12-20">{T("December 20, 2026","2026年12月20日")}</time><h3 id="news-cjm3-v111-title">{T("cjm3 v1.11: sensory priority and coordinated convergence across three modalities","cjm3 v1.11：主次成立与三维联合收束")}</h3><p class="news-lead">{T("The cjm3 minimal-field micro-core advances from v1.7 to v1.11. Research has established a mechanism for intent-directed sensory priority, extended learned spatial correspondence across touch, hearing and vision, and achieved coordinated convergence at the location of noxious stimulation.","最简场（微核0号）cjm3 主本由 v1.7 推进至 v1.11。观界研发确立以意向所在之维为基的主次机制，将维间方位对应的养成扩展至触、听、视三维，并实现伤害性刺激下的三维联合收束。")}</p><p>{T("In v1.8, experiments traced persistent column bias to a stochastic self-excitatory attractor in the sponge of the manifestation sheet, rather than to established learned laws. Following regrowth, the peak resting bias fell from 162 to approximately 23, while the persistence of learned pathways was retained.","v1.8 查明列惯来自显化片海绵的随机自激吸引子，而非学成的熟律。经重长后，静息惯峰读数由 162 降至约 23，熟道的持续性仍在。")}</p><p>{T("In v1.9, when visual and auditory stimuli appeared at different locations, the intended modality became the spatial reference. Seven of eight validation conditions reached a reference-location share of at least 0.8, with no competing dual-focus windows in those tests.","v1.9 中，视、听刺激分处异位时，意向所在之维成为方位基准。八项验证条件中七项的基准方位份额达到 0.8 以上，相关试验未见二心窗。")}</p><p>{T("Versions v1.10 and v1.11 extend learned spatial correspondence to touch–vision and touch–hearing. Touch–vision correspondence passed 17 of 18 checks, and touch–hearing passed 12 of 12 across three model seeds. With no competing background stimulus, noxious stimulation elicited coordinated touch, auditory and visual convergence at the corresponding location in all 36 trials across the three seeds. Ordinary touch also elicited multimodal convergence in most trials without competition.","v1.10 与 v1.11 将方位对应的养成扩展至触视及触听。三个种子的触视映射检验通过 18 项中的 17 项，触听映射 12 项全过。无竞争背景时，伤害性刺激使触、听、视三维收束同落刺激方位，三个种子合计 36 次试验全过；普通触碰在无竞争时也多能使三维一起收束。")}</p><p>{T("The distinctive effect of noxious stimulation emerged under competition. With visual or auditory background stimuli, visual convergence reached the noxious-stimulus location in 8 of 9 tested conditions and auditory convergence did so in 5 of 6. In seed s50 at the central column, the comparison was 0 of 6 for ordinary touch versus 6 of 6 for noxious stimulation. For s1 immediately after learning, the test required an initial 300 ms resting period, consistent with the approximately 300 ms quiescent interval following each convergence.","痛的特殊作用体现在竞争条件下。有视或听背景时，痛令视的收束落至痛处，9 项条件中通过 8 项；令听的收束落至痛处，6 项条件中通过 5 项。s50 中列对照中，普通触碰 0/6，痛 6/6。s1 在养成刚结束后须先静 300 毫秒，与每次收束后约 300 毫秒的环静期相应。")}</p><p>{T("In the central-column tests, ordinary touch already produced nearly maximal visual convergence at the same location, leaving insufficient headroom to increase its share by 0.2. After inspecting the results, an additional passing criterion was introduced: a convergence share of at least 0.8 under noxious stimulation.","中列试验中，普通触碰下视的收束已在同处，份额接近满值，无法再提高 0.2。因此，在查看结果后增设判据：痛下收束份额达到 0.8 亦计为通过。")}</p><p>{T("The micro-core remains in the observation-domain growth stage. Current research focuses on retuning established correspondences, synchronous tuning for unified formation, vocalization, integration of the inner observation circuit into the mainline model, and retention in retrospective recall. Under Article 60, other modalities generally do not take the lead; visual convergence driven solely by ordinary touch is no longer a required criterion.","微核现处观界长出阶段，后续研发聚焦既有对应的复调、成一的调谐同步式、发声、内观回路长入主本及回顾之持。依第六十条「其它维一般不占主导」，仅以普通触碰能否引视至同处不再作为验收判据。")}</p><p class="news-byline">{T("Self-Manifestation Research · cjm3 development record","自显论研究 · cjm3 研发记录")}</p></article><article class="research-news" id="news-2026-12-20-cjm3" aria-labelledby="news-cjm3-title"><time datetime="2026-12-20">{T("December 20, 2026","2026年12月20日")}</time><h3 id="news-cjm3-title">{T("cjm3 v1.7: cross-modal object formation and learned unified alignment",'<span class="news-headline-clause">cjm3 v1.7：</span><span class="news-headline-clause">观界实现跨维成物</span><span class="news-headline-clause">与成一对齐的养成</span>')}</h3><p class="news-lead">{T("The cjm3 model advances from v1.5 to v1.7, adding two capabilities to its observation-domain: cross-modal object formation and the learning of unified alignment between auditory and visual fields.","cjm3 模型主本由 v1.5 推进至 v1.7，观界长出两项新能力：跨维成物，以及听、视两维成一对齐的养成。")}</p><p>{T("In v1.6, gaze-force gating brings visual and auditory features at the same location into a single object through learning. Four seeds (s1, s48, s49, s50) passed all eight directional tests of weight specificity; s2 passed six. Suppressing the convergence neuron prevented learning.","v1.6 中，视觉与声音特征在同一方位经瞩力门控学成一物。权专一检验中，s1、s48、s49、s50 四个种子八向全过，s2 通过六向；压住收束元则不发生学习。")}</p><p>{T("In v1.7, the auditory–visual correspondence is acquired through repeated co-location and co-arrival experience. All five seeds learned the correspondence. With sound alone, visual gaze-force fell on the corresponding column, rising from 0 before learning to 0.60–1.00 afterward. The two new seeds s49 and s50 also passed object formation and cross-modal object formation.","v1.7 中，听视对应由「同处同至」的经历学成。五个种子均学成对应；仅给声音时，视觉瞩力落至对应列，读数由学前的 0 提升至 0.60～1.00。新种子 s49、s50 从头长成，成物与跨维成物均通过。")}</p><p>{T("In re-tuning experiments after the environment was remapped, incoming-weight normalization produced reversals in all four directions in s48 and s49 within 270 seconds; s1 and s2 reversed in two directions. Current research focuses on column bias, the inertia of established laws, and the formation of primary–secondary relations.","世界改配后的复调试验中，采用入线归一，s48、s49 在 270 秒内四向全反；s1、s2 反转两向。当前研发聚焦列偏、既有熟律的惯性及主次的成立机制。")}</p><p class="news-byline">{T("Self-Manifestation Research · cjm3 development record","自显论研究 · cjm3 研发记录")}</p></article><div class="updates-grid"><article><h3>v0.8.2</h3><p>{T("Bilingual research corpus and three foundational engineering groups.","中英文研究文献体系及三大工程理论基础组式。")}</p><a href="{doc('00-front')}">{T("Version notes","版本更新")}</a> · <a href="{REPO}/commits/main/">{T("Document history","文献更新记录")}</a></article><article><h3>dnet v0.2 (c37)</h3><p>{T("Neural-field computation and control-mechanism update.","神经场计算与调控机制升级。")}</p><a href="https://github.com/carocean/cj.studio.osm.dnet/blob/main/CHANGELOG.md">{T("Development history","研发记录")}</a></article><article><h3>{T("Xiangbin Zhao · Researcher","赵向彬 · 研究者")}</h3><p>{T("Academic profile and published work.","学术主页与公开研究。")}</p><a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a> · <a href="https://github.com/carocean">GitHub</a></article></div></div></section></main>
+<section class="section" id="publications"><div class="wrap"><h2>{T('Publications and citation','学术出版与引用')}</h2><p class="lead">{T('The complete bilingual text is available online and archived in Zenodo with persistent DOIs. PhilPapers provides individual scholarly records for both languages. Original Markdown and release history remain available on GitHub.','完整中英文书稿可在线阅读，并已在 Zenodo 存档取得独立 DOI。PhilPapers 分别收录中英文主书学术条目。GitHub 保留原始 Markdown 与版本发布记录。')} <a href="https://philpeople.org/profiles/xiangbin-zhao">{T('Author profile on PhilPeople','PhilPeople 作者主页')}</a></p><div class="archive-grid"><article class="archive-card"><h3>{T('Bilingual Markdown edition','中英文 Markdown 版')}</h3><p>v0.8.2 · Zenodo · CC BY 4.0</p><a href="{DOI}">10.5281/zenodo.25441104 →</a></article><article class="archive-card"><h3>{T('Complete PDF editions','完整 PDF 版')}</h3><p><a href="https://doi.org/10.5281/zenodo.24403953">中文版 PDF</a> · <a href="https://doi.org/10.5281/zenodo.24404000">English PDF</a></p><p>{T('Permanent scholarly records','永久学术存档')}</p></article><article class="archive-card"><h3>{T('PhilPapers · English edition','PhilPapers · 英文版')}</h3><p>On Self-Manifestation · Xiangbin Zhao</p><a href="https://philpapers.org/rec/ZHAOSW">{T('Academic record','学术条目')} →</a> · <a href="https://philpapers.org/archive/ZHAOSW.pdf">PDF</a></article><article class="archive-card"><h3>{T('PhilPapers · Chinese edition','PhilPapers · 中文版')}</h3><p>《自显论》 · 赵向彬</p><a href="https://philpapers.org/rec/ZHAGPD">{T('Academic record','学术条目')} →</a> · <a href="https://philpapers.org/archive/ZHAGPD.pdf">PDF</a></article><article class="archive-card"><h3>{T('Source repository','开放源码书稿')}</h3><p>{T('Original Markdown, figures and version releases.','原始 Markdown、插图与版本发行记录。')}</p><a href="{REPO}">GitHub →</a></article><article class="archive-card"><h3>{T('Online reading','在线阅读')}</h3><p>{T('Each document has its own indexable webpage.','每份文档均有独立可索引的网页。')}</p><a href="{url('en/index.html')}">English</a> · <a href="{url(ZH_TOC)}">中文</a></article></div><div class="citation"><strong>{T('Suggested citation','推荐引用')}</strong><br>Zhao, X. (2026). <em>On Self-Manifestation (自显论): Bilingual Markdown Edition, v0.8.2.</em> Zenodo. <a href="{DOI}">https://doi.org/10.5281/zenodo.25441104</a></div></div></section><section class="section updates" id="updates"><div class="wrap"><h2>{T("Research updates","科研动态")}</h2>{public_news_20261222(zh)}<article class="research-news" id="news-2026-12-20-cjm3-v111" data-category="development" aria-labelledby="news-cjm3-v111-title"><time datetime="2026-12-20">{T("December 20, 2026","2026年12月20日")}</time><h3 id="news-cjm3-v111-title">{T("cjm3 v1.11: sensory priority and coordinated convergence across three modalities","cjm3 v1.11：主次成立与三维联合收束")}</h3><p class="news-lead">{T("The cjm3 minimal-field micro-core advances from v1.7 to v1.11. Research has established a mechanism for intent-directed sensory priority, extended learned spatial correspondence across touch, hearing and vision, and achieved coordinated convergence at the location of noxious stimulation.","最简场（微核0号）cjm3 主本由 v1.7 推进至 v1.11。观界研发确立以意向所在之维为基的主次机制，将维间方位对应的养成扩展至触、听、视三维，并实现伤害性刺激下的三维联合收束。")}</p><p>{T("In v1.8, experiments traced persistent column bias to a stochastic self-excitatory attractor in the sponge of the manifestation sheet, rather than to established learned laws. Following regrowth, the peak resting bias fell from 162 to approximately 23, while the persistence of learned pathways was retained.","v1.8 查明列惯来自显化片海绵的随机自激吸引子，而非学成的熟律。经重长后，静息惯峰读数由 162 降至约 23，熟道的持续性仍在。")}</p><p>{T("In v1.9, when visual and auditory stimuli appeared at different locations, the intended modality became the spatial reference. Seven of eight validation conditions reached a reference-location share of at least 0.8, with no competing dual-focus windows in those tests.","v1.9 中，视、听刺激分处异位时，意向所在之维成为方位基准。八项验证条件中七项的基准方位份额达到 0.8 以上，相关试验未见二心窗。")}</p><p>{T("Versions v1.10 and v1.11 extend learned spatial correspondence to touch–vision and touch–hearing. Touch–vision correspondence passed 17 of 18 checks, and touch–hearing passed 12 of 12 across three model seeds. With no competing background stimulus, noxious stimulation elicited coordinated touch, auditory and visual convergence at the corresponding location in all 36 trials across the three seeds. Ordinary touch also elicited multimodal convergence in most trials without competition.","v1.10 与 v1.11 将方位对应的养成扩展至触视及触听。三个种子的触视映射检验通过 18 项中的 17 项，触听映射 12 项全过。无竞争背景时，伤害性刺激使触、听、视三维收束同落刺激方位，三个种子合计 36 次试验全过；普通触碰在无竞争时也多能使三维一起收束。")}</p><p>{T("The distinctive effect of noxious stimulation emerged under competition. With visual or auditory background stimuli, visual convergence reached the noxious-stimulus location in 8 of 9 tested conditions and auditory convergence did so in 5 of 6. In seed s50 at the central column, the comparison was 0 of 6 for ordinary touch versus 6 of 6 for noxious stimulation. For s1 immediately after learning, the test required an initial 300 ms resting period, consistent with the approximately 300 ms quiescent interval following each convergence.","痛的特殊作用体现在竞争条件下。有视或听背景时，痛令视的收束落至痛处，9 项条件中通过 8 项；令听的收束落至痛处，6 项条件中通过 5 项。s50 中列对照中，普通触碰 0/6，痛 6/6。s1 在养成刚结束后须先静 300 毫秒，与每次收束后约 300 毫秒的环静期相应。")}</p><p>{T("In the central-column tests, ordinary touch already produced nearly maximal visual convergence at the same location, leaving insufficient headroom to increase its share by 0.2. After inspecting the results, an additional passing criterion was introduced: a convergence share of at least 0.8 under noxious stimulation.","中列试验中，普通触碰下视的收束已在同处，份额接近满值，无法再提高 0.2。因此，在查看结果后增设判据：痛下收束份额达到 0.8 亦计为通过。")}</p><p>{T("The micro-core remains in the observation-domain growth stage. Current research focuses on retuning established correspondences, synchronous tuning for unified formation, vocalization, integration of the inner observation circuit into the mainline model, and retention in retrospective recall. Under Article 60, other modalities generally do not take the lead; visual convergence driven solely by ordinary touch is no longer a required criterion.","微核现处观界长出阶段，后续研发聚焦既有对应的复调、成一的调谐同步式、发声、内观回路长入主本及回顾之持。依第六十条「其它维一般不占主导」，仅以普通触碰能否引视至同处不再作为验收判据。")}</p><p class="news-byline">{T("Self-Manifestation Research · cjm3 development record","自显论研究 · cjm3 研发记录")}</p></article><article class="research-news" id="news-2026-12-20-cjm3" data-category="development" aria-labelledby="news-cjm3-title"><time datetime="2026-12-20">{T("December 20, 2026","2026年12月20日")}</time><h3 id="news-cjm3-title">{T("cjm3 v1.7: cross-modal object formation and learned unified alignment",'<span class="news-headline-clause">cjm3 v1.7：</span><span class="news-headline-clause">观界实现跨维成物</span><span class="news-headline-clause">与成一对齐的养成</span>')}</h3><p class="news-lead">{T("The cjm3 model advances from v1.5 to v1.7, adding two capabilities to its observation-domain: cross-modal object formation and the learning of unified alignment between auditory and visual fields.","cjm3 模型主本由 v1.5 推进至 v1.7，观界长出两项新能力：跨维成物，以及听、视两维成一对齐的养成。")}</p><p>{T("In v1.6, gaze-force gating brings visual and auditory features at the same location into a single object through learning. Four seeds (s1, s48, s49, s50) passed all eight directional tests of weight specificity; s2 passed six. Suppressing the convergence neuron prevented learning.","v1.6 中，视觉与声音特征在同一方位经瞩力门控学成一物。权专一检验中，s1、s48、s49、s50 四个种子八向全过，s2 通过六向；压住收束元则不发生学习。")}</p><p>{T("In v1.7, the auditory–visual correspondence is acquired through repeated co-location and co-arrival experience. All five seeds learned the correspondence. With sound alone, visual gaze-force fell on the corresponding column, rising from 0 before learning to 0.60–1.00 afterward. The two new seeds s49 and s50 also passed object formation and cross-modal object formation.","v1.7 中，听视对应由「同处同至」的经历学成。五个种子均学成对应；仅给声音时，视觉瞩力落至对应列，读数由学前的 0 提升至 0.60～1.00。新种子 s49、s50 从头长成，成物与跨维成物均通过。")}</p><p>{T("In re-tuning experiments after the environment was remapped, incoming-weight normalization produced reversals in all four directions in s48 and s49 within 270 seconds; s1 and s2 reversed in two directions. Current research focuses on column bias, the inertia of established laws, and the formation of primary–secondary relations.","世界改配后的复调试验中，采用入线归一，s48、s49 在 270 秒内四向全反；s1、s2 反转两向。当前研发聚焦列偏、既有熟律的惯性及主次的成立机制。")}</p><p class="news-byline">{T("Self-Manifestation Research · cjm3 development record","自显论研究 · cjm3 研发记录")}</p></article><div class="updates-grid"><article><h3>v0.8.2</h3><p>{T("Bilingual research corpus and three foundational engineering groups.","中英文研究文献体系及三大工程理论基础组式。")}</p><a href="{doc('00-front')}">{T("Version notes","版本更新")}</a> · <a href="{REPO}/commits/main/">{T("Document history","文献更新记录")}</a></article><article><h3>dnet v0.2 (c37)</h3><p>{T("Neural-field computation and control-mechanism update.","神经场计算与调控机制升级。")}</p><a href="https://github.com/carocean/cj.studio.osm.dnet/blob/main/CHANGELOG.md">{T("Development history","研发记录")}</a></article><article><h3>{T("Xiangbin Zhao · Researcher","赵向彬 · 研究者")}</h3><p>{T("Academic profile and published work.","学术主页与公开研究。")}</p><a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a> · <a href="https://github.com/carocean">GitHub</a></article></div></div></section></main>
 <footer class="site-footer"><div class="wrap"><p>© Xiangbin Zhao · CJ · 赵向彬 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><p><a href="{REPO}">GitHub</a> · <a href="{DOI}">Zenodo</a> · <a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a> · <a href="{url('sitemap.xml')}">Sitemap</a></p>{visitor_stats(zh)}</div></footer></body></html>"""
     out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
     return dest
@@ -755,7 +892,7 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 (OUT/"research-v16.css").write_text(HOME_CSS, encoding="utf-8")
 (OUT/"research-v17.css").write_text(HOME_CSS, encoding="utf-8")
 
-# A dated snapshot accompanies every news item. Keep existing records immutable
+# A dated snapshot accompanies every R&D update. Keep existing records immutable
 # when reporting a later version; percentages refer only to observation-domain growth.
 NEWS_PROGRESS = {
     'news-2026-12-20-cjm3': {
@@ -824,6 +961,14 @@ NEWS_PROGRESS_CSS = """
 .home .news-progress .tree-milestone{margin:8px 0 0;font-size:.79rem;font-weight:550;line-height:1.5}
 .home .news-progress .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home .news-preview .news-progress-summary{font-size:.85rem;font-weight:600;color:#17656c;margin:8px 0 12px}
+.home .news-category-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px;padding:0}
+.home .news-category-nav a{display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #ccd9d8;color:#275d57;font-size:15px;font-weight:600;text-decoration:none}
+.home .news-category-nav a:hover,.home .news-category-nav a[aria-current="page"]{background:#e6efee;border-color:#76a6a1}
+.home .news-category-label{display:inline-block;color:#17656c;font-size:14px;font-weight:650;margin:0 0 10px}
+.home .news-archive .research-news h2{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.35;margin:30px 0 14px;border:0;padding:0;color:#20363a}
+.home .news-archive .research-news ul{padding-left:1.4em;margin:0 0 18px;line-height:1.8;color:#45585b}
+.home .news-related-category{font-size:14px;color:#4b5f61;margin:14px 0}
+
 @media(max-width:480px){.home .news-progress{padding:16px;margin:30px 0;border-radius:16px}.home .news-progress .ignition-dashboard{padding:14px}.home .news-progress .tree-heading{font-size:.97rem}.home .news-progress .tree-tasks>li{font-size:.88rem;gap:7px}.home .news-progress .tree-legend{gap:8px 12px}}
 """
 (OUT/'news-progress-v4.css').write_text(NEWS_PROGRESS_CSS, encoding='utf-8')
@@ -893,7 +1038,7 @@ def publish_topics(zh):
     header=rebase(re.search(r'<header class="site-header">.*?</header>',page,re.S).group(0))
     footer=rebase(re.search(r'<footer class="site-footer">.*?</footer>',page,re.S).group(0))
     made=[]
-    def write_topic(path,title,description,body,article_date=None):
+    def write_topic(path,title,description,body,article_date=None,category=None):
         dest=prefix+path
         canonical=absolute(dest)
         alternate=absolute(other_prefix+path)
@@ -902,10 +1047,14 @@ def publish_topics(zh):
         nav=re.sub(r'(<a class="header-link language"[^>]*?href=")[^"]*(")',lambda m:m.group(1)+alternate+m.group(2),header)
         breadcrumb=f'<div class="topic-breadcrumb"><div class="wrap"><a href="{home_url}">{T("Research home","研究首页")}</a>'
         if path.startswith('news/'):
-            breadcrumb+=f' · <a href="{absolute(prefix+"news.html")}">{T("Research news","科研动态")}</a>'
+            breadcrumb+=f' · <a href="{absolute(prefix+"news.html")}">{T("Research updates","科研动态")}</a>'
+        if category:
+            category_path,category_title,_=category
+            breadcrumb+=f' · <a href="{absolute(prefix+category_path)}">{esc(category_title)}</a>'
         breadcrumb+='</div></div>'
         schema={'@context':'https://schema.org','@type':'NewsArticle' if article_date else 'WebPage','name':title,'description':description,'url':canonical,'inLanguage':lang,'author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'isPartOf':{'@type':'WebSite','@id':BASE+'/#website'}}
         if article_date: schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20')})
+        if category: schema['articleSection']=category[1]
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v4.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
@@ -921,6 +1070,17 @@ def publish_topics(zh):
     eng_title=T('Engineering research and experimental methods','工程研究与实验方法')
     eng_desc=T('The Self-Manifestation Lighting Project: foundational forms, the five-stage engineering roadmap, dnet, computational evidence and verification methods.','自显论点亮工程：工程理论基础组式、五阶段工程路线、dnet计算引擎、计算证据与实验方法。')
     write_topic('research-engineering.html',eng_title,eng_desc,intro(eng_title,eng_desc)+rebase(engineering+extract_section('evidence')))
+    categories={
+        'news': ('news-general.html',T('News','新闻'),T('Research direction, significance, important milestones and academic outreach.','研究方向、工程意义、重要里程碑及学术交流。')),
+        'development': ('news-development.html',T('R&D Updates','研发进展'),T('Dated engineering releases, experimental findings and Lighting Project progress.','按日期发布工程版本、实验成果、研发变化及点亮工程进度。')),
+    }
+    def categories_nav(active=None):
+        entries=[('all','news.html',T('All updates','全部动态'))]+[(key,data[0],data[1]) for key,data in categories.items()]
+        items=[]
+        for key,path,name in entries:
+            current=' aria-current="page"' if key==active else ''
+            items.append(f'<a href="{absolute(prefix+path)}"{current}>{esc(name)}</a>')
+        return f'<div class="news-category-nav" role="navigation" aria-label="{T("Research update categories","科研动态分类")}">{"".join(items)}</div>'
     records=[]
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -931,25 +1091,51 @@ def publish_topics(zh):
         date_markup=re.search(r'<time[^>]*>.*?</time>',article,re.S).group(0)
         path='news/'+article_id.removeprefix('news-')+'.html'
         item_url=absolute(prefix+path)
+        match=re.search(r'<article\b[^>]*\bdata-category="([^"]+)"',article)
+        if not match or match.group(1) not in categories:
+            raise ValueError('Missing or invalid research update category: '+article_id)
+        category=match.group(1)
+        category_path,category_title,_=categories[category]
+        category_label=f'<a class="news-category-label" href="{absolute(prefix+category_path)}">{esc(category_title)}</a>'
         detail=re.sub(r'<h3([^>]*)>(.*?)</h3>',r'<h1\1>\2</h1>',article,count=1,flags=re.S)
-        if article_id not in NEWS_PROGRESS:
-            raise ValueError('Missing dated research progress snapshot: '+article_id)
-        detail=detail.replace('</article>',news_progress_markup(article_id,zh)+'</article>',1)
-        write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date)
-        progress=NEWS_PROGRESS[article_id]['observation']
-        preview=f'<article class="news-preview" id="{article_id}">{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p><div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div><a class="news-read" href="{item_url}">{T("Read research update and Lighting Project progress","查看全文与点亮工程进度")}</a></article>'
-        records.append((date,preview,article,item_url))
-    if not records: raise ValueError('No research news records')
+        detail=detail.replace(date_markup,category_label+date_markup,1)
+        snapshot=''
+        summary=''
+        if category=='development':
+            if article_id not in NEWS_PROGRESS:
+                raise ValueError('Missing dated research progress snapshot: '+article_id)
+            snapshot=news_progress_markup(article_id,zh)
+            progress=NEWS_PROGRESS[article_id]['observation']
+            summary=f'<div class="news-progress-summary">{T("Micro-core · observation-domain","微核 · 观界")} · {T("about","约")} {progress}%</div>'
+        elif article_id in NEWS_PROGRESS:
+            raise ValueError('General news must not be assigned an R&D progress snapshot: '+article_id)
+        detail=detail.replace('</article>',snapshot+'</article>',1)
+        write_topic(path,headline,lead,'<section class="news-archive"><div class="wrap">'+rebase(detail)+'</div></section>',date,categories[category])
+        read_label=T("Read R&D update and Lighting Project progress","查看研发全文与点亮工程进度") if category=='development' else T("Read full news article","阅读全文")
+        preview=f'<article class="news-preview" id="{article_id}" data-category="{category}">{category_label}{date_markup}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></article>'
+        records.append((date,preview,article,item_url,category,headline))
+    if not records: raise ValueError('No research update records')
+    if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
-    news_title=T('Research news','科研动态')
-    news_desc=T('Dated research findings, engineering developments and progress of the Self-Manifestation Lighting Project.','持续发布自显论研究成果、工程研发动态及点亮工程进度。')
-    write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+'<section class="news-archive"><div class="wrap">'+''.join(row[1] for row in records)+'</div></section>')
-    # Home shows only the latest preview; all news links target permanent article pages.
-    for _,preview,article,item_url in records:
+    news_title=T('Research updates','科研动态')
+    news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
+    def archive_body(rows,active):
+        return '<section class="news-archive"><div class="wrap">'+categories_nav(active)+''.join(row[1] for row in rows)+'</div></section>'
+    write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+archive_body(records,'all'))
+    for category,(path,title,description) in categories.items():
+        selected=[row for row in records if row[4]==category]
+        write_topic(path,title,description,intro(title,description)+archive_body(selected,category))
+    # Keep a single latest preview on the homepage, and provide direct links to both categories.
+    for _,preview,article,item_url,_,_ in records:
         page=page.replace(article,preview if item_url==records[0][3] else '')
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
         page=page.replace('href="#'+article_id+'"','href="'+item_url+'"')
-    page=page.replace('<div class="updates-grid">',f'<p class="topic-more"><a href="{absolute(prefix+"news.html")}">{T("All research news","全部科研动态")}</a></p><div class="updates-grid">',1)
+    latest_by_category=[]
+    for category,(_,title,_) in categories.items():
+        latest=next((row for row in records if row[4]==category),None)
+        if latest and latest[3]!=records[0][3]:
+            latest_by_category.append(f'<p class="news-related-category">{T("Latest","最新")}{esc(title)} · <a href="{latest[3]}">{esc(latest[5])}</a></p>')
+    page=page.replace('<div class="updates-grid">',categories_nav()+''.join(latest_by_category)+'<div class="updates-grid">',1)
     # Keep research directions, roadmap, references and measurable results on the home page;
     # the repeated foundational lists remain available on the topic pages.
     compact_theory=re.sub(r'<div class="theory-grid">.*?</div>(?=<div class="actions">)','',theory,count=1,flags=re.S)
@@ -958,7 +1144,7 @@ def publish_topics(zh):
     compact_eng=re.sub(r'<div class="evidence-list">.*?</div>(?=<div class="roadmap")','',engineering,count=1,flags=re.S)
     compact_eng=compact_eng.replace('<div class="roadmap" id="roadmap">',f'<p class="topic-more"><a href="{absolute(prefix+"research-engineering.html")}">{T("Explore engineering research and methods","查看完整工程专题")}</a></p><div class="roadmap" id="roadmap">',1)
     # Apply the news URL change in the shortened engineering section too.
-    for _,_,article,item_url in records:
+    for _,_,article,item_url,_,_ in records:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
         compact_eng=compact_eng.replace('href="#'+article_id+'"','href="'+item_url+'"')
         engineering=engineering.replace('href="#'+article_id+'"','href="'+item_url+'"')
@@ -1017,7 +1203,12 @@ for dest in dict.fromkeys(pages):
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:
     entry=SubElement(root,'{'+ns+'}url'); SubElement(entry,'{'+ns+'}loc').text=absolute(p)
-    if p in ('index.html',ZH_HOME,'news.html','zh/news.html','research-engineering.html','zh/research-engineering.html') or re.fullmatch(r'(?:zh/)?news/2026-12-20-cjm3(?:-v111)?\.html',p):
+    article_day=re.fullmatch(r'(?:zh/)?news/(\d{4}-\d{2}-\d{2})-.+\.html',p)
+    if article_day:
+        SubElement(entry,'{'+ns+'}lastmod').text=article_day.group(1)
+    elif p in ('index.html',ZH_HOME,'news.html','zh/news.html','news-general.html','zh/news-general.html','news-development.html','zh/news-development.html'):
+        SubElement(entry,'{'+ns+'}lastmod').text='2026-12-22'
+    elif p in ('research-engineering.html','zh/research-engineering.html'):
         SubElement(entry,'{'+ns+'}lastmod').text='2026-12-20'
     if p in ('index.html',ZH_HOME):
         for lang_path in [('en','index.html'),('zh-CN',ZH_HOME),('x-default','index.html')]:

@@ -767,8 +767,8 @@ def home_page(zh):
     canonical=absolute(dest)
     def url(path): return relative(dest,path)
     def T(en,cn): return cn if zh else en
-    title=T('On Self-Manifestation (自显论) | Xiangbin Zhao – Official Research Website','自显论官网 | 赵向彬《自显论》理论、数理与工程研究')
-    description=T('Official bilingual research website of Xiangbin Zhao’s On Self-Manifestation (自显论): observer, reality, consciousness, sedimentation-field theory, Lighting Project R&D and publications.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实、自显性、意识与沉积场动力学，发布点亮工程研发进展、公开实验记录、数理组式及中英文研究文献。')
+    title=T('On Self-Manifestation (自显论) | Official Research Website','自显论官网 | 赵向彬《自显论》理论、数理与工程研究')
+    description=T('Xiangbin Zhao’s bilingual research on observer, reality, consciousness and sedimentation-field theory, with Lighting Project R&D and publications.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实、自显性、意识与沉积场动力学，发布点亮工程研发进展、公开实验记录、数理组式及中英文研究文献。')
     # Follow the author's front-matter guide and the published contents, not an invented taxonomy.
     # English edition has no Short Sayings section in v0.8.2; link its Chinese original.
     sections = [

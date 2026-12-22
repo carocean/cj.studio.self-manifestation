@@ -14,6 +14,9 @@ ZH_HOME = 'zh/index.html' if ROOT_SITE else 'zh/home.html'
 ZH_TOC = 'zh/contents.html' if ROOT_SITE else 'zh/index.html'
 REPO = 'https://github.com/carocean/cj.studio.self-manifestation'
 DOI = 'https://doi.org/10.5281/zenodo.25441104'
+# Significant homepage/news metadata revision, not the transient build date.
+SEO_TOPIC_REVISION = '2026-12-22'
+SEO_LASTMOD = {}
 # One shared, public and cookieless Flag Counter for all bilingual reading pages.
 VISITOR_COUNTER = '<a href="https://info.flagcounter.com/UghP"><img src="https://s05.flagcounter.com/mini/UghP/bg_E9EDE5/txt_59665E/border_E9EDE5/flags_0/" alt="Flag Counter" border="0"></a>'
 
@@ -113,7 +116,7 @@ def share_button(zh):
 def share_metadata(zh):
     image=absolute('images/website/observer-field-share.jpg')
     alt='点亮：场动力汇聚的概念艺术图' if zh else 'Lighting: conceptual illustration of converging field dynamics'
-    return f'<meta property="og:image" content="{image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">'
+    return f'<meta property="og:locale" content="{"zh_CN" if zh else "en_US"}"><meta property="og:locale:alternate" content="{"en_US" if zh else "zh_CN"}"><meta property="og:image" content="{image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">'
 
 def build(item):
     name,source=item; dest=target(name); lang='zh-CN' if name.startswith('zh/') else 'en'; zh=lang=='zh-CN'
@@ -765,7 +768,7 @@ def home_page(zh):
     def url(path): return relative(dest,path)
     def T(en,cn): return cn if zh else en
     title=T('On Self-Manifestation (自显论) | Xiangbin Zhao – Official Research Website','自显论官网 | 赵向彬《自显论》理论、数理与工程研究')
-    description=T('Official research website of On Self-Manifestation (自显论) by Xiangbin Zhao: philosophy of the observer and reality, consciousness, sedimentation-field dynamics and engineering.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实与自显性的生成条件，公开哲学研究、沉积场动力学、意识理论、数理组式、工程模型、实验记录和中英文研究文献。')
+    description=T('Official bilingual research website of Xiangbin Zhao’s On Self-Manifestation (自显论): observer, reality, consciousness, sedimentation-field theory, Lighting Project R&D and publications.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实、自显性、意识与沉积场动力学，发布点亮工程研发进展、公开实验记录、数理组式及中英文研究文献。')
     # Follow the author's front-matter guide and the published contents, not an invented taxonomy.
     # English edition has no Short Sayings section in v0.8.2; link its Chinese original.
     sections = [
@@ -1078,6 +1081,13 @@ def publish_topics(zh):
     def write_topic(path,title,description,body,article_date=None,category=None,layout=''):
         dest=prefix+path
         canonical=absolute(dest)
+        # Enrich the searchable metadata without changing archive headings, introductory copy or article text.
+        if path=='news.html':
+            description=T('Self-Manifestation research news and dated Lighting Project R&D progress: engineering milestones, public evidence and cjm3 development.','自显论科研动态：自显论研究新闻、点亮工程研发进展、公开工程里程碑与 cjm3 研发记录。')
+        elif path=='news-general.html':
+            description=T('On Self-Manifestation by Xiangbin Zhao: research news, directions, engineering significance and academic outreach.','赵向彬《自显论》研究新闻：研究方向、工程意义、重要里程碑与学术交流。')
+        elif path=='news-development.html':
+            description=T('Self-Manifestation Lighting Project R&D: dated engineering releases, cjm3 development, experimental findings and public milestones.','自显论点亮工程研发进展：工程版本、cjm3 研发记录、实验成果与公开里程碑。')
         alternate=absolute(other_prefix+path)
         en_url=alternate if zh else canonical
         zh_url=canonical if zh else alternate
@@ -1090,11 +1100,16 @@ def publish_topics(zh):
             breadcrumb+=f' · <a href="{absolute(prefix+category_path)}">{esc(category_title)}</a>'
         breadcrumb+='</div></div>'
         schema={'@context':'https://schema.org','@type':'NewsArticle' if article_date else 'WebPage','name':title,'description':description,'url':canonical,'inLanguage':lang,'author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'isPartOf':{'@type':'WebSite','@id':BASE+'/#website'}}
-        if article_date: schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20')})
+        if article_date:
+            schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20'),'image':[absolute('images/website/observer-field-share.jpg')]})
+            schema['author']['url']='https://philpeople.org/profiles/xiangbin-zhao'
+            SEO_LASTMOD[dest]=max(article_date,SEO_TOPIC_REVISION)
         if category: schema['articleSection']=category[1]
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
-        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        if path in ('news.html','news-general.html','news-development.html'):
+            html_title=T('Self-Manifestation '+title,'自显论'+title)+' | '+T('Xiangbin Zhao','赵向彬')
+        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     def intro(title,description):
@@ -1155,6 +1170,12 @@ def publish_topics(zh):
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
+    SEO_LASTMOD[home_dest]=max(records[0][0],SEO_TOPIC_REVISION)
+    SEO_LASTMOD[prefix+'news.html']=SEO_LASTMOD[home_dest]
+    for category,(category_path,_,_) in categories.items():
+        newest=next((row[0] for row in records if row[4]==category),SEO_TOPIC_REVISION)
+        SEO_LASTMOD[prefix+category_path]=max(newest,SEO_TOPIC_REVISION)
+    SEO_LASTMOD[prefix+'research-engineering.html']='2026-12-20'
     # Use the latest actual R&D record, not the latest general news or a separately maintained announcement.
     latest_rd=next((row for row in records if row[4]=='development'),None)
     if latest_rd:
@@ -1250,19 +1271,28 @@ for dest in dict.fromkeys(pages):
     page=page.replace('</head>',assets+'</head>',1).replace('</body>',button+'</body>',1)
     p.write_text(page,encoding='utf-8')
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
-for p in ['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]:
-    entry=SubElement(root,'{'+ns+'}url'); SubElement(entry,'{'+ns+'}loc').text=absolute(p)
-    article_day=re.fullmatch(r'(?:zh/)?news/(\d{4}-\d{2}-\d{2})-.+\.html',p)
-    if article_day:
-        SubElement(entry,'{'+ns+'}lastmod').text=article_day.group(1)
-    elif p in ('index.html',ZH_HOME,'news.html','zh/news.html','news-general.html','zh/news-general.html','news-development.html','zh/news-development.html'):
-        SubElement(entry,'{'+ns+'}lastmod').text='2026-12-22'
-    elif p in ('research-engineering.html','zh/research-engineering.html'):
-        SubElement(entry,'{'+ns+'}lastmod').text='2026-12-20'
-    if p in ('index.html',ZH_HOME):
-        for lang_path in [('en','index.html'),('zh-CN',ZH_HOME),('x-default','index.html')]:
-            SubElement(entry,'{'+xhtml+'}link',{'rel':'alternate','hreflang':lang_path[0],'href':absolute(lang_path[1])})
+ordered_pages=['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]
+canonical_pages={absolute(p):p for p in ordered_pages}
+if len(canonical_pages)!=len(ordered_pages): raise ValueError('Duplicate canonical URLs in sitemap')
+# Mirror the generated HTML's reciprocal language declarations into the XML sitemap.
+alternates={}
+for canonical,p in canonical_pages.items():
+    markup=(OUT/p).read_text(encoding='utf-8').split('</head>',1)[0]
+    pairs=dict((lang,html.unescape(href)) for lang,href in re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',markup))
+    if pairs:
+        if any(href not in canonical_pages for href in pairs.values()) or canonical not in pairs.values():
+            raise ValueError('Invalid sitemap language alternate: '+canonical)
+        alternates[canonical]=pairs
+for canonical,pairs in alternates.items():
+    for alternate in set(pairs.values()):
+        if alternates.get(alternate)!=pairs:
+            raise ValueError('Non-reciprocal language alternates: '+canonical+' and '+alternate)
+for p in ordered_pages:
+    canonical=absolute(p)
+    entry=SubElement(root,'{'+ns+'}url'); SubElement(entry,'{'+ns+'}loc').text=canonical
+    if p in SEO_LASTMOD: SubElement(entry,'{'+ns+'}lastmod').text=SEO_LASTMOD[p]
+    for lang,href in alternates.get(canonical,{}).items():
+        SubElement(entry,'{'+xhtml+'}link',{'rel':'alternate','hreflang':lang,'href':href})
 ElementTree(root).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
-print(f'Built {len(pages)} HTML pages; sitemap contains {len(pages)} URLs.')
-
+print(f'Built {len(pages)} HTML pages; sitemap contains {len(pages)} URLs with {len(alternates)} reciprocal bilingual entries.')

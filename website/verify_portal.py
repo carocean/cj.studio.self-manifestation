@@ -65,8 +65,11 @@ def main():
         require(h.cards and h.cards[0][0]=='news-'+records[0]['url'].split('/')[-1].removesuffix('.html'),f'Wrong lead story {home}')
         for kind in set(r['category'] for r in records):
             require(any(c==kind for _,c in h.cards),f'Latest category absent {kind} {home}')
-        require(h.announcements and h.announcements[0]==(records[0]['url'],False),f'Wrong initial announcement {home}')
-        require(latest['url'] in [u for u,_ in h.announcements],f'Latest R&D announcement missing {home}')
+        # Author's permanent editorial priority: newest R&D leads, even if news is newer.
+        news=next((row for row in records if row['category']=='news'),None)
+        ordered=[row for row in (latest,news) if row is not None]
+        expected_announcements=[(row['url'],i!=0) for i,row in enumerate(ordered)]
+        require(h.announcements==expected_announcements,f'R&D must be the default announcement; latest news is secondary: {home}')
         for path,kind in [('news.html',None),('news-general.html','news'),('news-development.html','development')]:
             p=pages[base+prefix+path]
             selected=[r for r in records if kind is None or r['category']==kind]
@@ -124,6 +127,7 @@ def main():
                         items=page.locator('[data-announcement-item]')
                         if items.count()>1:
                             require(items.nth(0).is_visible(),'Initial banner hidden')
+                            require(items.nth(0).get_attribute('href')==status[lang]['latest_development']['url'],'Latest R&D is not the default announcement')
                             page.locator('[data-announcement-next]').click()
                             require(items.nth(1).is_visible() and not items.nth(0).is_visible(),'Announcement next failed')
                             page.locator('[data-announcement-prev]').click()

@@ -32,12 +32,14 @@ def header(page, zh):
     return page[:match.start()]+nav+page[match.end():]
 
 def announcements(records, zh):
-    """One newest public record per category; manual navigation, no automatic rotation."""
-    selected=[records[0]]
-    for kind in ('news','development'):
+    """Latest R&D always first, latest general news second; manual navigation only."""
+    selected=[]
+    for kind in ('development','news'):
         row=next((r for r in records if r[4]==kind),None)
-        if row and row not in selected:
+        if row is not None:
             selected.append(row)
+    if not selected:
+        return ''
     items=[]
     for i, (date,_,_,url,kind,headline) in enumerate(selected):
         label=tr(zh,'R&D update','研发快讯') if kind=='development' else tr(zh,'News','新闻')

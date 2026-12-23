@@ -1081,7 +1081,7 @@ def news_progress_markup(article_id, zh):
     sections=[
         ('done',(T('1. ','一、')+T(*LIGHTING_STAGES[0][0])),T('Finalized','已封版'),tasks('done',[T('Computation group of forms','计算组式'),T('Field-Concretization group of forms','场具化组式'),T('Field-Induction group of forms','势引组式')]),T(*LIGHTING_STAGES[0][2])),
         ('done',(T('2. ','二、')+T(*LIGHTING_STAGES[1][0])),T(*LIGHTING_STAGES[1][2]),tasks('done',[T('Neural-field computation engine','神经场计算引擎'),T('Neural-field dynamics','神经场动力机制'),T('Neural organization growth','神经组织生长机制')]),T(*LIGHTING_STAGES[1][2])),
-        ('active',(T('3. ','三、')+T(*LIGHTING_STAGES[2][0])),status['active'],micro_tasks,(T(*LIGHTING_STAGES[2][2]) if data.get('roadmap_revision')==2 else T('Micro-core complete','微核成'))),
+        ('active',(T('3. ','三、')+T(*LIGHTING_STAGES[2][0])),status['active'],micro_tasks,T(*LIGHTING_STAGES[2][2])),
         ('planned',(T('4. ','四、')+T(*LIGHTING_STAGES[3][0])),status['planned'],tasks('planned',[T('Field scaling','自显场规模化生长'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长')]+([T('Overall field assessment','自显场整体核定')] if data.get('roadmap_revision')==2 else [])),T(*LIGHTING_STAGES[3][2])),
         ('planned',(T('5. ','五、')+T(*LIGHTING_STAGES[4][0])),status['planned'],tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')]),T(*LIGHTING_STAGES[4][2])),
     ]
@@ -1323,7 +1323,7 @@ for dest in dict.fromkeys(portal_pages):
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=3"><script defer src="{relative(dest,"s1-hero.js")}?v=3"></script></head>',1)
     if 'class="news-progress"' in themed:
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}"></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=2"></head>',1)
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

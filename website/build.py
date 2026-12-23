@@ -1089,7 +1089,7 @@ def news_progress_markup(article_id, zh):
     def tree_item(k,name):
         pending=f'<span class="tree-task-state status-pending">{esc(status[k])}</span>' if k=='pending' else ''
         return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span class="tree-task-name">{esc(name)}</span>{pending}</li>'
-    tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}">{T("Milestone","里程碑")} · {esc(milestone)}</div></li>' for k,name,label,items,milestone in sections)
+    tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}">{T("Milestone","里程碑")} · {esc(milestone)}</div></li>' for k,name,label,items,milestone in sections)
     legend=''.join(f'<span>{dot(k)}{esc(label)}</span>' for k,label in [('done',status['done']),('active',status['active']),('planned',T("Planned / pending assessment","计划中／待核定"))])
     title=T('Lighting Project Progress','点亮工程进度')
     stage=T('Estimated observation-domain progress','观界阶段研发进度估计')
@@ -1313,7 +1313,7 @@ for name in ('flow-rgb.png','mid-a.webp','mid-b.webp'):
     assert hashlib.sha256(data).hexdigest()==(s1_source/(name+'.sha256')).read_text().strip(), f'S1 texture integrity check failed: {name}'
     (s1_target/name).write_bytes(data)
 
-for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js'):
+for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
     shutil.copyfile(Path(__file__).resolve().parent/asset_name,OUT/asset_name)
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
@@ -1322,6 +1322,8 @@ for dest in dict.fromkeys(portal_pages):
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=3"><script defer src="{relative(dest,"s1-hero.js")}?v=3"></script></head>',1)
+    if 'class="news-progress"' in themed:
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}"></head>',1)
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

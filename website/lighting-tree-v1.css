@@ -1,0 +1,61 @@
+/* Scoped to dated Lighting Project snapshots. The article, dashboard and roadmap
+   data stay unchanged. Restore the original tree's stage dots and branch rhythm. */
+.home .research-news .news-progress > h2{
+  color:#f6f7f5; font-size:clamp(1.45rem,3vw,2rem); line-height:1.25;
+  margin:0 0 8px; padding:0; border:0; letter-spacing:-.015em;
+}
+.home .research-news .news-progress .progress-tree,
+.home .research-news .news-progress .tree-tasks{
+  display:block; list-style:none; padding:0; margin:0; color:#dae3e3;
+}
+.home .news-progress .tree-legend{margin-bottom:25px;line-height:1.55}
+.home .news-progress .progress-tree > .tree-stage{
+  --task-indent:5px; --task-padding:8px; --task-dot-width:10px; --task-gap:9px;
+  --text-indent:calc(var(--task-indent) + var(--task-padding) + var(--task-dot-width) + var(--task-gap));
+  position:relative; padding:0 0 26px 24px; margin:0; min-width:0;
+}
+.home .news-progress .progress-tree > .tree-stage:last-child{padding-bottom:0}
+.home .news-progress .tree-stage:not(:last-child)::before{
+  content:""; position:absolute; left:5.5px; top:13px; bottom:-13px;
+  width:1px; background:#43585a;
+}
+.home .news-progress .tree-heading{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline; column-gap:12px; row-gap:3px;
+  font-size:1.05rem; line-height:1.45;
+}
+.home .news-progress .tree-heading > span:first-child{
+  min-width:0; position:relative; color:#f2f5f4; overflow-wrap:anywhere;
+  padding-left:var(--text-indent);
+}
+.home .news-progress .tree-heading > span:first-child > .tree-dot{
+  position:absolute; left:-24px; top:.39em; width:12px; height:12px;
+  box-shadow:0 0 0 4px #101819; z-index:1;
+}
+.home .news-progress .tree-heading > span:first-child > .tree-dot.status-planned{background:#101819}
+.home .news-progress .tree-heading > span:last-child{
+  white-space:normal; text-align:right; line-height:1.35;
+}
+.home .research-news .news-progress .tree-tasks{margin:7px 0 0 var(--task-indent)}
+.home .news-progress .tree-tasks > li{
+  display:grid; grid-template-columns:var(--task-dot-width) minmax(0,1fr) auto;
+  align-items:start; gap:0 var(--task-gap); font-size:.94rem; line-height:1.55;
+  padding:6px 0 6px var(--task-padding); margin:0; min-width:0;
+}
+/* The stage-level trunk establishes hierarchy; nested connector lines are redundant. */
+.home .news-progress .tree-tasks > li::before,
+.home .news-progress .tree-tasks > li::after{content:none}
+.home .news-progress .tree-tasks > li > .tree-dot{margin-top:.43em}
+.home .news-progress .tree-task-name{min-width:0;overflow-wrap:anywhere}
+.home .news-progress .tree-task-state{white-space:normal;line-height:1.45;text-align:right}
+.home .news-progress .tree-milestone{margin:7px 0 0 var(--text-indent);font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .home .news-progress .progress-tree > .tree-stage{--task-padding:6px;--task-gap:7px;padding-left:21px;padding-bottom:24px}
+  .home .news-progress .progress-tree > .tree-stage:last-child{padding-bottom:0}
+  .home .news-progress .tree-heading{font-size:.98rem;column-gap:8px}
+  .home .news-progress .tree-heading > span:first-child > .tree-dot{left:-21px}
+  .home .news-progress .tree-heading > span:last-child{font-size:.75rem}
+  .home .news-progress .tree-tasks > li{grid-template-columns:var(--task-dot-width) minmax(0,1fr);font-size:.88rem;column-gap:var(--task-gap);padding-left:var(--task-padding)}
+  .home .news-progress .tree-task-state{grid-column:2;text-align:left;font-size:.71rem;margin-top:2px}
+  .home .news-progress .tree-milestone{font-size:.77rem}
+}

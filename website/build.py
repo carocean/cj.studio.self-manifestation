@@ -1320,7 +1320,7 @@ for dest in dict.fromkeys(portal_pages):
     themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.2',relative(dest,'portal-v19.js')+'?v=19.1')
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=2"><script defer src="{relative(dest,"s1-hero.js")}?v=2"></script></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=3"><script defer src="{relative(dest,"s1-hero.js")}?v=3"></script></head>',1)
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

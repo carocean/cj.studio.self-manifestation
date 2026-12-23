@@ -29,8 +29,14 @@
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:hover .s1-open-label{
   background:#2a251c;border-color:#e4c792;
 }
+/* The artwork is a full-bleed image, not a framed button. Keep keyboard
+   focus discoverable in the caption rather than drawing around the artwork. */
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus,
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus-visible{
-  outline:2px solid #e6cb98;outline-offset:3px;
+  outline:none;box-shadow:none;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus-visible + figcaption{
+  color:#f2f3ef;text-decoration:underline;text-underline-offset:4px;
 }
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{
   position:static;margin:8px 5px 0;color:#a4b0af;font-size:12px;text-align:center;

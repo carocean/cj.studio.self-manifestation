@@ -1,14 +1,18 @@
 (() => {
   const trigger=document.querySelector('[data-s1-viewer]');
   if(!trigger)return;
-  let dialog,frame;
+  let dialog,frame,openedByPointer=false;
   function restore(){
     document.documentElement.classList.remove('s1-view-open');
     if(frame){frame.remove();frame=null;}
-    trigger.focus({preventScroll:true});
+    // Touch/mouse return must not leave the artwork focused. Keyboard users
+    // keep their position in the homepage tab order.
+    if(openedByPointer)trigger.blur();
+    else trigger.focus({preventScroll:true});
   }
   function close(){if(dialog?.open){dialog.close();}else{restore();}}
-  trigger.addEventListener('click',()=>{
+  trigger.addEventListener('click',event=>{
+    openedByPointer=event.detail>0||['mouse','touch','pen'].includes(event.pointerType);
     if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function'){
       location.href=trigger.dataset.s1Viewer;return;
     }

@@ -28,8 +28,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Install Pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Install share image build dependency
+        run: |
+          python3 -m venv .website-venv
+          .website-venv/bin/pip install -r website/requirements.txt
       - name: Generate static HTML
-        run: python3 website/build.py . _site
+        run: .website-venv/bin/python website/build.py . _site
       - name: Redirect old URLs to the official root domain
         run: python3 website/redirect.py _site
       - uses: actions/upload-pages-artifact@v3

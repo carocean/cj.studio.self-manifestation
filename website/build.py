@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, urlunsplit, quote, unquote, urljoin
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 import discovery
 import portal_layout
+from share_images import ShareImages
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else '_site').resolve()
@@ -1359,6 +1360,7 @@ TOP_JS = """
 """
 (OUT/'back-to-top-v2.css').write_text(TOP_CSS,encoding='utf-8')
 (OUT/'back-to-top-v1.js').write_text(TOP_JS,encoding='utf-8')
+share_images=ShareImages(OUT, BASE, ROOT/'website/assets/share/s1.jpg')
 for dest in dict.fromkeys(pages):
     p=OUT/dest
     page=p.read_text(encoding='utf-8')
@@ -1372,6 +1374,7 @@ for dest in dict.fromkeys(pages):
     favicon=f'<link rel="icon" type="image/png" sizes="192x192" href="{logo_url}"><link rel="apple-touch-icon" sizes="192x192" href="{logo_url}">'
     page=re.sub(r'<link rel="icon"[^>]*>', '', page)
     page=page.replace('</head>',favicon+assets+'</head>',1).replace('</body>',button+'</body>',1)
+    page=share_images.apply(absolute(dest), page, zh)
     p.write_text(page,encoding='utf-8')
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 ordered_pages=['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]
@@ -1400,3 +1403,4 @@ ElementTree(root).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
 print(f'Built {len(pages)} HTML pages; sitemap contains {len(pages)} URLs with {len(alternates)} reciprocal bilingual entries.')
 subprocess.run([sys.executable, str(ROOT/'website/verify_discovery.py'), str(OUT), BASE], check=True)
+subprocess.run([sys.executable, str(ROOT/'website/verify_share_images.py'), str(OUT), BASE], check=True)

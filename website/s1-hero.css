@@ -1,0 +1,74 @@
+/* Only the homepage concept figure is changed. All shared navigation, news and content stay intact. */
+.home.portal-v19:not(.topic-page) .hero .hero-grid.hero-classic.hero-s1 {
+  grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);
+  grid-template-areas:"heading artwork" "description artwork";
+  gap:0 clamp(20px,3vw,46px);
+  align-content:center;align-items:center;
+  padding-block:clamp(38px,3.6vw,56px) 30px;
+}
+.home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure {
+  position:relative;top:auto;inset:auto;align-self:center;width:100%;max-width:720px;height:auto;min-width:0;margin:0;overflow:visible;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{
+  appearance:none;position:relative;isolation:isolate;display:grid;place-items:center;
+  width:100%;height:clamp(460px,46vw,620px);padding:0;margin:0;border:0;border-radius:0;background:#000;
+  color:inherit;cursor:zoom-in;font:inherit;text-align:center;overflow:hidden;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure .s1-integrated-art{
+  position:static;display:block;max-width:100%;width:100%;height:100%;max-height:100%;
+  object-fit:contain;object-position:center;filter:none;border:0;border-radius:0;opacity:1;
+  mask:none;-webkit-mask:none;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{
+  position:absolute;z-index:2;right:12px;top:14px;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border:1px solid #d7bd8c66;border-radius:999px;color:#e4c792;
+  font-size:12px;line-height:1.25;font-weight:600;background:#101211db;
+  min-height:38px;backdrop-filter:blur(10px);white-space:nowrap;
+  transition:background .18s,border-color .18s;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:hover .s1-open-label{
+  background:#2a251c;border-color:#e4c792;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus-visible{
+  outline:2px solid #e6cb98;outline-offset:3px;
+}
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{
+  position:static;margin:8px 5px 0;color:#a4b0af;font-size:12px;text-align:center;
+}
+@media(max-width:760px){
+  .home.portal-v19:not(.topic-page) .hero .hero-grid.hero-classic.hero-s1 {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "artwork" "description";grid-template-rows:auto auto auto;
+    gap:18px;padding-block:34px 28px;
+  }
+  .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{max-width:590px;margin:0 auto}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(340px,49svh,435px)}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{right:2px;top:4px;font-size:11px;padding:7px 11px;min-height:35px}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{font-size:11px;margin-top:5px}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{line-height:1.8}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){
+  .home.portal-v19:not(.topic-page) .hero .hero-grid.hero-classic.hero-s1{
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.86fr);grid-template-areas:"heading artwork" "description artwork";grid-template-rows:auto auto;
+    align-content:start;align-items:start;gap:0 20px;padding-block:12px 24px;
+  }
+  .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .hero-heading,
+  .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .hero-description{
+    text-align:left;margin:0;
+  }
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 h1{font-size:clamp(2.15rem,5.2vw,3.5rem);margin:0 0 12px}
+  .home.portal-v19:not(.topic-page):lang(en) .hero-classic.hero-s1 h1{font-size:clamp(1.65rem,3.7vw,2.9rem)}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle{font-size:clamp(15px,2.35vw,19px);margin-bottom:14px}
+  .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{align-self:start;margin:0 auto}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(160px,calc(100svh - 182px),300px)}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{top:0;right:0;min-height:32px;padding:6px 9px;font-size:11px}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{font-size:14px;line-height:1.7}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .author{text-align:left}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .hero-links{display:flex;justify-content:flex-start;margin:0;gap:4px 14px}
+}
+@media(prefers-reduced-motion:reduce){.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{transition:none}}
+
+html.s1-view-open,html.s1-view-open body{overflow:hidden!important;overscroll-behavior:none}
+dialog.s1-view-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:#080909;color:#eee;z-index:10000}
+dialog.s1-view-dialog:not([open]){display:none}
+dialog.s1-view-dialog::backdrop{background:#080909}
+dialog.s1-view-dialog iframe{display:block;width:100%;height:100%;border:0;background:#080909}

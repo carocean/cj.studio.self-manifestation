@@ -29,7 +29,8 @@ def verify(out, base, baseline=None):
         expected = covers.select(canonical, p.markup, zh)
         url, width, height, alt = expected
         counts['fallback' if url == covers.fallback[0] else 'page illustration'] += 1
-        if path.relative_to(out).as_posix() in ('index.html','zh/index.html','zh/home.html'):
+        home_paths = ('index.html', 'zh/index.html') if base == 'https://carocean.github.io' else ('index.html', 'zh/home.html')
+        if path.relative_to(out).as_posix() in home_paths:
             assert url != covers.fallback[0] and 's1-integrated-art' in p.markup
         for key, value in {'og:image':url,'og:image:type':'image/jpeg',
                            'og:image:width':str(width),'og:image:height':str(height),

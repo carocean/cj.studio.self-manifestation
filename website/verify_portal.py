@@ -51,7 +51,7 @@ def main():
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
-            require('portal-v19.css?v=19.1' in p.markup and 'portal-v19.js?v=19.1' in p.markup,f'Portal assets not included {u}')
+            require('portal-v19.css?v=19.2' in p.markup and 'portal-v19.js?v=19.1' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
             switch=re.findall(r'<a class="header-link language"[^>]*>(.*?)</a>',p.markup,re.S)
             require(switch==(['中文'] if lang=='en' else ['English']),f'Language selector must display only the destination language: {u}')
@@ -123,6 +123,8 @@ def main():
                         page.locator('.portal-menu summary').click()
                         require(menu.get_attribute('open') is not None,'Mobile menu failed to open')
                         require(menu.locator('a').count()==8,'Mobile menu missing entries')
+                        dividers=menu.locator('a').evaluate_all('(links) => links.map(link => parseFloat(getComputedStyle(link).borderBottomWidth))')
+                        require(all(w>0 for w in dividers[:-2]) and dividers[-2:]==[0,0],f'Mobile menu dividers must separate rows, not decorate the final row: {url}')
                         page.keyboard.press('Escape')
                         require(menu.get_attribute('open') is None,'Mobile escape did not close')
                     if kind=='home':

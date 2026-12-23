@@ -21,6 +21,8 @@
 .home.portal-v19 .portal-menu[open] .menu-lines:after{content:"";display:block;border-top:2px solid currentColor;transform:rotate(90deg)}
 .home.portal-v19 .portal-menu-panel{position:absolute;top:100%;inset-inline:0;z-index:100;background:#fff;padding:14px 18px 20px;box-shadow:0 14px 22px #12242a22;border-radius:0 0 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 .home.portal-v19 .portal-menu-panel a{min-height:48px;display:flex;align-items:center;border-bottom:1px solid #e7ecea;font-size:15px;line-height:1.4}
+/* Dividers separate adjacent rows; the final menu row needs no bottom line. */
+.home.portal-v19 .portal-menu-panel a:nth-last-child(-n+2){border-bottom:0}
 .home.portal-v19 .rd-flash .rd-flash-link{padding:11px var(--portal-gutter);max-width:var(--portal-width)}
 .home.portal-v19 .rd-flash .rd-flash-title{font-size:14px;color:#225e5a}
 .home.portal-v19 .rd-flash{background:#e8efeb;border:0}

@@ -53,6 +53,8 @@ def main():
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
             require('portal-v19.css?v=19.1' in p.markup and 'portal-v19.js?v=19.1' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
+            switch=re.findall(r'<a class="header-link language"[^>]*>(.*?)</a>',p.markup,re.S)
+            require(switch==(['中文'] if lang=='en' else ['English']),f'Language selector must display only the destination language: {u}')
             if args.baseline:
                 old=Page(args.baseline.resolve()/p.path.relative_to(root))
                 require((p.meta,p.canonical,p.alternates,p.schemas)==(old.meta,old.canonical,old.alternates,old.schemas),f'SEO changed: {u}')

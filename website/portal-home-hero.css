@@ -92,3 +92,17 @@
   .home.portal-v19:not(.topic-page) .hero-classic .subtitle {font-size:18px;margin-bottom:12px}
   .home.portal-v19:not(.topic-page) .hero-classic .intro {font-size:14px;line-height:1.7}
 }
+
+/* In the two-column layout, anchor the artwork to the top of the hero
+   rather than the language-dependent height of the text stack. The image
+   has its luminous focus near 66% of its height, so offset the frame
+   slightly upward; preserve its intrinsic aspect ratio and mobile layout. */
+@media (min-width:761px) {
+  .home.portal-v19:not(.topic-page) .hero .hero-classic .concept-figure {
+    align-self:start;
+    top:calc(-1 * clamp(18px,4vw,56px));
+  }
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:761px) {
+  .home.portal-v19:not(.topic-page) .hero .hero-classic .concept-figure {top:-24px}
+}

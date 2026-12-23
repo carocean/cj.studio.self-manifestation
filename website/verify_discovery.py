@@ -85,11 +85,26 @@ editions = index['editions']
 require(set(editions) == {'zh-CN','en'}, 'Missing edition')
 require(index['identity'] == glossary['identity'] == status['identity'], 'Conflicting identities')
 require(index['identity']['official_website'] == BASE, 'Wrong site identity')
+# Ensure the approved public identity is indexed consistently and uses a crawlable square favicon.
+logo_url=BASE+'images/logo.png'
+require(index['identity']['logo'] == logo_url and index['identity']['logo_svg'] == BASE+'images/logo.svg', 'Wrong brand identity')
+png=(OUT/'images/logo.png').read_bytes()
+require(png[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(png[16:20],'big')==192 and int.from_bytes(png[20:24],'big')==192,'Invalid website icon size or format')
+require((OUT/'images/logo.svg').is_file(), 'Missing official vector emblem')
+require(logo_url in (OUT/'llms.txt').read_text(encoding='utf-8'),'Missing brand URL in machine-readable navigation')
+for home_url in (BASE, BASE+('zh/' if BASE=='https://carocean.github.io/' else 'zh/home.html')):
+    graph=page(home_url).schemas[0]['@graph']
+    research=next(n for n in graph if n.get('@type')=='ResearchProject')
+    website=next(n for n in graph if n.get('@type')=='WebSite')
+    require(research['logo']['url']==logo_url and research['logo']['width']==research['logo']['height']==192,'Missing research-project logo metadata')
+    require(website['image']['@id']==research['logo']['@id'],'Unlinked website identity image')
 sitemap = {a.text for a in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',NS)}
 # Validate metadata on every public canonical URL, not only portal and glossary pages.
 titles, descriptions = {}, {}
 for url in sorted(sitemap):
     markup = local_path(url).read_text(encoding='utf-8').split('</head>', 1)[0]
+    require(markup.count(f'<link rel="icon" type="image/png" sizes="192x192" href="{logo_url}">')==1, 'Missing or duplicate site icon: '+url)
+    require(markup.count(f'<link rel="apple-touch-icon" sizes="192x192" href="{logo_url}">')==1, 'Missing touch icon: '+url)
     fields = {
         'title': re.search(r'<title>(.*?)</title>', markup, re.S),
         'description': re.search(r'<meta name="description" content="([^"]*)"', markup),

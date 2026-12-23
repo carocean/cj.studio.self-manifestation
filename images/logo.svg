@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 724 724" width="724" height="724">
+<title>Self-Manifestation — D4.0 Fine</title>
+<desc>Optically balanced refinement of D4.0. Two positive shapes define a negative spatial form; unobstructed transparent ground.</desc>
+<defs>
+<path id="a" d="M115.00 230.91 L366.00 86.00 L602.00 222.25 L602.00 512.66 L468.00 590.03 L366.00 531.14 L510.00 448.00 L510.00 303.00 L366.00 219.86 L366.00 194.00 L115.00 338.91 Z"/><path id="b" d="M222.00 303.00 L366.00 386.14 L510.00 303.00 L366.00 405.14 L366.00 531.14 L227.00 450.89 L227.00 522.89 L391.00 617.57 L301.00 669.53 L100.00 553.49 L100.00 477.49 L222.00 407.05 Z"/>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="115" y1="85" x2="600" y2="673"><stop offset="0" stop-color="#F7E5B2"/><stop offset="0.22" stop-color="#EDD298"/><stop offset="0.49" stop-color="#E2C180"/><stop offset="0.68" stop-color="#D6AF66"/><stop offset="1" stop-color="#C29A50"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="115" y1="85" x2="630" y2="650"><stop offset="0" stop-color="#FFF0C5"/><stop offset=".39" stop-color="#EDD7A1"/><stop offset=".68" stop-color="#B5975C"/><stop offset="1" stop-color="#A37B3B"/></linearGradient>
+<clipPath id="ca"><use xlink:href="#a"/></clipPath><clipPath id="cb"><use xlink:href="#b"/></clipPath>
+</defs>
+<g transform="translate(8 -16)">
+<g fill="url(#gold)"><use xlink:href="#a"/><use xlink:href="#b"/></g>
+<g fill="none" stroke="url(#edge)" stroke-width="4.2" stroke-linejoin="round"><use xlink:href="#a" clip-path="url(#ca)"/><use xlink:href="#b" clip-path="url(#cb)"/></g>
+</g>
+</svg>

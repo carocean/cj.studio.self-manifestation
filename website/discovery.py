@@ -233,6 +233,8 @@ def export(out, absolute, editions, terms, news, doi, sources, target, by_source
     identity = {'name': 'On Self-Manifestation', 'alternate_name': '自显论',
                 'author': {'name': 'Xiangbin Zhao', 'alternate_name': '赵向彬', 'profile': PHIL},
                 'official_website': absolute('index.html'),
+                'logo': absolute('images/logo.png'),
+                'logo_svg': absolute('images/logo.svg'),
                 'overview': {lang: ed['overview_url'] for lang, ed in editions.items()},
                 'publications': {'doi': doi, 'philpapers': BOOK_PAGES}}
     write('theory-index.json', {'schema_version': 1, 'identity': identity, 'editions': editions, 'additional_published_pages': other})
@@ -273,6 +275,8 @@ def export(out, absolute, editions, terms, news, doi, sources, target, by_source
         f'- [Glossary]({absolute("glossary.json")}): Bilingual reading notes and primary sources.',
         f'- [Research status]({absolute("research-status.json")}): Public dated research news and latest R&D links.',
         f'- [Sitemap]({absolute("sitemap.xml")}): Canonical HTML URLs.',
+        f'- [Official research emblem]({absolute("images/logo.svg")}): Transparent vector brand mark.',
+        f'- [Website icon]({absolute("images/logo.png")}): Square icon for the research website.',
         '',
     ]
     (out/'llms.txt').write_text('\n'.join(llms), encoding='utf-8')

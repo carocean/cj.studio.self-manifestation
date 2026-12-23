@@ -886,6 +886,10 @@ def home_page(zh):
     schema['@graph'][2]['author']={'@id':AUTHOR_ID}
     schema['@graph'][2]['bookEdition']=BOOK_VERSION
     schema['@graph'][2]['subjectOf']=[{'@id':absolute(discovery.overview_path(True))},{'@id':absolute(discovery.overview_path(False))}]
+    # Official identity mark: a crawler-accessible, square, high-contrast PNG.
+    logo={'@type':'ImageObject','@id':BASE+'/#logo','url':absolute('images/logo.png'),'contentUrl':absolute('images/logo.png'),'width':192,'height':192,'caption':T('Self-Manifestation Research official logo','自显论研究正式徽标')}
+    schema['@graph'][-1]['logo']=logo
+    schema['@graph'][0]['image']={'@id':BASE+'/#logo'}
     schema['@graph'][-1]['founder']={'@id':AUTHOR_ID}
     schema['@graph'].append({'@type':'Person','@id':AUTHOR_ID,'name':'Xiangbin Zhao','alternateName':'赵向彬','url':discovery.PHIL,'sameAs':[discovery.PHIL]})
     schema_text=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
@@ -1346,7 +1350,11 @@ for dest in dict.fromkeys(pages):
     assets=f'<link rel="stylesheet" href="{relative(dest,"back-to-top-v2.css")}"><script defer src="{relative(dest,"back-to-top-v1.js")}"></script>'
     button=f'<button type="button" class="back-to-top" data-back-to-top aria-label="{label}" title="{label}"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>'
     assert page.count('</head>') == page.count('</body>') == 1
-    page=page.replace('</head>',assets+'</head>',1).replace('</body>',button+'</body>',1)
+    # One canonical favicon on every public page, including the primary corpus.
+    logo_url=absolute('images/logo.png')
+    favicon=f'<link rel="icon" type="image/png" sizes="192x192" href="{logo_url}"><link rel="apple-touch-icon" sizes="192x192" href="{logo_url}">'
+    page=re.sub(r'<link rel="icon"[^>]*>', '', page)
+    page=page.replace('</head>',favicon+assets+'</head>',1).replace('</body>',button+'</body>',1)
     p.write_text(page,encoding='utf-8')
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'; xhtml='http://www.w3.org/1999/xhtml'; register_namespace('',ns); register_namespace('xhtml',xhtml); root=Element('{'+ns+'}urlset')
 ordered_pages=['index.html',ZH_HOME]+[p for p in pages if p not in ('index.html',ZH_HOME)]

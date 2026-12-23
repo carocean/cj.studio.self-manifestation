@@ -1089,7 +1089,7 @@ def news_progress_markup(article_id, zh):
     def tree_item(k,name):
         pending=f'<span class="tree-task-state status-pending">{esc(status[k])}</span>' if k=='pending' else ''
         return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span class="tree-task-name">{esc(name)}</span>{pending}</li>'
-    tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}">{T("Milestone","里程碑")} · {esc(milestone)}</div></li>' for k,name,label,items,milestone in sections)
+    tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}"><span class="milestone-label">{T("Milestone","里程碑")}</span> <span class="milestone-value">{esc(milestone)}</span></div></li>' for k,name,label,items,milestone in sections)
     legend=''.join(f'<span>{dot(k)}{esc(label)}</span>' for k,label in [('done',status['done']),('active',status['active']),('planned',T("Planned / pending assessment","计划中／待核定"))])
     title=T('Lighting Project Progress','点亮工程进度')
     stage=T('Estimated observation-domain progress','观界阶段研发进度估计')
@@ -1323,7 +1323,7 @@ for dest in dict.fromkeys(portal_pages):
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=3"><script defer src="{relative(dest,"s1-hero.js")}?v=3"></script></head>',1)
     if 'class="news-progress"' in themed:
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=2"></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=3"></head>',1)
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

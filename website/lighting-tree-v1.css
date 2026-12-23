@@ -1,6 +1,5 @@
-/* Scoped to dated Lighting Project snapshots. The article, dashboard and roadmap
-   data stay unchanged. Keep the stage trunk and restore the visual distinction between stage titles,
-   indented task rows, and stage-level milestones. */
+/* Lighting Project roadmap — one timeline, compact tasks, and stage-end milestones.
+   Scope is limited to the dated progress tree. The dashboard is unchanged. */
 .home .research-news .news-progress > h2{
   color:#f6f7f5; font-size:clamp(1.45rem,3vw,2rem); line-height:1.25;
   margin:0 0 8px; padding:0; border:0; letter-spacing:-.015em;
@@ -9,52 +8,62 @@
 .home .research-news .news-progress .tree-tasks{
   display:block; list-style:none; padding:0; margin:0; color:#dae3e3;
 }
-.home .news-progress .tree-legend{margin-bottom:25px;line-height:1.55}
+.home .news-progress .tree-legend{margin-bottom:24px;line-height:1.55}
 .home .news-progress .progress-tree > .tree-stage{
-  --task-indent:5px; --task-padding:8px; --task-dot-width:10px; --task-gap:9px;
-  position:relative; padding:0 0 26px 24px; margin:0; min-width:0;
+  --stage-inset:24px; --marker-center:6px; --panel-bg:#101819;
+  position:relative; padding:0 0 29px var(--stage-inset); margin:0; min-width:0;
 }
 .home .news-progress .progress-tree > .tree-stage:last-child{padding-bottom:0}
-.home .news-progress .tree-stage:not(:last-child)::before{
-  content:""; position:absolute; left:5.5px; top:13px; bottom:-13px;
-  width:1px; background:#43585a;
+.home .news-progress .progress-tree > .tree-stage::before{
+  content:"";position:absolute;left:calc(var(--marker-center) - .5px);top:9px;bottom:-9px;
+  width:1px;background:#43585a;
 }
+.home .news-progress .progress-tree > .tree-stage:last-child::before{bottom:0}
 .home .news-progress .tree-heading{
-  display:grid; grid-template-columns:minmax(0,1fr) auto;
-  align-items:baseline; column-gap:12px; row-gap:3px;
-  font-size:1.05rem; line-height:1.45;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  gap:3px 12px;font-size:1.06rem;line-height:1.42;
 }
 .home .news-progress .tree-heading > span:first-child{
-  min-width:0; position:relative; color:#f2f5f4; overflow-wrap:anywhere;
+  min-width:0;position:relative;color:#f2f5f4;overflow-wrap:anywhere;
 }
 .home .news-progress .tree-heading > span:first-child > .tree-dot{
-  position:absolute; left:-24px; top:.39em; width:12px; height:12px;
-  box-shadow:0 0 0 4px #101819; z-index:1;
+  position:absolute;left:calc(var(--marker-center) - var(--stage-inset) - 6px);top:4px;
+  width:12px;height:12px;box-shadow:0 0 0 4px var(--panel-bg);z-index:2;
 }
-.home .news-progress .tree-heading > span:first-child > .tree-dot.status-planned{background:#101819}
-.home .news-progress .tree-heading > span:last-child{
-  white-space:normal; text-align:right; line-height:1.35;
-}
-.home .research-news .news-progress .tree-tasks{margin:7px 0 0 var(--task-indent)}
+.home .news-progress .tree-heading > span:first-child > .tree-dot.status-planned{background:var(--panel-bg)}
+.home .news-progress .tree-heading > span:last-child{white-space:normal;text-align:right;line-height:1.35;font-size:.77rem}
+.home .research-news .news-progress .tree-tasks{margin:9px 0 0 0}
 .home .news-progress .tree-tasks > li{
-  display:grid; grid-template-columns:var(--task-dot-width) minmax(0,1fr) auto;
-  align-items:start; gap:0 var(--task-gap); font-size:.94rem; line-height:1.55;
-  padding:6px 0 6px var(--task-padding); margin:0; min-width:0;
+  display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:start;
+  gap:0 10px;font-size:.91rem;line-height:1.48;padding:4px 0;margin:0;min-width:0;
 }
-/* The stage-level trunk establishes hierarchy; nested connector lines are redundant. */
 .home .news-progress .tree-tasks > li::before,
 .home .news-progress .tree-tasks > li::after{content:none}
-.home .news-progress .tree-tasks > li > .tree-dot{margin-top:.43em}
+.home .news-progress .tree-tasks > li > .tree-dot{width:7px;height:7px;margin-top:.52em}
 .home .news-progress .tree-task-name{min-width:0;overflow-wrap:anywhere}
-.home .news-progress .tree-task-state{white-space:normal;line-height:1.45;text-align:right}
-.home .news-progress .tree-milestone{margin:12px 0 0 0;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
+.home .news-progress .tree-task-state{white-space:normal;line-height:1.45;text-align:right;font-size:.75rem}
+/* A milestone terminates its stage; it is an independent node on the main spine. */
+.home .news-progress .tree-milestone{
+  position:relative;margin:15px 0 0;font-size:.91rem;font-weight:600;line-height:1.48;overflow-wrap:anywhere;
+}
+.home .news-progress .tree-milestone::before{
+  content:"";position:absolute;left:calc(var(--marker-center) - var(--stage-inset) - 4px);top:5px;
+  width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor;background:currentColor;
+  box-shadow:0 0 0 3px var(--panel-bg);z-index:2;box-sizing:border-box;
+}
+.home .news-progress .tree-milestone.status-planned::before{background:var(--panel-bg)}
+.home .news-progress .tree-stage:last-child .tree-milestone::after{
+  content:"";position:absolute;left:calc(var(--marker-center) - var(--stage-inset) - 2px);
+  top:9px;bottom:0;width:4px;background:var(--panel-bg);z-index:1;
+}
+.home .news-progress .milestone-label{display:block;color:#9daeb0;font-size:.72rem;font-weight:500;line-height:1.3;margin:0 0 3px}
+.home .news-progress .milestone-value{display:block;line-height:1.45}
 @media(max-width:480px){
-  .home .news-progress .progress-tree > .tree-stage{--task-padding:6px;--task-gap:7px;padding-left:21px;padding-bottom:24px}
+  .home .news-progress .progress-tree > .tree-stage{--stage-inset:22px;padding-bottom:27px}
   .home .news-progress .progress-tree > .tree-stage:last-child{padding-bottom:0}
-  .home .news-progress .tree-heading{font-size:.98rem;column-gap:8px}
-  .home .news-progress .tree-heading > span:first-child > .tree-dot{left:-21px}
-  .home .news-progress .tree-heading > span:last-child{font-size:.75rem}
-  .home .news-progress .tree-tasks > li{grid-template-columns:var(--task-dot-width) minmax(0,1fr);font-size:.88rem;column-gap:var(--task-gap);padding-left:var(--task-padding)}
-  .home .news-progress .tree-task-state{grid-column:2;text-align:left;font-size:.71rem;margin-top:2px}
-  .home .news-progress .tree-milestone{font-size:.77rem}
+  .home .news-progress .tree-heading{font-size:1rem;column-gap:9px}
+  .home .news-progress .tree-heading > span:last-child{font-size:.73rem}
+  .home .news-progress .tree-tasks > li{grid-template-columns:7px minmax(0,1fr);font-size:.89rem;column-gap:9px;padding:4px 0}
+  .home .news-progress .tree-task-state{grid-column:2;text-align:left;font-size:.71rem;margin-top:1px}
+  .home .news-progress .tree-milestone{font-size:.86rem}
 }

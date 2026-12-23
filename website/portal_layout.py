@@ -72,6 +72,10 @@ def news_card(row, zh, progress, absolute, featured=False):
          <div class="news-stat"><span>{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}</span><strong>≈ {estimate}%</strong></div>
          <progress value="{estimate}" max="100" aria-label="{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}" ></progress>
         </div>'''
+    elif article_id=='news-2026-12-23-micro-core-preview':
+        figure=absolute('images/website/micro-core-news-20261223.webp')
+        label=tr(zh,'Growth and Lighting of the Micro-Core · Conceptual illustration','自显微核的生长与点亮 · 概念艺术图')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{escape(figure,quote=True)}" alt="{label}" width="1672" height="941" loading="lazy"><figcaption>{label}</figcaption></figure>'
     elif article_id=='news-2026-12-22-ai-engineering':
         figure=absolute('images/website/portal-v19-engineering.webp')
         label=tr(zh,'From computation to field dynamics · Conceptual illustration','从计算走向场动力 · 概念艺术图')

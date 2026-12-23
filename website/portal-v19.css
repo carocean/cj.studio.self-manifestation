@@ -321,3 +321,15 @@
  .home.portal-v19 .portal-navlinks .header-link{font-size:clamp(12px,1.45vw,14px);min-height:44px}
  .home.portal-v19 .portal-menu{display:none}
 }
+
+
+/* The milestone preview: a single official brand signature. */
+.home.news-detail-page .micro-core-cover{margin:16px 0 30px}
+.home.news-detail-page .micro-core-cover img{display:block;width:100%;height:auto;border-radius:12px}
+.home.news-detail-page .micro-core-cover figcaption{margin-top:8px;color:#687c7d;font-size:13px}
+.home.news-detail-page .research-news .micro-core-brand{display:flex;align-items:center;gap:20px;border:0;border-top:1px solid #dce6e6;margin:42px 0 0;padding:26px 0 0;color:inherit}
+.home.news-detail-page .micro-core-brand img{width:84px;height:84px;flex:0 0 84px;object-fit:contain}
+.home.news-detail-page .micro-core-brand strong{display:block;font-size:25px;line-height:1.35;color:#20363a}
+.home.news-detail-page .micro-core-brand span{display:block;font-size:17px;line-height:1.5}
+.home.news-detail-page .micro-core-brand a{display:block;overflow-wrap:anywhere;font-size:16px}
+@media(max-width:480px){.home.news-detail-page .research-news .micro-core-brand{gap:12px}.home.news-detail-page .micro-core-brand img{width:64px;height:64px;flex-basis:64px}.home.news-detail-page .micro-core-brand strong{font-size:21px}.home.news-detail-page .micro-core-brand span,.home.news-detail-page .micro-core-brand a{font-size:14px}}

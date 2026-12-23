@@ -10,7 +10,7 @@ document.querySelectorAll('.portal-menu').forEach(menu => {
   document.addEventListener('pointerdown', event => {
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
-  const wide=matchMedia('(min-width:1231px)');
+  const wide=matchMedia('(min-width:761px), (min-width:600px) and (orientation:landscape)');
   wide.addEventListener?.('change', event => { if(event.matches) menu.open=false; });
 });
 

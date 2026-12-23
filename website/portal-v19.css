@@ -121,7 +121,7 @@
 .home.portal-v19 .resource-links .updates-grid article h3{font-size:20px}
 .home.portal-v19 .site-footer .wrap{padding-block:4px}
 
-@media(max-width:1230px){
+@media(max-width:760px) and (orientation:portrait), (max-width:599px){
  .home.portal-v19 .portal-navlinks{display:none}
  .home.portal-v19 .portal-menu{display:block}
  .home.portal-v19 .portal-menu-panel{inset-inline:auto 0;width:min(540px,calc(100vw - 2 * var(--portal-gutter)))}
@@ -305,4 +305,17 @@
  .home.portal-v19 .hero .hero-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-width:430px;margin:0 auto;justify-items:center;align-items:center}
  .home.portal-v19 .hero .hero-links a{justify-content:center;text-align:center;line-height:1.35}
  .home.portal-v19 .hero .hero-links a:first-child{padding:8px 12px}
+}
+
+/* Keep the full bilingual navigation visible on expanded/landscape devices.
+   At intermediate widths the brand and controls occupy the first row, with
+   navigation on a second, wrapping row instead of collapsing into a menu. */
+@media(min-width:761px) and (max-width:1230px), (min-width:600px) and (max-width:760px) and (orientation:landscape){
+ .home.portal-v19 .site-header nav{flex-wrap:wrap;gap:0 12px;min-height:0;padding-block:6px 0}
+ .home.portal-v19 .site-header nav .wordmark{order:1;min-height:44px}
+ .home.portal-v19 .wordmark small{display:block}
+ .home.portal-v19 .portal-controls{order:2;margin-left:auto;gap:8px}
+ .home.portal-v19 .portal-navlinks{display:flex;order:3;flex:0 0 100%;flex-wrap:wrap;justify-content:space-between;gap:0 12px;min-width:0}
+ .home.portal-v19 .portal-navlinks .header-link{font-size:clamp(12px,1.45vw,14px);min-height:44px}
+ .home.portal-v19 .portal-menu{display:none}
 }

@@ -1283,7 +1283,7 @@ for asset_name in ('portal-v19.css','portal-v19.js'):
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
     markup=p.read_text(encoding='utf-8')
-    themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css'),relative(dest,'portal-v19.js'))
+    themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.1',relative(dest,'portal-v19.js')+'?v=19.1')
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

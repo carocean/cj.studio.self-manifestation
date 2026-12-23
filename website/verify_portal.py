@@ -51,7 +51,7 @@ def main():
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
-            require('portal-v19.css' in p.markup and 'portal-v19.js' in p.markup,f'Portal assets not included {u}')
+            require('portal-v19.css?v=19.1' in p.markup and 'portal-v19.js?v=19.1' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
             if args.baseline:
                 old=Page(args.baseline.resolve()/p.path.relative_to(root))
@@ -97,20 +97,30 @@ def main():
         browser=pw.chromium.launch(**opt)
         for lang,prefix in [('en',''),('zh-CN','zh/')]:
             home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
-            for width,height in [(1440,900),(1280,800),(1024,768),(768,1024),(430,932),(390,844),(320,568),(932,430)]:
+            for width,height in [(1440,900),(1280,800),(1231,900),(1230,900),(1024,768),(932,430),(834,1194),(768,1024),(761,1024),(760,1024),(667,375),(600,390),(599,375),(430,932),(390,844),(320,568)]:
                 page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
                 page.route('**/*',handle)
-                for url,kind in [(home,'home'),(base+prefix+'news.html','news'),(status[lang]['latest_development']['url'],'detail')]:
+                for url,kind in [(home,'home'),*[(base+prefix+x,'section') for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[(r['url'],'detail' if r['category']=='development' else 'article') for r in status[lang]['records']]]:
                     page.goto(url,wait_until='load')
                     require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {lang} {width} {kind}')
                     require(page.locator('.portal-menu summary').count()==1,f'Menu missing {url}')
+                    direct=width>=761 or (width>=600 and width>height)
+                    nav=page.locator('.portal-navlinks')
+                    menu=page.locator('.portal-menu')
+                    require(nav.is_visible()==direct and menu.is_visible()!=direct,f'Wrong navigation mode: {lang} {width}x{height} {url}')
+                    if direct:
+                        links=nav.locator('a')
+                        require(links.count()==8,f'Direct navigation missing entries: {url}')
+                        for link in links.all():
+                            box=link.bounding_box()
+                            require(box and box['width']>0 and box['height']>=44 and box['x']>=-1 and box['x']+box['width']<=width+1,f'Clipped navigation entry: {lang} {width} {link.inner_text()}')
+                    else:
+                        page.locator('.portal-menu summary').click()
+                        require(menu.get_attribute('open') is not None,'Mobile menu failed to open')
+                        require(menu.locator('a').count()==8,'Mobile menu missing entries')
+                        page.keyboard.press('Escape')
+                        require(menu.get_attribute('open') is None,'Mobile escape did not close')
                     if kind=='home':
-                        if width<=1230:
-                            page.locator('.portal-menu summary').click()
-                            require(page.locator('.portal-menu').get_attribute('open') is not None,'Mobile menu failed to open')
-                            require(page.locator('.portal-menu-panel a').count()==8,'Mobile menu missing entries')
-                            page.keyboard.press('Escape')
-                            require(page.locator('.portal-menu').get_attribute('open') is None,'Mobile escape did not close')
                         items=page.locator('[data-announcement-item]')
                         if items.count()>1:
                             require(items.nth(0).is_visible(),'Initial banner hidden')
@@ -119,8 +129,8 @@ def main():
                             page.locator('[data-announcement-prev]').click()
                             require(items.nth(0).is_visible(),'Announcement previous failed')
                     if kind=='detail':
-                        require(page.locator('progress').first.get_attribute('value')==str(status[lang]['latest_development']['observation_domain_estimate_percent']),'Detail progress incorrect')
-                    screen=args.screenshots/f'{lang}-{kind}-{width}x{height}.png'
+                        require(page.locator('progress').first.get_attribute('value')==str(next(r['observation_domain_estimate_percent'] for r in status[lang]['records'] if r['url']==url)),'Detail progress incorrect')
+                    screen=args.screenshots/f'{lang}-{kind}-{urlsplit(url).path.strip("/").replace("/","-")}-{width}x{height}.png'
                     page.screenshot(path=screen)
                     if kind=='home':
                         page.locator('#updates').scroll_into_view_if_needed()

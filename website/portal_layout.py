@@ -1,0 +1,134 @@
+"""Visual presentation only; research text, dated status and canonical URLs stay in build.py."""
+from html import escape
+import re
+
+VERSION = '19'
+
+def tr(zh, en, cn):
+    return cn if zh else en
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError('Portal layout expected exactly one occurrence: '+old[:80])
+    return text.replace(old, new, 1)
+
+def header(page, zh):
+    match = re.search(r'(<header class="site-header"><nav[^>]*>)(.*?)(</nav></header>)', page, re.S)
+    if not match:
+        raise ValueError('Cannot identify portal navigation')
+    inner=match[2]
+    brand=re.search(r'<a class="wordmark".*?</a>',inner,re.S).group(0)
+    links=re.findall(r'<a class="header-link".*?</a>',inner,re.S)
+    language=re.search(r'<a class="header-link language".*?</a>',inner,re.S).group(0)
+    share=re.search(r'<button type="button" class="share-button".*?</button>',inner,re.S).group(0)
+    if len(links)!=8:
+        raise ValueError('Unexpected primary navigation; review portal header mapping')
+    # Both desktop and mobile use the same public URLs. Native details opens even without JS.
+    joined=''.join(links)
+    mobile = ('<details class="portal-menu"><summary aria-label="'+tr(zh,'Open navigation','展开网站导航')+
+              '"><span class="menu-lines" aria-hidden="true"></span></summary>'
+              '<div class="portal-menu-panel">'+joined+'</div></details>')
+    nav=match[1]+brand+'<div class="portal-navlinks">'+joined+'</div><div class="portal-controls">'+language+share+mobile+'</div>'+match[3]
+    return page[:match.start()]+nav+page[match.end():]
+
+def announcements(records, zh):
+    """One newest public record per category; manual navigation, no automatic rotation."""
+    selected=[records[0]]
+    for kind in ('news','development'):
+        row=next((r for r in records if r[4]==kind),None)
+        if row and row not in selected:
+            selected.append(row)
+    items=[]
+    for i, (date,_,_,url,kind,headline) in enumerate(selected):
+        label=tr(zh,'R&D update','研发快讯') if kind=='development' else tr(zh,'News','新闻')
+        hidden=' hidden' if i else ''
+        items.append(f'<a class="rd-flash-link" data-announcement-item{hidden} href="{escape(url,quote=True)}"><span class="rd-flash-meta"><strong class="rd-flash-label">{label}</strong> · <time datetime="{date}">{date}</time></span><span class="rd-flash-title">{escape(headline)} <span aria-hidden="true">↗</span></span></a>')
+    prev=tr(zh,'Previous update','上一条消息')
+    nxt=tr(zh,'Next update','下一条消息')
+    return f'<aside class="rd-flash portal-announcements" data-announcements aria-label="{tr(zh,"Latest public updates","最新消息")}"><div class="announcement-wrap"><button hidden class="announcement-control" type="button" data-announcement-prev aria-label="{prev}">‹</button><div class="announcement-items" aria-live="polite">{"".join(items)}</div><button hidden class="announcement-control" type="button" data-announcement-next aria-label="{nxt}">›</button></div></aside>'
+
+def section(page,key):
+    m=re.search(r'<section\b[^>]*\bid="'+re.escape(key)+r'"[^>]*>.*?</section>',page,re.S)
+    if not m:
+        raise ValueError('Portal section missing: '+key)
+    return m.group(0)
+
+def news_card(row, zh, progress, absolute, featured=False):
+    date,preview,article,url,category,headline=row
+    article_id=re.search(r'\bid="([^"]+)"',article).group(1)
+    visual=''
+    if category=='development':
+        state=progress[article_id]
+        version=escape(state['version'])
+        estimate=int(state['observation'])
+        if not 0<=estimate<=100:
+            raise ValueError('Invalid observation-domain estimate')
+        # Label the same dated estimate used in the article; never present this as overall project completion.
+        visual=f'''<div class="news-visual news-rd-visual">
+         <div class="news-rd-top"><span>cjm3</span><span>{tr(zh,'Observation-domain','观界')}</span></div>
+         <div class="news-version">{version}</div>
+         <div class="news-stat"><span>{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}</span><strong>≈ {estimate}%</strong></div>
+         <progress value="{estimate}" max="100" aria-label="{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}" ></progress>
+        </div>'''
+    elif article_id=='news-2026-12-22-ai-engineering':
+        figure=absolute('images/website/portal-v19-engineering.webp')
+        label=tr(zh,'From computation to field dynamics · Conceptual illustration','从计算走向场动力 · 概念艺术图')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{escape(figure,quote=True)}" alt="{label}" width="1672" height="941" loading="lazy"><figcaption>{label}</figcaption></figure>'
+    # Future general news without approved imagery is an editorial text card, not an invented illustration.
+    preview=replace_once(preview,'class="news-preview"','class="news-preview editorial-card'+(' editorial-feature' if featured else '')+'"')
+    start=preview.index('>')+1
+    return preview[:start]+visual+'<div class="news-card-copy">'+preview[start:].replace('</article>','</div></article>',1)
+
+def news_cards(rows,zh,progress,absolute,home=False):
+    if not rows: return ''
+    rows=list(rows)
+    if home:
+        # Pin newest of each category, then fill spare positions chronologically.
+        selected=[rows[0]]
+        for category in ('development','news'):
+            item=next((r for r in rows if r[4]==category),None)
+            if item and item not in selected: selected.append(item)
+        selected+= [r for r in rows if r not in selected][:max(0,3-len(selected))]
+        rows=selected
+    featured=news_card(rows[0],zh,progress,absolute,True)
+    other=''.join(news_card(r,zh,progress,absolute) for r in rows[1:])
+    wrap=(f'<div class="news-secondary" aria-label="{tr(zh,"More research updates","更多科研动态")}"'+
+          (' tabindex="0"' if home else '')+'>'+other+'</div>') if other else ''
+    return '<div class="editorial-news">'+featured+wrap+'</div>'
+
+def arrange_home(page, zh, news_markup, categories, all_url):
+    old_updates=section(page,'updates')
+    extra=re.search(r'<div class="updates-grid">.*?</div>',old_updates,re.S)
+    if not extra:
+        raise ValueError('Homepage resources block missing')
+    heading=tr(zh,'Latest research','最新科研动态')
+    updates=f'''<section class="section updates latest-updates" id="updates"><div class="wrap">
+      <div class="portal-section-heading"><h2>{heading}</h2><a class="section-all" href="{escape(all_url,quote=True)}">{tr(zh,"All research updates","查看全部动态")} <span aria-hidden="true">↗</span></a></div>
+      {categories}{news_markup}
+    </div></section>'''
+    page=replace_once(page,old_updates,updates)
+    pubs=section(page,'publications')
+    extra_markup='<div class="resource-links"><h3>'+tr(zh,'Research resources','研究资源')+'</h3>'+extra[0]+'</div>'
+    new_pubs=pubs.rsplit('</div></section>',1)
+    page=replace_once(page,pubs,new_pubs[0]+extra_markup+'</div></section>')
+    # Keep all chapter links in the DOM and in an accessible native disclosure; full corpus links remain visible.
+    about=section(page,'about')
+    marker='<div class="cards">'
+    if marker not in about or '</div><div class="actions">' not in about:
+        raise ValueError('Unexpected corpus cards structure')
+    summary=tr(zh,'Explore the original eleven sections','浏览原书十一篇卷')
+    about_new=about.replace(marker,f'<details class="corpus-disclosure"><summary>{summary}</summary>{marker}',1).replace('</div><div class="actions">','</div></details><div class="actions">',1)
+    page=replace_once(page,about,about_new)
+    # Move whole source-derived sections, preserving anchor names, exact factual text and links.
+    keys=['updates','engineering','vision','research','theory','findings','evidence','philosophy','about','publications']
+    ordered=[section(page,k) for k in keys]
+    for block in ordered:
+        page=replace_once(page,block,'')
+    page=replace_once(page,'</main>','\n'+'\n'.join(ordered)+'\n</main>')
+    return page
+
+def apply_assets(page, css_url, js_url):
+    if '<body class="home' not in page:
+        return page
+    page=page.replace('<body class="home','<body class="home portal-v19',1)
+    return replace_once(page,'</head>',f'<link rel="stylesheet" href="{escape(css_url,quote=True)}"><script defer src="{escape(js_url,quote=True)}"></script></head>')

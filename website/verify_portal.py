@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Check bilingual actual generated portal. --browser adds Chromium viewport and interaction checks."""
+import argparse,json,mimetypes,re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote,urljoin,urlsplit
+
+class Page(HTMLParser):
+    def __init__(self,path):
+        super().__init__(convert_charrefs=True)
+        self.path=path;self.markup=path.read_text(encoding='utf-8');self.ids=[];self.links=[];self.meta=[];self.canonical=[];self.alternates=[];self.schemas=[];self.ld=None;self.cards=[];self.announcements=[];self.section_ids=[]
+        self.feed(self.markup);self.close()
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);classes=a.get('class','').split()
+        if 'id' in a:self.ids.append(a['id'])
+        if tag=='a' and 'href' in a:
+            self.links.append(a['href'])
+            if 'data-announcement-item' in a:self.announcements.append((a['href'],'hidden' in a))
+        if tag=='section' and 'id' in a:self.section_ids.append(a['id'])
+        if tag=='meta':self.meta.append(a)
+        if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
+        if tag=='link' and a.get('rel')=='alternate':self.alternates.append((a['hreflang'],a['href']))
+        if tag=='script' and a.get('type')=='application/ld+json':self.ld=[]
+        if tag=='article' and 'editorial-card' in classes:self.cards.append((a['id'],a['data-category']))
+    def handle_data(self,data):
+        if self.ld is not None:self.ld.append(data)
+    def handle_endtag(self,tag):
+        if tag=='script' and self.ld is not None:self.schemas.append(json.loads(''.join(self.ld)));self.ld=None
+
+def require(ok,msg):
+    if not ok:raise AssertionError(msg)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('out',type=Path);parser.add_argument('--base',default='https://carocean.github.io')
+    parser.add_argument('--baseline',type=Path);parser.add_argument('--browser',action='store_true');parser.add_argument('--chromium')
+    parser.add_argument('--screenshots',type=Path,default=Path('portal-screenshots'))
+    args=parser.parse_args();root=args.out.resolve();base=args.base.rstrip('/')+'/'
+    status_path=root/'research-status.json'
+    status=json.loads(status_path.read_text())['languages'] if status_path.exists() else json.loads((root/'research-status-preview.json').read_text())
+    def local(url):
+        require(url.startswith(base),f'Not an internal generated path: {url}')
+        rel=unquote(urlsplit(url).path[len(urlsplit(base).path):])
+        return root/(rel+'index.html' if not rel or rel.endswith('/') else rel)
+    checked=[]
+    for lang,prefix in [('en',''),('zh-CN','zh/')]:
+        home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
+        records=status[lang]['records'];latest=status[lang]['latest_development']
+        paths=[home,*[base+prefix+x for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[r['url'] for r in records]]
+        pages={u:Page(local(u)) for u in paths}
+        for u,p in pages.items():
+            require(p.canonical==[u],f'Canonical mismatch {u}')
+            require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
+            require('portal-v19.css' in p.markup and 'portal-v19.js' in p.markup,f'Portal assets not included {u}')
+            require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
+            if args.baseline:
+                old=Page(args.baseline.resolve()/p.path.relative_to(root))
+                require((p.meta,p.canonical,p.alternates,p.schemas)==(old.meta,old.canonical,old.alternates,old.schemas),f'SEO changed: {u}')
+                # In home, moved content and new cards must not remove a pre-existing link.
+                oldlinks={urljoin(u,x) for x in old.links};newlinks={urljoin(u,x) for x in p.links}
+                require(oldlinks<=newlinks,f'Missing original links {u}: {oldlinks-newlinks}')
+            checked.append(u)
+        h=pages[home]
+        require(h.section_ids[:2]==['updates','engineering'],f'Latest updates and engineering are not first after hero: {home}')
+        require(h.cards and h.cards[0][0]=='news-'+records[0]['url'].split('/')[-1].removesuffix('.html'),f'Wrong lead story {home}')
+        for kind in set(r['category'] for r in records):
+            require(any(c==kind for _,c in h.cards),f'Latest category absent {kind} {home}')
+        require(h.announcements and h.announcements[0]==(records[0]['url'],False),f'Wrong initial announcement {home}')
+        require(latest['url'] in [u for u,_ in h.announcements],f'Latest R&D announcement missing {home}')
+        for path,kind in [('news.html',None),('news-general.html','news'),('news-development.html','development')]:
+            p=pages[base+prefix+path]
+            selected=[r for r in records if kind is None or r['category']==kind]
+            expected=[('news-'+r['url'].split('/')[-1].removesuffix('.html'),r['category']) for r in selected]
+            require(p.cards==expected,f'Wrong archive membership/order {p.path}')
+        for r in records:
+            p=pages[r['url']]
+            if r['category']=='development':
+                require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
+            else:
+                require('class="news-progress"' not in p.markup,f'General story given R&D dashboard {r["url"]}')
+        print(lang,':',len(pages),'pages, correct news ordering/category, source URLs and metadata')
+    print('PASS static portal verification:',len(checked),'pages')
+    if not args.browser:return
+    from playwright.sync_api import sync_playwright
+    args.screenshots.mkdir(exist_ok=True,parents=True)
+    def handle(route):
+        url=route.request.url
+        if not url.startswith(base):return route.abort()
+        p=local(url)
+        if p.is_relative_to(root) and p.is_file():
+            return route.fulfill(path=str(p),content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
+        return route.abort()
+    results=[]
+    with sync_playwright() as pw:
+        opt={'args':['--no-sandbox']}
+        if args.chromium:opt['executable_path']=args.chromium
+        browser=pw.chromium.launch(**opt)
+        for lang,prefix in [('en',''),('zh-CN','zh/')]:
+            home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
+            for width,height in [(1440,900),(1280,800),(1024,768),(768,1024),(430,932),(390,844),(320,568),(932,430)]:
+                page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+                page.route('**/*',handle)
+                for url,kind in [(home,'home'),(base+prefix+'news.html','news'),(status[lang]['latest_development']['url'],'detail')]:
+                    page.goto(url,wait_until='load')
+                    require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {lang} {width} {kind}')
+                    require(page.locator('.portal-menu summary').count()==1,f'Menu missing {url}')
+                    if kind=='home':
+                        if width<=1230:
+                            page.locator('.portal-menu summary').click()
+                            require(page.locator('.portal-menu').get_attribute('open') is not None,'Mobile menu failed to open')
+                            require(page.locator('.portal-menu-panel a').count()==8,'Mobile menu missing entries')
+                            page.keyboard.press('Escape')
+                            require(page.locator('.portal-menu').get_attribute('open') is None,'Mobile escape did not close')
+                        items=page.locator('[data-announcement-item]')
+                        if items.count()>1:
+                            require(items.nth(0).is_visible(),'Initial banner hidden')
+                            page.locator('[data-announcement-next]').click()
+                            require(items.nth(1).is_visible() and not items.nth(0).is_visible(),'Announcement next failed')
+                            page.locator('[data-announcement-prev]').click()
+                            require(items.nth(0).is_visible(),'Announcement previous failed')
+                    if kind=='detail':
+                        require(page.locator('progress').first.get_attribute('value')==str(status[lang]['latest_development']['observation_domain_estimate_percent']),'Detail progress incorrect')
+                    screen=args.screenshots/f'{lang}-{kind}-{width}x{height}.png'
+                    page.screenshot(path=screen)
+                    if kind=='home':
+                        page.locator('#updates').scroll_into_view_if_needed()
+                        page.screenshot(path=args.screenshots/f'{lang}-updates-{width}x{height}.png')
+                    results.append({'language':lang,'viewport':[width,height],'page':kind,'screen':str(screen)})
+                page.close()
+        browser.close()
+    (args.screenshots/'results.json').write_text(json.dumps(results,indent=2))
+    print('PASS Chromium render and interaction checks:',len(results))
+
+if __name__=='__main__':main()

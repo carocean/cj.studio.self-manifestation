@@ -148,6 +148,20 @@ def build(item):
     if not ('自显论' in title or 'Self-Manifestation' in title):title += ' | '+('自显论' if zh else 'On Self-Manifestation')
     paragraphs=re.findall(r'<p\b[^>]*>(.*?)</p>',body,re.S)
     description=next((plain(x) for x in paragraphs if len(plain(x))>65),title)[:240]
+    # Distinguish the book's front matter and the two published Chapter 5 records.
+    # This changes searchable metadata only; the sealed text and visible HTML body stay intact.
+    if name in ('zh/00-front.md','en/00-front.md'):
+        title = ('序言、导读与版本更新 | 自显论' if zh else 'Preface, Guide and Version Update | On Self-Manifestation')
+        description = ('赵向彬《自显论》v0.8.2 的序言、导读与版本更新：自显世代、观者的生成条件、理论体系及工程研究路线。' if zh else
+                       'Preface, reading guide and version update for Xiangbin Zhao’s On Self-Manifestation v0.8.2: the observer, the theoretical framework and engineering programme.')
+    elif name in ('zh/03-form/05.md','zh/03-form/05-v2.md','en/03-form/05.md','en/03-form/05-v2.md'):
+        collection_seal = name.endswith('/05.md')
+        if zh:
+            title = '观者极限式 v3.0（' + ('附合集封版声明' if collection_seal else '分篇文本') + '） | 自显论'
+            description = '《自显论·式篇第五》观者极限式 v3.0，论述观者成立所需的成员构定、复合共同为一及对象侧同一条件。' + ('本文附观者组式合集封版声明。' if collection_seal else '本页为分篇文本。')
+        else:
+            title = 'Observer Limit Form v3.0 (' + ('Collection seal' if collection_seal else 'Standalone') + ') | Self-Manifestation'
+            description = 'Forms Chapter 5 v3.0 examines observer membership, composite unity and object-side identity. ' + ('Includes the collection seal declaration.' if collection_seal else 'Standalone published chapter text.')
     canonical=absolute(dest)
     altname=('en/'+name[3:] if zh else 'zh/'+name[3:]) if name.startswith(('zh/','en/')) else None
     alt=target(altname) if altname in sources else None

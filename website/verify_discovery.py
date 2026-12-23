@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import html
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -85,6 +86,23 @@ require(set(editions) == {'zh-CN','en'}, 'Missing edition')
 require(index['identity'] == glossary['identity'] == status['identity'], 'Conflicting identities')
 require(index['identity']['official_website'] == BASE, 'Wrong site identity')
 sitemap = {a.text for a in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',NS)}
+# Validate metadata on every public canonical URL, not only portal and glossary pages.
+titles, descriptions = {}, {}
+for url in sorted(sitemap):
+    markup = local_path(url).read_text(encoding='utf-8').split('</head>', 1)[0]
+    fields = {
+        'title': re.search(r'<title>(.*?)</title>', markup, re.S),
+        'description': re.search(r'<meta name="description" content="([^"]*)"', markup),
+        'robots': re.search(r'<meta name="robots" content="([^"]*)"', markup),
+    }
+    require(all(match and match.group(1).strip() for match in fields.values()), 'Missing SEO metadata: ' + url)
+    require('noindex' not in fields['robots'].group(1).lower(), 'Canonical page disallows indexing: ' + url)
+    for key, seen in (('title', titles), ('description', descriptions)):
+        value = html.unescape(fields[key].group(1)).strip()
+        require(value not in seen, f'Duplicate {key}: {seen.get(value)} and {url}')
+        seen[value] = url
+    page(url)
+print(f'SEO metadata verified: {len(sitemap)} unique titles and descriptions; canonical URLs indexable.')
 all_catalogued = set()
 for lang, ed in editions.items():
     zh = lang == 'zh-CN'

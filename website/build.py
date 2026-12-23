@@ -89,30 +89,34 @@ SHARE_CSS = """
 .home .share-button:hover{color:#17656c;background:#f0f3f3}
 .home .share-symbol{width:21px;height:21px}
 .home .share-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.home .share-button[aria-label="Link copied"] .share-label,.home .share-button[aria-label="链接已复制"] .share-label{width:auto;height:auto;clip-path:none;overflow:visible;right:0;top:100%;z-index:2;color:#fff;background:#273a3d;border-radius:6px;padding:5px 9px;font-size:12px}
+.home .share-button[aria-label="Share text copied"] .share-label,.home .share-button[aria-label="分享内容已复制"] .share-label{width:auto;height:auto;clip-path:none;overflow:visible;right:0;top:100%;z-index:2;color:#fff;background:#273a3d;border-radius:6px;padding:5px 9px;font-size:12px}
 @media(max-width:1100px){.home .site-header nav .wordmark{flex:0 0 100%;padding-right:44px;min-width:0;margin-right:0}.home .site-header nav .wordmark span{min-width:0;overflow-wrap:normal}.home .site-header nav .wordmark img{flex-shrink:0}.home .site-header nav .share-button{position:absolute;top:0;right:0}}
 @media(prefers-color-scheme:dark){body:not(.home) .share-button:hover{background:#405049;color:#e5e9e2}}
 """
-SHARE_JS = """
+SHARE_JS = r"""
 document.querySelectorAll('[data-share]').forEach(button => {
   button.addEventListener('click', async () => {
     const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
     const label = button.querySelector('.share-label');
     const title = document.title;
     const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
-    const data = { title, url };
+    const text = ['meta[property="og:description"]', 'meta[name="description"]']
+      .map(selector => document.querySelector(selector)?.content.trim())
+      .find(value => value && value !== title) || '';
+    const data = text ? { title, text, url } : { title, url };
+    const message = [title, text, url].filter(Boolean).join('\n\n');
     if (typeof navigator.share === 'function') {
       try { await navigator.share(data); return; }
       catch (error) { if (error?.name === 'AbortError') return; }
     }
     try {
       if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
-      await navigator.clipboard.writeText(url);
-      label.textContent = zh ? '链接已复制' : 'Copied';
-      button.setAttribute('aria-label', zh ? '链接已复制' : 'Link copied');
+      await navigator.clipboard.writeText(message);
+      label.textContent = zh ? '分享内容已复制' : 'Copied';
+      button.setAttribute('aria-label', zh ? '分享内容已复制' : 'Share text copied');
       setTimeout(() => { label.textContent = zh ? '分享' : 'Share'; button.setAttribute('aria-label', zh ? '分享此页面' : 'Share this page'); }, 2200);
     } catch (_) {
-      window.prompt(zh ? '复制链接以分享此页面' : 'Copy this link to share the page', url);
+      window.prompt(zh ? '复制分享内容' : 'Copy the text to share this page', message);
     }
   });
 });
@@ -122,10 +126,10 @@ def share_button(zh):
     aria='分享此页面' if zh else 'Share this page'
     return f'<button type="button" class="share-button" data-share aria-label="{aria}"><!-- Lucide share icon; license: /third-party-licenses/lucide.txt --><svg class="share-symbol" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><span class="share-label" aria-live="polite">{label}</span></button>'
 
-def share_metadata(zh):
+def share_metadata(zh, title, description):
     image=absolute('images/website/observer-field-share.jpg')
     alt='点亮：场动力汇聚的概念艺术图' if zh else 'Lighting: conceptual illustration of converging field dynamics'
-    return f'<meta property="og:locale" content="{"zh_CN" if zh else "en_US"}"><meta property="og:locale:alternate" content="{"en_US" if zh else "zh_CN"}"><meta property="og:image" content="{image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">'
+    return f'<meta property="og:locale" content="{"zh_CN" if zh else "en_US"}"><meta property="og:locale:alternate" content="{"en_US" if zh else "zh_CN"}"><meta property="og:image" content="{image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{alt}"><meta name="twitter:title" content="{esc(title,quote=True)}"><meta name="twitter:description" content="{esc(description,quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">'
 
 def build(item):
     name,source=item; dest=target(name); lang='zh-CN' if name.startswith('zh/') else 'en'; zh=lang=='zh-CN'
@@ -148,7 +152,14 @@ def build(item):
     if name=='README.md':title='On Self-Manifestation · 自显论'
     if not ('自显论' in title or 'Self-Manifestation' in title):title += ' | '+('自显论' if zh else 'On Self-Manifestation')
     paragraphs=re.findall(r'<p\b[^>]*>(.*?)</p>',body,re.S)
-    description=next((plain(x) for x in paragraphs if len(plain(x))>65),title)[:240]
+    description=next((text for x in paragraphs if len(text := plain(x))>65), '')[:240]
+    if not description or description == title:
+        # Brief chapters may have no paragraph longer than 65 characters.
+        excerpts = [plain(x) for x in paragraphs]
+        description = ' '.join(t for t in excerpts if t and t not in (title, prefix))[:240]
+        if not description or name.endswith('README.md'):
+            description = ('赵向彬《自显论》中文版，收录理论、数理组式与工程研究。' if zh else
+                           'The English edition of On Self-Manifestation by Xiangbin Zhao, covering the theory, mathematical forms and engineering research.')
     # Distinguish the book's front matter and the two published Chapter 5 records.
     # This changes searchable metadata only; the sealed text and visible HTML body stay intact.
     if name in ('zh/00-front.md','en/00-front.md'):
@@ -191,7 +202,7 @@ def build(item):
     breadcrumb+='</p>'
     schema_text=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     original=REPO+'/blob/main/'+path_url(name)
-    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(title)}</title><meta name="description" content="{esc(description,quote=True)}"><meta name="author" content="Xiangbin Zhao"><link rel="canonical" href="{canonical}">{hreflang}<meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="stylesheet" href="{relative(dest,'style.css')}"><link rel="stylesheet" href="{relative(dest,'share-v3.css')}"><script defer src="{relative(dest,'share-v1.js')}"></script><script type="application/ld+json">{schema_text}</script></head><body><header><nav aria-label="Navigation">{nav}{share_button(zh)}</nav></header><main>{breadcrumb}<div class="meta">{"赵向彬 著" if zh else "Xiangbin Zhao"} · v0.8.2 · <a href="{original}">{"原始 Markdown" if zh else "Source Markdown"}</a></div><article>{body}</article></main><footer><p>© Xiangbin Zhao · CJ · 赵向彬 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="{DOI}">DOI 10.5281/zenodo.25441104</a> · <a href="{REPO}">GitHub</a> · <a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a></p>{visitor_stats(zh)}</footer></body></html>'''
+    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(title)}</title><meta name="description" content="{esc(description,quote=True)}"><meta name="author" content="Xiangbin Zhao"><link rel="canonical" href="{canonical}">{hreflang}<meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="stylesheet" href="{relative(dest,'style.css')}"><link rel="stylesheet" href="{relative(dest,'share-v3.css')}?v=2"><script defer src="{relative(dest,'share-v1.js')}?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body><header><nav aria-label="Navigation">{nav}{share_button(zh)}</nav></header><main>{breadcrumb}<div class="meta">{"赵向彬 著" if zh else "Xiangbin Zhao"} · v0.8.2 · <a href="{original}">{"原始 Markdown" if zh else "Source Markdown"}</a></div><article>{body}</article></main><footer><p>© Xiangbin Zhao · CJ · 赵向彬 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="{DOI}">DOI 10.5281/zenodo.25441104</a> · <a href="{REPO}">GitHub</a> · <a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a></p>{visitor_stats(zh)}</footer></body></html>'''
     p=OUT/dest;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(page,encoding='utf-8')
     return dest
 
@@ -903,8 +914,8 @@ def home_page(zh):
 <meta name="google-site-verification" content="Zo63HAMx-UFECBaaxQ0r98Xu67meHjlZ0SstrCBj3yw">
 <meta name="msvalidate.01" content="0AFCC33D6891996A1C2D5161DEB9470F">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{BASE}/"><link rel="alternate" hreflang="zh-CN" href="{absolute(ZH_HOME)}"><link rel="alternate" hreflang="x-default" href="{BASE}/">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh)}
-<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('rd-flash-v2.css')}"><link rel="stylesheet" href="{url('share-v3.css')}"><script defer src="{url('share-v1.js')}"></script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh, title, description)}
+<script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('rd-flash-v2.css')}"><link rel="stylesheet" href="{url('share-v3.css')}?v=2"><script defer src="{url('share-v1.js')}?v=2"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="{url(discovery.overview_path(zh))}">{T("Overview","理论总述")}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文','English')}</a>{share_button(zh)}</nav></header>
 <main><section class="hero"><div class="wrap hero-grid hero-classic hero-s1"><div class="hero-heading"><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p></div><figure class="concept-figure"><button type="button" class="s1-art-button" data-s1-viewer="{url(T('images/website/s1/en.htm','images/website/s1/zh.htm'))}?v=2" aria-haspopup="dialog" aria-label="{T('Open S1 in 3D. Rotate and zoom.','进入 S1 三维展示，可旋转和放大')}"><img class="s1-integrated-art" src="{url('images/website/s1/field.webp')}" width="1122" height="1402" alt="{T('S1 standing in a convergent field · conceptual illustration','S1 立于场动力汇聚之中 · 概念艺术图')}" fetchpriority="high"></button><figcaption>{T('S1 · Field and Self-Manifesting Being (Concept art)','S1 · 场与自显体概念艺术图')}</figcaption></figure><div class="hero-description"><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="{url(discovery.overview_path(zh))}">{T("What is Self-Manifestation?","什么是自显论？")}</a><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
@@ -1164,7 +1175,7 @@ def publish_topics(zh):
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
         if path in ('news.html','news-general.html','news-development.html'):
             html_title=T('Self-Manifestation '+title,'自显论'+title)+' | '+T('Xiangbin Zhao','赵向彬')
-        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css"><script defer src="{BASE}/share-v1.js"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     def intro(title,description):

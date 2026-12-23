@@ -10,12 +10,12 @@
   position:relative;top:auto;inset:auto;align-self:center;width:100%;max-width:720px;height:auto;min-width:0;margin:0;overflow:visible;
 }
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{
-  appearance:none;position:relative;isolation:isolate;display:grid;place-items:center;
+  appearance:none;position:relative;isolation:isolate;display:block;min-height:0;
   width:100%;height:clamp(460px,46vw,620px);padding:0;margin:0;border:0;border-radius:0;background:#000;
   color:inherit;cursor:zoom-in;font:inherit;text-align:center;overflow:hidden;
 }
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure .s1-integrated-art{
-  position:static;display:block;max-width:100%;width:100%;height:100%;max-height:100%;
+  position:absolute;inset:0;display:block;min-width:0;min-height:0;max-width:none;width:100%;height:100%;max-height:none;
   object-fit:contain;object-position:center;filter:none;border:0;border-radius:0;opacity:1;
   mask:none;-webkit-mask:none;
 }
@@ -41,7 +41,8 @@
     gap:18px;padding-block:34px 28px;
   }
   .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{max-width:590px;margin:0 auto}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(340px,49svh,435px)}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:auto;max-height:none;aspect-ratio:1122/1402}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure .s1-integrated-art{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{right:2px;top:4px;font-size:11px;padding:7px 11px;min-height:35px}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{font-size:11px;margin-top:5px}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{line-height:1.8}
@@ -59,7 +60,7 @@
   .home.portal-v19:not(.topic-page):lang(en) .hero-classic.hero-s1 h1{font-size:clamp(1.65rem,3.7vw,2.9rem)}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle{font-size:clamp(15px,2.35vw,19px);margin-bottom:14px}
   .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{align-self:start;margin:0 auto}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(160px,calc(100svh - 182px),300px)}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(160px,calc(100svh - 182px),300px);aspect-ratio:auto}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{top:0;right:0;min-height:32px;padding:6px 9px;font-size:11px}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{font-size:14px;line-height:1.7}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .author{text-align:left}

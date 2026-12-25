@@ -16,7 +16,7 @@ class Page(HTMLParser):
         if 'id' in a:self.ids.append(a['id'])
         if tag=='a' and 'href' in a:
             self.links.append(a['href'])
-            if 'data-s1-film' in a:self.films.append((a['href'],a.get('data-hd','')))
+            if 'data-s1-film' in a:self.films.append(a)
             if 'data-announcement-item' in a:self.announcements.append((a['href'],'hidden' in a))
         if tag=='section' and 'id' in a:self.section_ids.append(a['id'])
         if tag=='meta':self.meta.append(a)
@@ -66,7 +66,20 @@ def main():
             checked.append(u)
         h=pages[home]
         require(len(h.films)==1 and 'data-s1-viewer' not in h.markup,f'Expected one S1 film and no 3D viewer: {home}')
-        for src,suffix in zip(h.films[0],('.mp4','-hd.mp4')):
+        film=h.films[0]
+        share_url=base+'images/website/s1/'+lang[:2]+'.htm'
+        player=Page(local(share_url))
+        require(film.get('data-share-url')==share_url and player.canonical==[share_url],f'Wrong S1 share link: {home}')
+        tags={m.get('property',m.get('name')):m.get('content') for m in player.meta}
+        require(tags.get('og:url')==share_url and 'data-share ' in player.markup,f'Missing S1 share target: {share_url}')
+        for field,key in [('title','title'),('text','description')]:
+            value=film.get('data-share-'+field)
+            require(value and value==tags.get('og:'+key)==tags.get('twitter:'+key),f'Wrong S1 share {key}: {home}')
+        cover=tags.get('og:image')
+        require(cover and cover==tags.get('twitter:image') and local(cover).is_file() and
+                tags.get('og:image:width')=='1200' and 'poster="birthday.jpg"' in player.markup and
+                (local(share_url).parent/'birthday.jpg').is_file(),f'Missing S1 film cover: {share_url}')
+        for src,suffix in zip((film['href'],film.get('data-hd','')),('.mp4','-hd.mp4')):
             url=urljoin(home,src)
             expected=base+'images/website/s1/birthday-'+lang[:2]+suffix
             require(url==expected and local(url).is_file(),f'Incorrect or missing S1 film for {home}: {url}')

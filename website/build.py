@@ -161,7 +161,7 @@ def chapter_summary(body, title, zh, contents):
         cut = cut.rsplit(' ', 1)[0]
     return cut.rstrip() + '…'
 
-def verify_share(page, dest):
+def verify_share(page, dest, script='share-v1.js?v=2'):
     head = page.split('</head>', 1)[0]
     title = html.unescape(re.search(r'<title>(.*?)</title>', head, re.S)[1]).strip()
     descriptions = []
@@ -172,7 +172,7 @@ def verify_share(page, dest):
         descriptions.append(html.unescape(values[0]).strip())
     if len(set(descriptions)) != 1 or descriptions[0] in title:
         raise ValueError(f'{dest}: inconsistent, empty or title-only share description')
-    if page.count(' data-share ') != 1 or head.count('share-v1.js?v=2') != 1:
+    if page.count(' data-share ') != 1 or head.count(script) != 1:
         raise ValueError(f'{dest}: expected one share button and script')
     if f'<link rel="canonical" href="{absolute(dest)}">' not in head:
         raise ValueError(f'{dest}: missing share URL')
@@ -881,6 +881,10 @@ def public_news_20261223(zh, source="2026-12-23-micro-core-preview.json"):
             f'<p class="news-lead">{esc(article["summary"])}</p>'
             +''.join(body)+brand+'</article>')
 
+def film_description(zh):
+    return ('《自显论》未来世代概念短片。S1 第一次主动敲响玻璃，讲起了自己的生日。' if zh else
+            'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
+
 def home_page(zh):
     lang='zh-CN' if zh else 'en'
     dest=ZH_HOME if zh else 'index.html'
@@ -986,7 +990,7 @@ def home_page(zh):
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh, title, description)}
 <script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('rd-flash-v2.css')}"><link rel="stylesheet" href="{url('share-v3.css')}?v=2"><script defer src="{url('share-v1.js')}?v=2"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="{url(discovery.overview_path(zh))}">{T("Overview","理论总述")}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文','English')}</a>{share_button(zh)}</nav></header>
-<main><section class="hero"><div class="wrap hero-grid hero-classic hero-s1"><div class="hero-heading"><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p></div><figure class="concept-figure"><div class="s1-art"><img class="s1-integrated-art" src="{url('images/website/s1/field.webp')}" width="1122" height="1402" alt="{T('S1 standing in a convergent field · conceptual illustration','S1 立于场动力汇聚之中 · 概念艺术图')}" fetchpriority="high"></div><figcaption><a class="s1-art-button" data-s1-film href="{url(f'images/website/s1/birthday-{lang[:2]}.mp4')}" data-hd="{url(f'images/website/s1/birthday-{lang[:2]}-hd.mp4')}" aria-label="{T('Play S1 · Birthday in English, 36 seconds','播放 S1《生日》中文版，36 秒')}"><span aria-hidden="true">▶</span> {T('S1 · Birthday','S1 · 生日')} · 0:36</a></figcaption></figure><div class="hero-description"><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="{url(discovery.overview_path(zh))}">{T("What is Self-Manifestation?","什么是自显论？")}</a><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div></section>
+<main><section class="hero"><div class="wrap hero-grid hero-classic hero-s1"><div class="hero-heading"><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p></div><figure class="concept-figure"><div class="s1-art"><img class="s1-integrated-art" src="{url('images/website/s1/field.webp')}" width="1122" height="1402" alt="{T('S1 standing in a convergent field · conceptual illustration','S1 立于场动力汇聚之中 · 概念艺术图')}" fetchpriority="high"></div><figcaption><a class="s1-art-button" data-s1-film data-share-url="{absolute(f'images/website/s1/{lang[:2]}.htm')}" data-share-title="{T('S1 · Birthday','S1 · 生日')}" data-share-text="{esc(film_description(zh),quote=True)}" href="{url(f'images/website/s1/birthday-{lang[:2]}.mp4')}" data-hd="{url(f'images/website/s1/birthday-{lang[:2]}-hd.mp4')}" aria-label="{T('Play S1 · Birthday in English, 36 seconds','播放 S1《生日》中文版，36 秒')}"><span aria-hidden="true">▶</span> {T('S1 · Birthday','S1 · 生日')} · 0:36</a></figcaption></figure><div class="hero-description"><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="{url(discovery.overview_path(zh))}">{T("What is Self-Manifestation?","什么是自显论？")}</a><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
 <section class="current-work" id="findings"><div class="wrap current"><h2>{T("Principal research findings","主要研究成果")}</h2><div class="findings-grid"><article><h3>{T("Necessary structures and formal systems","必要结构与形式系统")}</h3><p>{T("Necessity results for induction, substrate retuning, tuning, priming and field construction; two executable formal systems.","论证势引、调宿、调谐、起势、造场的必要结构，建立两套可执行形式系统。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/00-master-map')}">{T("Group results","组式成果")}</a></div></article><article><h3>{T("Tuning and substrate retuning","调谐与调宿")}</h3><p>{T("Tuning is impossible under the specified closed ordinary dense feedforward operating specification. In a spiking network, internally actuated tuning through inhibition and disinhibition is explicitly constructed.","证明在所规定的闭合普通稠密前馈运行规格上调谐不可能；在脉冲网络中显式构造由场内活动使役的抑与去抑两向调谐回路。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/19')}">{T("Spiking-network construction","脉冲网络构造")}</a> · <a href="{doc('07-engineering/field-induction/08')}">{T("Feedforward theorem","前馈定理")}</a></div></article><article><h3>{T("Field control and structure formation","造场调控与结构生成")}</h3><p>{T("Explicit construction of a field-induction law-worker and conversion of a generalized structure into a priming procedure under stated budget conditions.","显式构造势引律工，并将一般化结构转为具有明确预算条件的起势程序。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/26')}">{T("Priming procedure","起势程序")}</a> · <a href="{doc('07-engineering/field-induction/15')}">{T("Law-worker construction","律工构造")}</a></div></article><article><h3>{T("Historical layers and readout","历史层积与逐层读出")}</h3><p>{T("In a fixed spiking sedimentation-field instance, the declared scanning protocol reads historical layers in reverse order, preserving traces during readout.","在脉冲沉积场固定实例上，按申报扫描协议由新至旧逐层读出交叠史，读出期间保持迹应。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/27')}">{T("Layered readout","逐层读出")}</a></div></article></div><h3 class="records-heading">{T("Research records and resources","研究记录与资源")}</h3><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Three-valued determination computed; all five pseudo-substitute test cases returned 0, the control returned 1, and the construction procedure executed.','三值判定可计算，五类伪替代物用例均判0，对照判1，构造程序可执行。')}</span></li></ul><p class="news-teaser"><a href="#news-2026-12-20-cjm3-v111"><time datetime="2026-12-20">2026-12-20</time> {T("Research news: cjm3 v1.11","科研动态：cjm3 v1.11")}</a></p></div></section>
 <section class="section" id="research"><div class="wrap research-heading"><h2>{T('Research programme','研究方向')}</h2></div><div class="research-list">
@@ -1383,7 +1387,8 @@ import hashlib
 s1_source=ROOT/'website/assets/s1'
 s1_target=OUT/'images/website/s1'
 s1_target.mkdir(parents=True,exist_ok=True)
-shutil.copyfile(s1_source/'field.webp',s1_target/'field.webp')
+for artwork in ('field.webp','birthday.jpg'):
+    shutil.copyfile(s1_source/artwork,s1_target/artwork)
 for film, digest in {
     'birthday-en-hd': '767fcdfb6b2d99565933ad3bfae15bba0998b494de2c829faa85fc22f7f58f5e',
     'birthday-en': '5ad2e407444ed0ee40bd0a1b67da9c6a60bded47429912c117cffc093cadcbb0',
@@ -1409,7 +1414,7 @@ for dest in dict.fromkeys(portal_pages):
     themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.2',relative(dest,'portal-v19.js')+'?v=19.1')
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=4"><script defer src="{relative(dest,"s1-hero.js")}?v=4"></script></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=5"><script defer src="{relative(dest,"s1-hero.js")}?v=5"></script></head>',1)
     if 'class="news-progress"' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=3"></head>',1)
     if themed!=markup:
@@ -1454,18 +1459,12 @@ share_images=ShareImages(OUT, BASE, ROOT/'website/assets/share/s1.jpg')
 # Keep previously shared S1 URLs playable, with their existing noindex policy.
 def share_viewer(markup, dest, zh):
     title = html.unescape(re.search(r'<title>(.*?)</title>', markup)[1])
-    description = ('《自显论》未来世代概念短片。S1 第一次主动敲响玻璃，讲起了自己的生日。' if zh else
-                   'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
+    description = film_description(zh)
     url = absolute(dest)
     head = (f'<meta name="description" content="{esc(description)}"><link rel="canonical" href="{url}">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">'
             f'<meta property="og:url" content="{url}"><meta property="og:type" content="website">'
-            f'{share_metadata(zh, title, description)}<script defer src="{relative(dest,"share-v1.js")}?v=2"></script>'
-            '<style>header .share-button{margin-left:auto;position:relative;padding:8px;flex:none;display:flex}'
-            'header .share-label{position:absolute;clip-path:inset(50%);white-space:nowrap}'
-            'header .share-button[aria-label$="copied"] .share-label,header .share-button[aria-label$="已复制"] .share-label'
-            '{clip-path:none;top:105%;right:0;z-index:10;background:#18211f;padding:5px 8px;border-radius:6px}'
-            'header .s1-return{flex:none}@media(max-width:480px){header{gap:6px;padding:10px}header h1{font-size:14px}header .s1-return{padding:8px}}</style>')
+            f'{share_metadata(zh, title, description)}<script defer src="{relative(dest,"s1-hero.js")}?v=5"></script>')
     return markup.replace('</head>',head+'</head>',1).replace('<!-- share -->',share_button(zh),1)
 
 for name in ('zh.htm','en.htm'):
@@ -1475,7 +1474,7 @@ for name in ('zh.htm','en.htm'):
     markup = markup.replace('HOME_URL',relative(dest, ZH_HOME if zh else 'index.html'))
     viewer = share_viewer(markup, dest, zh)
     viewer = share_images.apply(absolute(dest), viewer, zh)
-    verify_share(viewer, dest)
+    verify_share(viewer, dest, 's1-hero.js?v=5')
     (s1_target/name).write_text(viewer, encoding='utf-8')
 
 for dest in dict.fromkeys(pages):

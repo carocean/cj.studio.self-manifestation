@@ -40,7 +40,48 @@
     });
   }
 
+  function addEndScreen(video, overview) {
+    const stage = document.createElement('div');
+    stage.className = 's1-stage';
+    const end = document.createElement('div');
+    end.className = 's1-end';
+    end.hidden = true;
+    end.setAttribute('role', 'group');
+    end.setAttribute('aria-label', zh ? '影片已结束' : 'Film ended');
+    const replay = document.createElement('button');
+    replay.type = 'button';
+    replay.textContent = zh ? '重新播放' : 'Replay';
+    const explore = document.createElement('a');
+    explore.href = overview;
+    explore.textContent = zh ? '探索自显论 →' : 'Explore Self-Manifestation →';
+    end.append(replay, explore);
+    video.replaceWith(stage);
+    stage.append(video, end);
+
+    function hide() {
+      if (end.contains(document.activeElement)) video.focus({preventScroll: true});
+      end.hidden = true;
+    }
+    video.addEventListener('ended', () => {
+      if (!video.ended || !video.isConnected) return;
+      end.hidden = false;
+      // A browser's native fullscreen video cannot display HTML controls over it.
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(() => {});
+      else if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      if (document.activeElement === video) replay.focus({preventScroll: true});
+    });
+    video.addEventListener('play', hide);
+    video.addEventListener('seeking', hide);
+    video.addEventListener('emptied', hide);
+    replay.addEventListener('click', () => {
+      video.currentTime = 0;
+      video.play().catch(() => { if (video.isConnected) video.focus(); });
+    });
+  }
+
   if (document.body.classList.contains('s1-standalone')) {
+    const video = document.querySelector('main video');
+    addEndScreen(video, video.dataset.explore);
     bindShare(pageButton, {
       title: document.title,
       text: document.querySelector('meta[name="description"]').content,
@@ -85,6 +126,7 @@
       url: link.dataset.shareUrl
     });
     dialog.append(tools, video, fallback);
+    addEndScreen(video, link.dataset.explore);
     document.body.append(dialog);
 
     function stop() {

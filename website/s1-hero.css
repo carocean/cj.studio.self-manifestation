@@ -75,10 +75,38 @@ dialog.s1-view-dialog button,.s1-standalone button{
   display:grid;place-items:center;min-height:44px;min-width:44px;border:0;border-radius:50%;
   background:#252828;color:inherit;font:26px/1 system-ui;cursor:pointer;
 }
-dialog.s1-view-dialog button{position:absolute;top:calc(4px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:1}
+dialog.s1-view-dialog .s1-tools{display:flex;align-items:center;gap:10px;position:absolute;top:calc(4px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:1}
 dialog.s1-view-dialog a,.s1-standalone a{color:#eed5a2;text-underline-offset:4px}
 dialog.s1-view-dialog a{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));font-size:14px}
 .s1-standalone header{display:flex;align-items:center;gap:12px;padding:12px 18px}
 .s1-standalone h1{font-size:18px;margin:0}
 .s1-standalone main{text-align:center}
 .s1-standalone video{height:calc(100vh - 130px);height:calc(100dvh - 130px);margin-bottom:12px}
+
+.s1-standalone header{position:relative}
+.s1-standalone header .share-button{margin-left:auto;display:grid;padding:0}
+.s1-standalone .share-label{position:absolute;clip-path:inset(50%);white-space:nowrap}
+.s1-standalone .s1-return{flex:none}
+.s1-view-dialog .s1-tools button,.s1-standalone header button{cursor:pointer;transition:background .15s}
+.s1-view-dialog .s1-tools button:hover,.s1-standalone header button:hover{background:#414544}
+.s1-view-dialog .s1-tools button:focus-visible,.s1-standalone header button:focus-visible{outline:2px solid #eed5a2;outline-offset:2px}
+.s1-view-dialog .s1-tools .s1-copy,.s1-standalone header .s1-copy{display:none}
+.s1-view-dialog .s1-share svg,.s1-standalone header .share-symbol{width:22px;height:22px;display:block}
+.s1-view-dialog .s1-notice,.s1-standalone .s1-notice{
+  position:absolute;top:calc(100% + 6px);right:0;z-index:2;color:#fff;background:#252828;
+  font:14px/1.4 system-ui,sans-serif;white-space:nowrap;border-radius:10px;pointer-events:none
+}
+.s1-standalone .s1-notice{right:12px}
+.s1-notice:not(:empty){padding:8px 14px}
+@media(min-width:760px){
+  .s1-view-dialog .s1-tools .s1-copy,.s1-standalone header .s1-copy{
+    display:grid;font:14px system-ui,sans-serif;padding:0 16px;border-radius:24px
+  }
+  .s1-standalone header .s1-copy{margin-left:auto}
+  .s1-standalone header .s1-copy+.share-button{margin-left:0}
+}
+@media(max-width:480px){
+  .s1-standalone header{gap:6px;padding:10px}
+  .s1-standalone h1{font-size:14px}
+  .s1-standalone .s1-return{padding:8px}
+}

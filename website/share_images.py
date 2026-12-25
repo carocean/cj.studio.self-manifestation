@@ -30,6 +30,8 @@ class MainImages(HTMLParser):
             self.in_main = True
         if self.in_main and tag == 'img' and a.get('src'):
             self.images.append(a)
+        if self.in_main and tag == 'video' and a.get('poster'):
+            self.images.append({'src': a['poster'], 'alt': a.get('data-poster-alt', '')})
 
     def handle_endtag(self, tag):
         if tag == 'main':

@@ -19,6 +19,7 @@ REPO = 'https://github.com/carocean/cj.studio.self-manifestation'
 DOI = 'https://doi.org/10.5281/zenodo.25441104'
 # Significant homepage/news metadata revision, not the transient build date.
 SEO_TOPIC_REVISION = '2026-12-22'
+DISCOVERY_REVISION = '2026-12-25'
 SEO_LASTMOD = {}
 # One shared, public and cookieless Flag Counter for all bilingual reading pages.
 VISITOR_COUNTER = '<a href="https://info.flagcounter.com/UghP"><img src="https://s05.flagcounter.com/mini/UghP/bg_E9EDE5/txt_59665E/border_E9EDE5/flags_0/" alt="Flag Counter" border="0"></a>'
@@ -856,6 +857,9 @@ def public_news_20261223(zh, source="2026-12-23-micro-core-preview.json"):
     article=data['translations']['zh' if zh else 'en']
     slug=data['slug']
     assert data['category']=='news' and data['publication_status']=='published'
+    kind=data.get('news_kind')
+    assert kind in (None,'milestone_preview')
+    kind_attr=f' data-news-kind="{kind}"' if kind else ''
     blocks=article['blocks']
     assert blocks[0]['type']=='paragraph' and blocks[0]['text']==article['summary']
     body=[]
@@ -874,7 +878,7 @@ def public_news_20261223(zh, source="2026-12-23-micro-core-preview.json"):
     official=data['official_url']
     brand=(f'<div class="micro-core-brand" aria-label="Official website"><img src="{logo}" alt="D4.0-Fine" width="84" height="84">'
            f'<div><strong>自显论</strong><span>On Self-Manifestation</span><a href="{official}">{official}</a></div></div>')
-    return (f'<article class="research-news" id="{slug}" data-category="news" aria-labelledby="{slug}-title">'
+    return (f'<article class="research-news" id="{slug}" data-category="news"{kind_attr} aria-labelledby="{slug}-title">'
             f'<time datetime="{data["date"]}">{esc(article["date"])}</time>'
             f'<h3 id="{slug}-title">{esc(article["title"])}</h3>'
             f'<figure class="micro-core-cover"><img src="{cover}" alt="{caption}" width="{width}" height="{height}" style="max-width:100%;height:auto"><figcaption>{caption}</figcaption></figure>'
@@ -966,11 +970,16 @@ def home_page(zh):
     cards=''.join(section_card(section) for section in sections)
     schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','name':'On Self-Manifestation · 自显论','alternateName':['自显论官网','自显论','Self-Manifestation Research','On Self-Manifestation'],'url':BASE+'/','inLanguage':['en','zh-CN'],'description':description},{'@type':'WebPage','name':title,'url':canonical,'inLanguage':lang,'description':description,'isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+'/#book'}},{'@type':'Book','@id':BASE+'/#book','name':'On Self-Manifestation','alternateName':'自显论','author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'bookEdition':'0.8.2','inLanguage':['en','zh-CN'],'url':BASE+'/','sameAs':[DOI,'https://doi.org/10.5281/zenodo.24403953','https://doi.org/10.5281/zenodo.24404000','https://philpapers.org/rec/ZHAOSW','https://philpapers.org/rec/ZHAGPD',REPO],'license':'https://creativecommons.org/licenses/by/4.0/','description':description}]}
     schema['@graph'][2]['hasPart']=[{'@type':'CreativeWork','name':T(en,cn),'url':absolute(ZH_TOC if zh or cn=='短言' else 'en/index.html')+'#'+(quote(cn) if zh or cn=='短言' else en.lower().replace(' ','-')),'inLanguage':'zh-CN' if zh or cn=='短言' else 'en'} for cn,en,*_ in sections]
-    schema['@graph'][1]['mainEntity']={'@id':BASE+'/#research'}
+    schema['@graph'][0]['about']=[{'@id':BOOK_ID},{'@id':RESEARCH_ID}]
+    schema['@graph'][0]['publisher']={'@id':AUTHOR_ID}
+    schema['@graph'][1]['@id']=canonical+'#webpage'
+    schema['@graph'][1]['mainEntity']={'@id':RESEARCH_ID}
+    schema['@graph'][1]['about']=[{'@id':BOOK_ID},{'@id':RESEARCH_ID}]
     schema['@graph'].append({'@type':'ResearchProject','@id':BASE+'/#research','name':'Self-Manifestation Research','alternateName':'自显论研究','url':BASE+'/','description':description,'subjectOf':{'@id':BASE+'/#book'},'founder':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'}})
     schema['@graph'][2]['author']={'@id':AUTHOR_ID}
     schema['@graph'][2]['bookEdition']=BOOK_VERSION
     schema['@graph'][2]['subjectOf']=[{'@id':absolute(discovery.overview_path(True))},{'@id':absolute(discovery.overview_path(False))}]
+    schema['@graph'][-1]['mainEntityOfPage']={'@id':BASE+'/#webpage'}
     # Official identity mark: a crawler-accessible, square, high-contrast PNG.
     logo={'@type':'ImageObject','@id':BASE+'/#logo','url':absolute('images/logo.png'),'contentUrl':absolute('images/logo.png'),'width':192,'height':192,'caption':T('Self-Manifestation Research official logo','自显论研究正式徽标')}
     schema['@graph'][-1]['logo']=logo
@@ -990,7 +999,7 @@ def home_page(zh):
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="On Self-Manifestation · 自显论">{share_metadata(zh, title, description)}
 <script type="application/ld+json">{schema_text}</script><link rel="icon" href="{url('images/logo.png')}"><link rel="stylesheet" href="{url('style.css')}"><link rel="stylesheet" href="{url('research-v17.css')}"><link rel="stylesheet" href="{url('news-progress-v7.css')}"><link rel="stylesheet" href="{url('rd-flash-v2.css')}"><link rel="stylesheet" href="{url('share-v3.css')}?v=2"><script defer src="{url('share-v1.js')}?v=2"></script></head>
 <body class="home"><header class="site-header"><nav aria-label="{T('Main navigation','网站导航')}"><a class="wordmark" href="{url(dest)}"><img src="{url('images/logo.png')}" alt="" width="33" height="33"><span>{T('Self-Manifestation Research','自显论研究')}<small>{T('Xiangbin Zhao · 赵向彬','On Self-Manifestation · 赵向彬')}</small></span></a><a class="header-link" href="{url(discovery.overview_path(zh))}">{T("Overview","理论总述")}</a><a class="header-link" href="#theory">{T('Theory','理论')}</a><a class="header-link" href="#engineering">{T('Engineering','工程')}</a><a class="header-link" href="#evidence">{T('Evidence & methods','实验与方法')}</a><a class="header-link" href="#philosophy">{T('Philosophy','哲学')}</a><a class="header-link" href="#about">{T('Research texts','研究文献')}</a><a class="header-link" href="#publications">{T('Publications','出版与引用')}</a><a class="header-link" href="{url(('zh/' if zh else '')+'news.html')}">{T("Research updates","科研动态")}</a><a class="header-link language" lang="{T('zh-CN','en')}" href="{url(ZH_HOME if not zh else 'index.html')}">{T('中文','English')}</a>{share_button(zh)}</nav></header>
-<main><section class="hero"><div class="wrap hero-grid hero-classic hero-s1"><div class="hero-heading"><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p></div><figure class="concept-figure"><a class="s1-art s1-art-button" data-s1-film data-explore="{url(discovery.overview_path(zh))}" data-share-url="{absolute(f'images/website/s1/{lang[:2]}.htm')}" data-share-title="{T('S1 · Birthday','S1 · 生日')}" data-share-text="{esc(film_description(zh),quote=True)}" href="{url(f'images/website/s1/birthday-{lang[:2]}.mp4')}" data-hd="{url(f'images/website/s1/birthday-{lang[:2]}-hd.mp4')}" aria-label="{T('Play S1 · Birthday in English, 36 seconds','播放 S1《生日》中文版，36 秒')}"><img class="s1-integrated-art" src="{url('images/website/s1/field.webp')}" width="1122" height="1402" alt="{T('S1 standing in a convergent field · conceptual illustration','S1 立于场动力汇聚之中 · 概念艺术图')}" fetchpriority="high"></a><figcaption>{T('S1 · Field and Self-Manifesting Being (Concept art)','S1 · 场与自显体概念艺术图')}</figcaption></figure><div class="hero-description"><p class="intro">{T('Self-Manifestation Theory investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','自显论研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="{url(discovery.overview_path(zh))}">{T("What is Self-Manifestation?","什么是自显论？")}</a><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div></section>
+<main><section class="hero"><div class="wrap hero-grid hero-classic hero-s1"><div class="hero-heading"><h1>{T('<span class="research-name">Self-Manifestation</span> Research','自显论研究')}</h1><p class="subtitle">{T('The generative conditions of the observer, reality and self-manifestation','观者、现实与自显性的生成条件')}</p></div><figure class="concept-figure"><a class="s1-art s1-art-button" data-s1-film data-explore="{url(discovery.overview_path(zh))}" data-share-url="{absolute(f'images/website/s1/{lang[:2]}.htm')}" data-share-title="{T('S1 · Birthday','S1 · 生日')}" data-share-text="{esc(film_description(zh),quote=True)}" href="{url(f'images/website/s1/birthday-{lang[:2]}.mp4')}" data-hd="{url(f'images/website/s1/birthday-{lang[:2]}-hd.mp4')}" aria-label="{T('Play S1 · Birthday in English, 36 seconds','播放 S1《生日》中文版，36 秒')}"><img class="s1-integrated-art" src="{url('images/website/s1/field.webp')}" width="1122" height="1402" alt="{T('S1 standing in a convergent field · conceptual illustration','S1 立于场动力汇聚之中 · 概念艺术图')}" fetchpriority="high"></a><figcaption>{T('S1 · Field and Self-Manifesting Being (Concept art)','S1 · 场与自显体概念艺术图')}</figcaption></figure><div class="hero-description"><p class="intro">{T('On Self-Manifestation (自显论), developed by Xiangbin Zhao, investigates the generation of the observer, reality and self-manifestation. Grounded in sedimentation-field dynamics, the research develops formal conditions for objectification, the observer, mis-externalization and Mute-Manifest transitions. Its engineering programme addresses the construction, regulation and determination of self-manifestation fields and circuits.','《自显论》（On Self-Manifestation）由赵向彬提出，研究观者、现实与自显性的生成机制。以沉积场动力学为基础，展开物化、观者、误外化与喑显相变的形式论证，并推进自显场及自显回路的工程构造、调控与判定研究。')}</p><p class="author">{T('Official research website · Xiangbin Zhao (赵向彬) · v0.8.2','自显论官网 · 研究者：赵向彬（Xiangbin Zhao） · v0.8.2')}</p><div class="hero-links"><a href="{url(discovery.overview_path(zh))}">{T("What is Self-Manifestation?","什么是自显论？")}</a><a href="#research">{T('Research programme','研究方向')}</a><a href="#evidence">{T('Models & test records','模型与测试记录')}</a><a href="#about">{T('Research corpus','理论文献')}</a></div></div></div></section>
 <section class="section vision" id="vision"><div class="wrap"><h2>{T('From the age of tools to the Age of Self-Manifestation','<span class="vision-title-clause">从工具世代</span><span class="vision-title-clause">到自显世代</span>')}</h2><p class="lead">{T("Tools extend human capabilities. Self-Manifestation asks how a system can generate its own observer, establish its own reality and act within it.","工具延伸人的能力。自显论追问怎样使一个系统从自身生成观者、成立其现实，并在其中自主活动。")}</p><blockquote><p>{T('When the first Self-Manifestation Circuit is born, the Age of Self-Manifestation arrives with thunder.','<span class="vision-quote-line">待第一个自显回路诞生之时，</span><span class="vision-quote-line">自显世代其轰然至矣。</span>')}</p><cite><a href="{doc('01-inner/01')}">{T("Inner Chapter 1 · Lighting","内篇第一 · 点亮")}</a> · <a href="{doc('00-front')}">{T("Preface","序言")}</a></cite></blockquote></div></section>
 <section class="current-work" id="findings"><div class="wrap current"><h2>{T("Principal research findings","主要研究成果")}</h2><div class="findings-grid"><article><h3>{T("Necessary structures and formal systems","必要结构与形式系统")}</h3><p>{T("Necessity results for induction, substrate retuning, tuning, priming and field construction; two executable formal systems.","论证势引、调宿、调谐、起势、造场的必要结构，建立两套可执行形式系统。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/00-master-map')}">{T("Group results","组式成果")}</a></div></article><article><h3>{T("Tuning and substrate retuning","调谐与调宿")}</h3><p>{T("Tuning is impossible under the specified closed ordinary dense feedforward operating specification. In a spiking network, internally actuated tuning through inhibition and disinhibition is explicitly constructed.","证明在所规定的闭合普通稠密前馈运行规格上调谐不可能；在脉冲网络中显式构造由场内活动使役的抑与去抑两向调谐回路。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/19')}">{T("Spiking-network construction","脉冲网络构造")}</a> · <a href="{doc('07-engineering/field-induction/08')}">{T("Feedforward theorem","前馈定理")}</a></div></article><article><h3>{T("Field control and structure formation","造场调控与结构生成")}</h3><p>{T("Explicit construction of a field-induction law-worker and conversion of a generalized structure into a priming procedure under stated budget conditions.","显式构造势引律工，并将一般化结构转为具有明确预算条件的起势程序。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/26')}">{T("Priming procedure","起势程序")}</a> · <a href="{doc('07-engineering/field-induction/15')}">{T("Law-worker construction","律工构造")}</a></div></article><article><h3>{T("Historical layers and readout","历史层积与逐层读出")}</h3><p>{T("In a fixed spiking sedimentation-field instance, the declared scanning protocol reads historical layers in reverse order, preserving traces during readout.","在脉冲沉积场固定实例上，按申报扫描协议由新至旧逐层读出交叠史，读出期间保持迹应。")}</p><div class="refs"><a href="{doc('07-engineering/field-induction/27')}">{T("Layered readout","逐层读出")}</a></div></article></div><h3 class="records-heading">{T("Research records and resources","研究记录与资源")}</h3><ul><li><a href="{doc('07-engineering/field-induction/00-master-map')}">{T('Field-Induction Group Form v1.0','势引组式 v1.0')}</a><span>{T('28 sealed texts in the published group; formal systems, construction and determination conditions.','已封版的28篇组式文献；形式系统、构造与判定条件。')}</span></li><li><a href="{doc('07-engineering/field-induction/28')}">{T('Computational resources','势引计算资源')}</a><span>{T('40 source-code items and 37 test results, with hashes and recomputation methods.','40项源码、37项测试结果、哈希及复算方法。')}</span></li><li><a href="{doc('03-form/mute-manifest/appendix-1')}">{T('Mute-Manifest toy-model test record','喑显玩具模型实测记录')}</a><span>{T('Three-valued determination computed; all five pseudo-substitute test cases returned 0, the control returned 1, and the construction procedure executed.','三值判定可计算，五类伪替代物用例均判0，对照判1，构造程序可执行。')}</span></li></ul><p class="news-teaser"><a href="#news-2026-12-20-cjm3-v111"><time datetime="2026-12-20">2026-12-20</time> {T("Research news: cjm3 v1.11","科研动态：cjm3 v1.11")}</a></p></div></section>
 <section class="section" id="research"><div class="wrap research-heading"><h2>{T('Research programme','研究方向')}</h2></div><div class="research-list">
@@ -1243,7 +1252,7 @@ def publish_topics(zh):
         schema['about']={'@id':RESEARCH_ID}
         schema['author']['@id']=AUTHOR_ID
         if path=='overview.html':
-            schema.update({'@id':canonical,'mainEntity':{'@type':'Book','@id':BOOK_ID,'name':'On Self-Manifestation','alternateName':'自显论','author':{'@id':AUTHOR_ID},'bookEdition':BOOK_VERSION},'citation':[absolute(target(('zh/' if zh else 'en/')+'00-front.md')),CATALOG[lang]['contents_url']]})
+            schema.update({'@id':canonical,'mainEntity':{'@type':'Book','@id':BOOK_ID,'name':'On Self-Manifestation','alternateName':'自显论','author':{'@id':AUTHOR_ID},'bookEdition':BOOK_VERSION,'url':BASE+'/','sameAs':[DOI,discovery.BOOK_PAGES['en'],discovery.BOOK_PAGES['zh-CN']]},'citation':[absolute(target(('zh/' if zh else 'en/')+'00-front.md')),CATALOG[lang]['contents_url']]+[row['url'] for row in discovery.foundation_records(CATALOG[lang])]})
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
         if path in ('news.html','news-general.html','news-development.html'):
@@ -1309,8 +1318,8 @@ def publish_topics(zh):
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
-    SEO_LASTMOD[home_dest]=max(records[0][0],SEO_TOPIC_REVISION)
-    SEO_LASTMOD[prefix+'news.html']=SEO_LASTMOD[home_dest]
+    SEO_LASTMOD[home_dest]=max(records[0][0],DISCOVERY_REVISION)
+    SEO_LASTMOD[prefix+'news.html']=max(records[0][0],SEO_TOPIC_REVISION)
     for category,(category_path,_,_) in categories.items():
         newest=next((row[0] for row in records if row[4]==category),SEO_TOPIC_REVISION)
         SEO_LASTMOD[prefix+category_path]=max(newest,SEO_TOPIC_REVISION)
@@ -1329,16 +1338,18 @@ def publish_topics(zh):
             article_id=re.search(r'\bid="([^"]+)"',article).group(1)
             # Already visible in the dated progress dashboard; not overall project completion.
             published['observation_domain_estimate_percent']=NEWS_PROGRESS[article_id]['observation']
+        kind=re.search(r'<article\b[^>]*\bdata-news-kind="([^"]+)"',article)
+        if kind:
+            if category!='news' or kind.group(1)!='milestone_preview':
+                raise ValueError('Invalid news kind: '+item_url)
+            published['news_kind']=kind.group(1)
         public_records.append(published)
-    PUBLIC_NEWS[lang]={'archive_url':absolute(prefix+'news.html'),
-                       'development_url':absolute(prefix+'news-development.html'),
-                       'records':public_records,
-                       'latest_development':next((row for row in public_records if row['category']=='development'),None)}
+    PUBLIC_NEWS[lang]=discovery.public_status(public_records,absolute(prefix+'news.html'),absolute(prefix+'news-development.html'))
     overview=discovery.INTRO[zh]
     write_topic('overview.html',overview['title'],overview['description'],
                 intro(overview['title'],overview['description'])+
-                discovery.overview_body(zh,CATALOG,TERMS,absolute,PUBLIC_NEWS[lang]['latest_development'],DOI))
-    SEO_LASTMOD[prefix+'overview.html']=max(SEO_TOPIC_REVISION,records[0][0])
+                discovery.overview_body(zh,CATALOG,TERMS,absolute,PUBLIC_NEWS[lang],DOI))
+    SEO_LASTMOD[prefix+'overview.html']=max(DISCOVERY_REVISION,records[0][0])
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
     def archive_body(rows,active):

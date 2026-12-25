@@ -2,6 +2,7 @@
   "slug": "news-2026-12-23-micro-core-preview",
   "date": "2026-12-23",
   "category": "news",
+  "news_kind": "milestone_preview",
   "publication_status": "published",
   "cover": "images/website/micro-core-news-20261223.webp",
   "official_logo": "images/logo.svg",
@@ -585,3 +586,4 @@
     }
   }
 }
+

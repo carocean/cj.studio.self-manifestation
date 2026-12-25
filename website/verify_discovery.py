@@ -85,6 +85,8 @@ editions = index['editions']
 require(set(editions) == {'zh-CN','en'}, 'Missing edition')
 require(index['identity'] == glossary['identity'] == status['identity'], 'Conflicting identities')
 require(index['identity']['official_website'] == BASE, 'Wrong site identity')
+homes={'en':BASE,'zh-CN':BASE+('zh/' if BASE=='https://carocean.github.io/' else 'zh/home.html')}
+require(index['identity']['official_homepages']==homes, 'Missing bilingual official homepage identity')
 # Ensure the approved public identity is indexed consistently and uses a crawlable square favicon.
 logo_url=BASE+'images/logo.png'
 require(index['identity']['logo'] == logo_url and index['identity']['logo_svg'] == BASE+'images/logo.svg', 'Wrong brand identity')
@@ -98,6 +100,8 @@ for home_url in (BASE, BASE+('zh/' if BASE=='https://carocean.github.io/' else '
     website=next(n for n in graph if n.get('@type')=='WebSite')
     require(research['logo']['url']==logo_url and research['logo']['width']==research['logo']['height']==192,'Missing research-project logo metadata')
     require(website['image']['@id']==research['logo']['@id'],'Unlinked website identity image')
+    require({n['@id'] for n in website['about']}=={BASE+'#book',BASE+'#research'}, 'Website not connected to the book and research project')
+    require(website['publisher']['@id']==BASE+'#author' and research['founder']['@id']==BASE+'#author', 'Inconsistent website authorship')
 sitemap = {a.text for a in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',NS)}
 # Validate metadata on every public canonical URL, not only portal and glossary pages.
 titles, descriptions = {}, {}
@@ -130,6 +134,13 @@ for lang, ed in editions.items():
     require(overview in sitemap, 'Overview missing in sitemap')
     require(has_link(page(home), home, overview), 'Homepage missing overview entry')
     require(has_link(o, overview, ed['contents_url']), 'Overview missing contents entry')
+    for dest in list(homes.values())+[editions['en' if zh else 'zh-CN']['overview_url']]:
+        require(has_link(o,overview,dest),'Overview missing explicit bilingual official entry: '+dest)
+    foundation_paths=('04-field/01.html','04-field/04.html','07-engineering/computation/00-master-map.html','07-engineering/field-concretization/00-master-map.html','07-engineering/field-induction/00-master-map.html')
+    for path in foundation_paths:
+        dest=BASE+('zh/' if zh else 'en/')+path
+        require(has_link(o,overview,dest) and dest in o.schemas[0]['citation'], 'Missing primary mathematical/engineering citation: '+dest)
+        require(page(dest).lang==lang, 'Incorrect primary citation language')
     require(o.schemas[0]['mainEntity']['@id'] == BASE+'#book', 'Wrong book identity on overview')
     for href in o.links:
         url = urljoin(overview, href)
@@ -171,10 +182,18 @@ for lang, ed in editions.items():
             require(isinstance(value,int) and 0<=value<=100 and f'value="{value}"' in local_path(record['url']).read_text(encoding='utf-8'), 'Status estimate does not match public progress dashboard')
         else:
             require('observation_domain_estimate_percent' not in record, 'General news has an R&D progress estimate')
+        if 'news_kind' in record:
+            require(record['category']=='news' and record['news_kind']=='milestone_preview', 'Invalid milestone classification')
+            require('data-news-kind="milestone_preview"' in local_path(record['url']).read_text(encoding='utf-8'), 'Milestone classification not present in public article')
     latest = status['languages'][lang]['latest_development']
     first_rd = next((r for r in status['languages'][lang]['records'] if r['category']=='development'),None)
     require(latest and first_rd and latest['date']==first_rd['date'] and latest['url']==first_rd['url'], 'Latest public development does not match archive order')
     require(has_link(o,overview,latest['url']), 'Overview not linked to latest actual public development')
+    preview=status['languages'][lang]['latest_milestone_preview']
+    first_preview=next((r for r in status['languages'][lang]['records'] if r.get('news_kind')=='milestone_preview'),None)
+    require(preview==first_preview and preview is not None, 'Latest public milestone preview does not match archive order')
+    require(preview['url']!=latest['url'] and has_link(o,overview,preview['url']), 'Overview not linked to separate milestone preview')
+    require(preview['url'] in (OUT/'llms.txt').read_text(encoding='utf-8'), 'Milestone preview missing from machine-readable navigation')
     print(f'{lang}: {count} catalog entries, {len(ed["sections"])} sections, overview, identity, return paths and public R&D link verified')
 for item in index['additional_published_pages']:
     require(item['url'] not in all_catalogued and item['url'] in sitemap, 'Auxiliary page not published')

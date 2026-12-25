@@ -9,34 +9,15 @@
 .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure {
   position:relative;top:auto;inset:auto;align-self:center;width:100%;max-width:720px;height:auto;min-width:0;margin:0;overflow:visible;
 }
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art{
   appearance:none;position:relative;isolation:isolate;display:block;min-height:0;
   width:100%;height:clamp(460px,46vw,620px);padding:0;margin:0;border:0;border-radius:0;background:#000;
-  color:inherit;cursor:zoom-in;font:inherit;text-align:center;overflow:hidden;
+  color:inherit;font:inherit;text-align:center;overflow:hidden;
 }
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure .s1-integrated-art{
   position:absolute;inset:0;display:block;min-width:0;min-height:0;max-width:none;width:100%;height:100%;max-height:none;
   object-fit:contain;object-position:center;filter:none;border:0;border-radius:0;opacity:1;
   mask:none;-webkit-mask:none;
-}
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{
-  position:absolute;z-index:2;right:12px;top:14px;display:inline-flex;align-items:center;gap:7px;
-  padding:8px 13px;border:1px solid #d7bd8c66;border-radius:999px;color:#e4c792;
-  font-size:12px;line-height:1.25;font-weight:600;background:#101211db;
-  min-height:38px;backdrop-filter:blur(10px);white-space:nowrap;
-  transition:background .18s,border-color .18s;
-}
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:hover .s1-open-label{
-  background:#2a251c;border-color:#e4c792;
-}
-/* The artwork is a full-bleed image, not a framed button. Keep keyboard
-   focus discoverable in the caption rather than drawing around the artwork. */
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus,
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus-visible{
-  outline:none;box-shadow:none;
-}
-.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button:focus-visible + figcaption{
-  color:#f2f3ef;text-decoration:underline;text-underline-offset:4px;
 }
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{
   position:static;margin:8px 5px 0;color:#a4b0af;font-size:12px;text-align:center;
@@ -47,9 +28,8 @@
     gap:18px;padding-block:34px 28px;
   }
   .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{max-width:590px;margin:0 auto}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:auto;max-height:none;aspect-ratio:1122/1402}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art{height:auto;max-height:none;aspect-ratio:1122/1402}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure .s1-integrated-art{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{right:2px;top:4px;font-size:11px;padding:7px 11px;min-height:35px}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{font-size:11px;margin-top:5px}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{line-height:1.8}
 }
@@ -66,16 +46,39 @@
   .home.portal-v19:not(.topic-page):lang(en) .hero-classic.hero-s1 h1{font-size:clamp(1.65rem,3.7vw,2.9rem)}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle{font-size:clamp(15px,2.35vw,19px);margin-bottom:14px}
   .home.portal-v19:not(.topic-page) .hero .hero-classic.hero-s1 .concept-figure{align-self:start;margin:0 auto}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art-button{height:clamp(160px,calc(100svh - 182px),300px);aspect-ratio:auto}
-  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{top:0;right:0;min-height:32px;padding:6px 9px;font-size:11px}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-art{height:clamp(160px,calc(100svh - 182px),300px);aspect-ratio:auto}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .intro{font-size:14px;line-height:1.7}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .author{text-align:left}
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .hero-links{display:flex;justify-content:flex-start;margin:0;gap:4px 14px}
 }
-@media(prefers-reduced-motion:reduce){.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .s1-open-label{transition:none}}
 
+/* Make the entire illustration and its caption one keyboard-accessible link. */
+.home .hero-s1 .s1-art-button{position:static;color:inherit;text-decoration:none;cursor:pointer}
+.home .hero-s1 .s1-art-button::after{content:"";position:absolute;inset:0;z-index:2}
+.home .hero-s1 .s1-art-button span{color:#e7ce98;margin-right:4px}
+.home .hero-s1 .s1-art-button:is(:hover,:focus-visible){color:#fff;text-decoration:underline;text-underline-offset:4px}
 html.s1-view-open,html.s1-view-open body{overflow:hidden!important;overscroll-behavior:none}
-dialog.s1-view-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:#080909;color:#eee;z-index:10000}
-dialog.s1-view-dialog:not([open]){display:none}
-dialog.s1-view-dialog::backdrop{background:#080909}
-dialog.s1-view-dialog iframe{display:block;width:100%;height:100%;border:0;background:#080909}
+dialog.s1-view-dialog,.s1-standalone{
+  color-scheme:dark;background:#060809;color:#f5f2eb;font:16px/1.4 system-ui,sans-serif;
+  margin:0;padding:0;border:0;box-sizing:border-box;
+}
+dialog.s1-view-dialog[open]{
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:calc(50px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(50px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+dialog.s1-view-dialog::backdrop{background:#060809}
+dialog.s1-view-dialog video,.s1-standalone video{
+  display:block;width:100%;height:100%;max-height:100%;object-fit:contain;background:#060809
+}
+dialog.s1-view-dialog button,.s1-standalone button{
+  display:grid;place-items:center;min-height:44px;min-width:44px;border:0;border-radius:50%;
+  background:#252828;color:inherit;font:26px/1 system-ui;cursor:pointer;
+}
+dialog.s1-view-dialog button{position:absolute;top:calc(4px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:1}
+dialog.s1-view-dialog a,.s1-standalone a{color:#eed5a2;text-underline-offset:4px}
+dialog.s1-view-dialog a{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));font-size:14px}
+.s1-standalone header{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.s1-standalone h1{font-size:18px;margin:0}
+.s1-standalone main{text-align:center}
+.s1-standalone video{height:calc(100vh - 130px);height:calc(100dvh - 130px);margin-bottom:12px}

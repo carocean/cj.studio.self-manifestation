@@ -9,12 +9,14 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True)
         self.path=path;self.markup=path.read_text(encoding='utf-8');self.ids=[];self.links=[];self.meta=[];self.canonical=[];self.alternates=[];self.schemas=[];self.ld=None;self.cards=[];self.announcements=[];self.section_ids=[]
+        self.films=[]
         self.feed(self.markup);self.close()
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);classes=a.get('class','').split()
         if 'id' in a:self.ids.append(a['id'])
         if tag=='a' and 'href' in a:
             self.links.append(a['href'])
+            if 'data-s1-film' in a:self.films.append((a['href'],a.get('data-hd','')))
             if 'data-announcement-item' in a:self.announcements.append((a['href'],'hidden' in a))
         if tag=='section' and 'id' in a:self.section_ids.append(a['id'])
         if tag=='meta':self.meta.append(a)
@@ -63,6 +65,11 @@ def main():
                 require(oldlinks<=newlinks,f'Missing original links {u}: {oldlinks-newlinks}')
             checked.append(u)
         h=pages[home]
+        require(len(h.films)==1 and 'data-s1-viewer' not in h.markup,f'Expected one S1 film and no 3D viewer: {home}')
+        for src,suffix in zip(h.films[0],('.mp4','-hd.mp4')):
+            url=urljoin(home,src)
+            expected=base+'images/website/s1/birthday-'+lang[:2]+suffix
+            require(url==expected and local(url).is_file(),f'Incorrect or missing S1 film for {home}: {url}')
         require(h.section_ids[:2]==['updates','engineering'],f'Latest updates and engineering are not first after hero: {home}')
         require(h.cards and h.cards[0][0]=='news-'+records[0]['url'].split('/')[-1].removesuffix('.html'),f'Wrong lead story {home}')
         for kind in set(r['category'] for r in records):

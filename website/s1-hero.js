@@ -1,37 +1,61 @@
 (() => {
-  const trigger=document.querySelector('[data-s1-viewer]');
-  if(!trigger)return;
-  let dialog,frame,openedByPointer=false;
-  function restore(){
-    document.documentElement.classList.remove('s1-view-open');
-    if(frame){frame.remove();frame=null;}
-    // Touch/mouse return must not leave the artwork focused. Keyboard users
-    // keep their position in the homepage tab order.
-    if(openedByPointer)trigger.blur();
-    else trigger.focus({preventScroll:true});
-  }
-  function close(){if(dialog?.open){dialog.close();}else{restore();}}
-  trigger.addEventListener('click',event=>{
-    openedByPointer=event.detail>0||['mouse','touch','pen'].includes(event.pointerType);
-    if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function'){
-      location.href=trigger.dataset.s1Viewer;return;
+  const link = document.querySelector('a[data-s1-film]');
+  if (!link || typeof document.createElement('dialog').showModal !== 'function') return;
+  const zh = document.documentElement.lang.startsWith('zh');
+  link.setAttribute('aria-haspopup', 'dialog');
+
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    const video = document.createElement('video');
+    const close = document.createElement('button');
+    const fallback = document.createElement('a');
+    const title = link.getAttribute('aria-label');
+    dialog.className = 's1-view-dialog';
+    dialog.setAttribute('aria-label', title);
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', zh ? '关闭影片' : 'Close film');
+    close.addEventListener('click', () => dialog.close());
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('aria-label', title);
+    fallback.href = link.href;
+    fallback.textContent = zh ? '直接打开视频' : 'Open video directly';
+    fallback.hidden = true;
+    dialog.append(close, video, fallback);
+    document.body.append(dialog);
+
+    function stop() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      dialog.remove();
+      document.documentElement.classList.remove('s1-view-open');
+      window.removeEventListener('pagehide', stop);
+      if (event.detail) link.blur();
+      else link.focus({preventScroll: true});
     }
-    if(!dialog){
-      dialog=document.createElement('dialog');
-      dialog.className='s1-view-dialog';
-      dialog.setAttribute('aria-label',trigger.getAttribute('aria-label'));
-      dialog.addEventListener('close',restore);
-      document.body.append(dialog);
-    }
-    if(dialog.open)return;
-    frame=document.createElement('iframe');
-    frame.title=trigger.getAttribute('aria-label');
-    frame.src=trigger.dataset.s1Viewer;
-    dialog.append(frame);
-    document.documentElement.classList.add('s1-view-open');
+    dialog.addEventListener('close', stop, {once: true});
+    window.addEventListener('pagehide', stop, {once: true});
     dialog.showModal();
-  });
-  window.addEventListener('message',event=>{
-    if(frame&&event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='s1-exit')close();
+    document.documentElement.classList.add('s1-view-open');
+
+    function play(src) {
+      video.src = src;
+      // Stay inside the original user gesture for unmuted iOS playback.
+      video.play().catch(() => {
+        if (dialog.open && video.getAttribute('src') === src) fallback.hidden = false;
+      });
+    }
+    video.addEventListener('error', () => {
+      if (!dialog.open || !video.isConnected) return;
+      if (video.src !== link.href) play(link.href);
+      else fallback.hidden = false;
+    });
+    const hd = matchMedia('(min-width: 1024px)').matches && !navigator.connection?.saveData;
+    play(hd ? link.dataset.hd : link.href);
   });
 })();

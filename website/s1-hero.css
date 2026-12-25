@@ -52,11 +52,8 @@
   .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .hero-links{display:flex;justify-content:flex-start;margin:0;gap:4px 14px}
 }
 
-/* Make the entire illustration and its caption one keyboard-accessible link. */
-.home .hero-s1 .s1-art-button{position:static;color:inherit;text-decoration:none;cursor:pointer}
-.home .hero-s1 .s1-art-button::after{content:"";position:absolute;inset:0;z-index:2}
-.home .hero-s1 .s1-art-button span{color:#e7ce98;margin-right:4px}
-.home .hero-s1 .s1-art-button:is(:hover,:focus-visible){color:#fff;text-decoration:underline;text-underline-offset:4px}
+.home .hero-s1 .s1-art-button{cursor:pointer;text-decoration:none}
+.home .hero-s1 .s1-art-button:focus-visible + figcaption{text-decoration:underline;text-underline-offset:4px}
 html.s1-view-open,html.s1-view-open body{overflow:hidden!important;overscroll-behavior:none}
 dialog.s1-view-dialog,.s1-standalone{
   color-scheme:dark;background:#060809;color:#f5f2eb;font:16px/1.4 system-ui,sans-serif;
@@ -77,11 +74,11 @@ dialog.s1-view-dialog button,.s1-standalone button{
 }
 dialog.s1-view-dialog .s1-tools{display:flex;align-items:center;gap:10px;position:absolute;top:calc(4px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:1}
 dialog.s1-view-dialog a,.s1-standalone a{color:#eed5a2;text-underline-offset:4px}
-dialog.s1-view-dialog a{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));font-size:14px}
+dialog.s1-view-dialog > a{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));font-size:14px}
 .s1-standalone header{display:flex;align-items:center;gap:12px;padding:12px 18px}
 .s1-standalone h1{font-size:18px;margin:0}
 .s1-standalone main{text-align:center}
-.s1-standalone video{height:calc(100vh - 130px);height:calc(100dvh - 130px);margin-bottom:12px}
+.s1-standalone main > :is(video,.s1-stage){height:calc(100vh - 130px);height:calc(100dvh - 130px);margin-bottom:12px}
 
 .s1-standalone header{position:relative}
 .s1-standalone header .share-button{margin-left:auto;display:grid;padding:0}
@@ -110,3 +107,47 @@ dialog.s1-view-dialog a{position:absolute;bottom:calc(12px + env(safe-area-inset
   .s1-standalone h1{font-size:14px}
   .s1-standalone .s1-return{padding:8px}
 }
+
+/* Same ending for the inline player and the shared film page. */
+.s1-stage{position:relative;width:100%;height:100%;min-height:0}
+.s1-standalone .s1-stage video{height:100%;margin:0}
+.s1-stage .s1-end:not([hidden]){
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;align-content:center;gap:12px;padding:8px;pointer-events:none;
+  isolation:isolate;animation:s1-reveal .4s ease-out both
+}
+.s1-stage .s1-end:not([hidden])::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  /* Keep native controls and the timeline visible across the full player. */
+  -webkit-mask-image:linear-gradient(#000 0%,#000 56%,transparent max(75%,100% - 64px));
+  mask-image:linear-gradient(#000 0%,#000 56%,transparent max(75%,100% - 64px));
+  background:linear-gradient(#050a1066,#04080ebd 48%,#04080ebd 58%,#050a1055),
+             url("images/website/s1/birthday.jpg") center / contain no-repeat
+}
+.s1-view-dialog .s1-end :is(a,button),.s1-standalone .s1-end :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  pointer-events:auto;min-height:46px;padding:11px 22px;border-radius:28px;
+  text-decoration:none;font:600 16px/1.35 system-ui,sans-serif;
+  color:#fff;background:#15191edf;border:1px solid #ffffff70
+}
+.s1-view-dialog .s1-end a,.s1-standalone .s1-end a{
+  color:#231d13;background:#eed5a2;border-color:#eed5a2
+}
+.s1-stage .s1-end :is(a,button):hover{filter:brightness(1.12)}
+.s1-stage .s1-end :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:4px}
+.s1-standalone .s1-return{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none}
+.s1-standalone .s1-return:hover{text-decoration:underline}
+@media(max-width:520px){
+  .s1-stage .s1-end:not([hidden]){flex-direction:column;flex-wrap:nowrap;gap:10px}
+  .s1-view-dialog .s1-end :is(a,button),.s1-standalone .s1-end :is(a,button){
+    width:min(260px,100%);font-size:15px;padding-inline:10px
+  }
+  .s1-standalone header{padding:8px 10px;flex-wrap:wrap}
+  .s1-standalone header .s1-return{font-size:14px;padding:0 2px}
+}
+@media(max-height:340px) and (min-width:440px){
+  .s1-stage .s1-end:not([hidden]){flex-direction:row}
+  .s1-view-dialog .s1-end :is(a,button),.s1-standalone .s1-end :is(a,button){width:auto;font-size:14px}
+}
+@keyframes s1-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s1-stage .s1-end:not([hidden]){animation:none}}

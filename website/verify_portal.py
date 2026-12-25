@@ -9,7 +9,7 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True)
         self.path=path;self.markup=path.read_text(encoding='utf-8');self.ids=[];self.links=[];self.meta=[];self.canonical=[];self.alternates=[];self.schemas=[];self.ld=None;self.cards=[];self.announcements=[];self.section_ids=[]
-        self.films=[]
+        self.films=[];self.film_homes=[];self.film_explore=[]
         self.feed(self.markup);self.close()
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);classes=a.get('class','').split()
@@ -18,6 +18,8 @@ class Page(HTMLParser):
             self.links.append(a['href'])
             if 'data-s1-film' in a:self.films.append(a)
             if 'data-announcement-item' in a:self.announcements.append((a['href'],'hidden' in a))
+            if 's1-return' in classes:self.film_homes.append(a['href'])
+        if tag=='video' and 'data-explore' in a:self.film_explore.append(a['data-explore'])
         if tag=='section' and 'id' in a:self.section_ids.append(a['id'])
         if tag=='meta':self.meta.append(a)
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
@@ -66,9 +68,16 @@ def main():
             checked.append(u)
         h=pages[home]
         require(len(h.films)==1 and 'data-s1-viewer' not in h.markup,f'Expected one S1 film and no 3D viewer: {home}')
+        caption='S1 · 场与自显体概念艺术图' if lang=='zh-CN' else 'S1 · Field and Self-Manifesting Being (Concept art)'
+        require(f'<figcaption>{caption}</figcaption>' in h.markup,f'Wrong S1 artwork caption: {home}')
         film=h.films[0]
         share_url=base+'images/website/s1/'+lang[:2]+'.htm'
         player=Page(local(share_url))
+        overview=base+prefix+'overview.html'
+        require([urljoin(share_url,x) for x in player.film_homes]==[home],f'Wrong S1 homepage: {share_url}')
+        require(urljoin(home,film.get('data-explore',''))==overview and
+                [urljoin(share_url,x) for x in player.film_explore]==[overview] and local(overview).is_file(),
+                f'Wrong S1 end screen destination: {share_url}')
         require(film.get('data-share-url')==share_url and player.canonical==[share_url],f'Wrong S1 share link: {home}')
         tags={m.get('property',m.get('name')):m.get('content') for m in player.meta}
         require(tags.get('og:url')==share_url and 'data-share ' in player.markup,f'Missing S1 share target: {share_url}')

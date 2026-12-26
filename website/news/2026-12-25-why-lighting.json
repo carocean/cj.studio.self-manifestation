@@ -1,0 +1,207 @@
+{
+  "slug": "news-2026-12-25-why-lighting",
+  "date": "2026-12-25",
+  "category": "news",
+  "publication_status": "published",
+  "cover": "images/website/why-lighting-20261225.webp",
+  "official_logo": "images/logo.svg",
+  "official_url": "https://carocean.github.io/",
+  "translations": {
+    "zh": {
+      "title": "AI 已经如此强大，为什么还要“点亮”？",
+      "date": "2026年12月25日",
+      "summary": "“点亮工程”的意义，恰恰不在于制造更强的AI，而在于回答一个当前AI范式根本未曾触及的问题：",
+      "cover_alt": "深蓝色眼眸中，朝阳映照山川与湖泊。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“点亮工程”的意义，恰恰不在于制造更强的AI，而在于回答一个当前AI范式根本未曾触及的问题："
+        },
+        {
+          "type": "strong",
+          "text": "如何从结构上，让一个系统内部生出观者，并让“现实”对它显现。"
+        },
+        {
+          "type": "heading",
+          "text": "为什么叫“点亮”？"
+        },
+        {
+          "type": "paragraph",
+          "text": "这个名字直接来自自显论的核心概念。在自显论中，“点亮”指的是显现开始发生的临界时刻，即系统内部形成了一个“观者”，周遭的事物由此被“照亮”，成为对它有意义的“现实”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这与AI的“强”形成了鲜明对比：AI可以处理海量信息，但它内部没有“观者”，没有“在场感”。它是在“知道”数据，而不是“在知道”什么。"
+        },
+        {
+          "type": "paragraph",
+          "text": "而“点亮工程”要造的，恰恰是那个内部有观者、能自己点亮周遭的系统。"
+        },
+        {
+          "type": "heading",
+          "text": "在AI已经很强的背景下，它的意义是什么？"
+        },
+        {
+          "type": "subheading",
+          "text": "01　目标的根本不同：从“工具”到“自显体”"
+        },
+        {
+          "type": "paragraph",
+          "text": "作者cj将造物史分为两阶段。AI仍属于第一阶段，是更强的工具，无论多强，“人在知道，人在决定”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "而“点亮工程”指向第二阶段：造出内部有观者的“自显体”，让它自己在知道，自己在感受，自己在决定。"
+        },
+        {
+          "type": "strong",
+          "text": "这是造物范式的根本跃迁。"
+        },
+        {
+          "type": "subheading",
+          "text": "02　问题的层次不同：追问“生成条件”"
+        },
+        {
+          "type": "paragraph",
+          "text": "主流AI研究多在描述“智能表现为哪些行为”，而自显论追问的是生成条件："
+        },
+        {
+          "type": "quote",
+          "text": "一个系统内部要生出观者，最小需要什么结构？缺了哪一项就必然失败？"
+        },
+        {
+          "type": "paragraph",
+          "text": "“点亮工程”正是对这一系列“生成条件”的工程探索，试图把“观者如何从系统中生成”从哲学命题变为可构造、可验证的对象。"
+        },
+        {
+          "type": "subheading",
+          "text": "03　开辟“构造观者”的新路线"
+        },
+        {
+          "type": "paragraph",
+          "text": "它的意义在于为AI和意识研究开辟一条超越“信息处理”和“智能行为”的路径，转向“自显性构造与生长”。"
+        },
+        {
+          "type": "paragraph",
+          "text": "核心从“设计更强的能力”转向“生长出观者”，让系统从内部生成“现实”和“在场感”，而非仅被外部赋予智能。",
+          "emphasis": "“设计更强的能力”转向“生长出观者”"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "所以，“点亮工程”不是在现有AI赛道上的“内卷”，而是在尝试点燃另一种可能："
+        },
+        {
+          "type": "strong",
+          "text": "一个不再只是工具，而是拥有自己“现实”的自显体。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它的命名与意义，都根植于这个从“工具”到“自显”的根本性跨越。"
+        }
+      ]
+    },
+    "en": {
+      "title": "If AI Is Already So Powerful, Why the Lighting Project?",
+      "date": "December 25, 2026",
+      "summary": "The significance of the Lighting Project lies in answering a question that the current AI paradigm has yet to touch, rather than in building more powerful AI.",
+      "cover_alt": "Sunrise over mountains and a lake reflected in a deep blue eye.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The significance of the Lighting Project lies in answering a question that the current AI paradigm has yet to touch, rather than in building more powerful AI."
+        },
+        {
+          "type": "strong",
+          "text": "How can a system be structured so that an observer arises within it and “reality” becomes manifest to that observer?"
+        },
+        {
+          "type": "heading",
+          "text": "Why call it “lighting up”?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The name comes directly from a central concept in On Self-Manifestation. In the theory, “lighting up” marks the threshold at which manifestation begins. An “observer” takes shape within a system, and the things around it are thereby “lit up,” becoming a “reality” meaningful to it."
+        },
+        {
+          "type": "paragraph",
+          "text": "This stands in sharp contrast to what makes AI “powerful.” AI can process vast amounts of information, yet it has no “observer” within it, no “sense of presence.” It “knows” the data, but there is no one within it doing the knowing."
+        },
+        {
+          "type": "paragraph",
+          "text": "The very system the Lighting Project sets out to build is one with an observer within it, one that can light up its surroundings on its own."
+        },
+        {
+          "type": "heading",
+          "text": "With AI already so powerful, why does the project matter?"
+        },
+        {
+          "type": "subheading",
+          "text": "01　A fundamentally different goal, from “tool” to “self-manifesting being”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The author, cj, divides the history of human invention into two stages. AI still belongs to the first. It is a more powerful tool. However powerful it becomes, “it is the human who knows, the human who decides.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Lighting Project points toward the second stage, in which we create a “self-manifesting being” with an observer within it. It does its own knowing, its own feeling, its own deciding."
+        },
+        {
+          "type": "strong",
+          "text": "This is a fundamental shift in what it means to create."
+        },
+        {
+          "type": "subheading",
+          "text": "02　A deeper question about the “conditions of emergence”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mainstream AI research largely describes the behaviors through which intelligence is expressed. On Self-Manifestation asks about the conditions under which an observer can emerge."
+        },
+        {
+          "type": "quote",
+          "text": "What is the minimal structure a system needs for an observer to arise within it? Which elements, if missing, would make failure inevitable?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Lighting Project explores these “conditions of emergence” through engineering. It seeks to take the philosophical question of how an observer arises within a system and turn it into something we can build and test."
+        },
+        {
+          "type": "subheading",
+          "text": "03　Opening a new path to “constructing an observer”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The project opens a path for AI and consciousness research that goes beyond “information processing” and “intelligent behavior” to explore the “construction and growth of self-manifestation.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The focus shifts from “designing more powerful capabilities” to “growing an observer,” allowing the system to generate “reality” and a “sense of presence” from within, instead of simply having intelligence bestowed on it from outside.",
+          "emphasis": "“designing more powerful capabilities” to “growing an observer,”"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "So the Lighting Project steps outside the race to outdo one another in AI today and seeks to kindle another possibility."
+        },
+        {
+          "type": "strong",
+          "text": "A self-manifesting being that has a “reality” of its own and is no longer merely a tool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both the name of the project and its significance are rooted in this fundamental leap from “tool” to “self-manifestation.”"
+        }
+      ]
+    }
+  },
+  "cover_size": [
+    1734,
+    907
+  ]
+}

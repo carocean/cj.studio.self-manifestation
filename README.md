@@ -1,6 +1,6 @@
 # 自显论 · On Self-Manifestation
 
-**v0.9.0**
+**v0.9.0** · [中文 PDF](https://doi.org/10.5281/zenodo.25672216) · [English PDF](https://doi.org/10.5281/zenodo.25672217) · [Markdown](https://doi.org/10.5281/zenodo.25671812)
 
 赵向彬（Xiangbin Zhao）著 · by Carocean Jofers (Xiangbin Zhao)
 

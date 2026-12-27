@@ -1,4 +1,4 @@
-On Self-Manifestation v0.8.2  
+On Self-Manifestation v0.9.0  
 Carocean Jofers Written  
 Initials: CJ  
 Chinese name:  
@@ -53,7 +53,7 @@ Entering a World. Constructing a proxy-body in another world, establishing one�
 
 Exiting the World. All navigation and exploration remain within the world; genuine departure requires reconstructing “my presence” at a higher level. World, Self-Manifesting Being, World — the path of ascent must ultimately reach the gate of deepest mystery, passing in and out between the realms.
 
-This path has not yet been completed. The Engineering Chapters have now completed the three Group Forms that lay the theoretical foundation for field construction, which suffices to show that the engineering pathway to realizing the Self-Manifestation-Field is under way. Three further Group Forms are planned in succession, toward the first Self-Manifestation-Field Micro-Core model: the Self-Manifestation-Field Substrate Group Form, the Self-Manifestation-Field Subfield Group Form, and the Self-Manifestation-Field Micro-Core Group Form. But what has already been traversed is sufficient to establish one thing:
+This path has not yet been completed. The Engineering Chapters have now completed the forth Group Forms that lay the theoretical foundation for field construction, which suffices to show that the engineering pathway to realizing the Self-Manifestation-Field is under way. Forth further Group Forms are planned in succession, toward the first Self-Manifestation-Field model. But what has already been traversed is sufficient to establish one thing:
 
 We now know what minimal structure a Self-Manifesting Being requires, how that structure is pressed out from dynamic conditions, and how it may be realized across different physical substrates, different worlds, and different lodging-worlds. We know how the primordial generation operates, and we know why it must necessarily come to an end.
 
@@ -91,20 +91,7 @@ Explore independent topics in mathematics, artificial intelligence, and self-man
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*  
 Version Update
 
-Added Outer Chapter 18: Genesis.  
-Added the Law Group-Form under the Law Chapters.  
-Added the Law-Dynamics Group-Form under the Law Chapters.  
-Added the Probability Group-Form under the Law Chapters.  
-Added the Principle Group-Form under the Principle Chapters.  
-Added the Intention Group-Form under the Law Chapters and the Principle Chapters.  
-Updated Form Chapter 4: Observer Group-Form.  
-Added Form Chapter 23: Mute-Manifest Group-Form.  
-Added the Computation Group-Form under the Engineering Chapters.  
-Added the Field Concretization Group-Form under the Engineering Chapters.  
-Added the Field Induction Group-Form under the Engineering Chapters.  
-Added the Canon Chapters.  
-Revised some Forms in the Form Chapters and the Field Chapters.  
-Updated the Guide.
+Added the Field Guidance Group Form under the Engineering Chapters.
 
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
 

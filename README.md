@@ -1,6 +1,6 @@
 # 自显论 · On Self-Manifestation
 
-**v0.8.2**
+**v0.9.0**
 
 赵向彬（Xiangbin Zhao）著 · by Carocean Jofers (Xiangbin Zhao)
 
@@ -20,6 +20,11 @@ The research website brings together Xiangbin Zhao’s theoretical, formal and e
 
 - [中文版目录](zh/README.md)
 - [English edition — table of contents](en/README.md)
+
+### 新增 · New in v0.9.0
+
+- [工篇 · 场引组式 v1.0 总图](zh/07-engineering/field-guidance/00-master-map.md) · [场引组式资源](zh/07-engineering/field-guidance/54.md)
+- [The Field Guidance Group Form v1.0 — Master Map](en/07-engineering/field-guidance/00-master-map.md) · [Resources](en/07-engineering/field-guidance/54.md)
 
 ## 仓库结构 · Layout
 

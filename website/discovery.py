@@ -56,7 +56,7 @@ INTRO = {
         'question': '主书序言提出的核心问题，不只是意识是什么或智能有何表现，而是内部能够生成观者、成立其现实的系统最小需要什么：哪些条件必要，哪些条件充分，哪些缺失将导致结构不能成立。由此，自显论区分工具能力的提升与自显体的构造问题。',
         'chain_heading': '物化、观者与误外化',
         'chain': '序言从持续输入、有限资源及跨时间运作的系统出发，提出物化、观者、误外化的推导链，进而研究现实、存在、识界、当前与生成。各式的具体命题、工作域、必要条件及待证事项，以原文为准。',
-        'math_heading': '自显论的数理基础与工程', 'math': '场篇建立沉积场的数学与动力学；律篇和理篇分别研究律、概率、理与意向。工篇的计算组式、场具化组式、势引组式是造场的工程理论基础。法篇给出命题的证明、组织与审查规范。点亮工程以自显场及自显回路的工程构造、调控与判定为研究方向。',
+        'math_heading': '自显论的数理基础与工程', 'math': '场篇建立沉积场的数学与动力学；律篇和理篇分别研究律、概率、理与意向。工篇的计算组式、场具化组式、势引组式是造场的工程理论基础。场引组式研究如何组织经历、判定能力是否长成，以及场如何自主引导生长。法篇给出命题的证明、组织与审查规范。点亮工程以自显场及自显回路的工程构造、调控与判定为研究方向。',
         'social_heading': '社会、文明与世界', 'social': '外篇从自显论重新讨论认知、语言、进化、死生、生成、入世与出世等问题。社篇将沉积场研究延伸至社会结构、制度锁定、权力、文明稳定和非社。杂篇讨论数学和人工智能等专门问题，短言以哲思、寓言与想象探索自我、世界和存在。',
         'corpus_heading': '自显论的完整理论体系', 'corpus_note': '以下分篇、角色及篇章入口直接根据主书公开目录生成。中英文版本各自保留实际收录范围；英文尚未收录的短言指向中文原篇。',
         'terms_heading': '核心术语与原文出处', 'status_heading': '点亮工程：公开研发进展', 'publications_heading': '主书、出版与引用',
@@ -71,7 +71,7 @@ INTRO = {
         'question': 'The preface asks not only how consciousness or intelligence is described, but what minimal structure a system requires to generate an observer and establish its reality: which conditions are necessary, which are sufficient, and which absences prevent the structure from arising. This distinguishes the construction of a self-manifesting being from improving a tool.',
         'chain_heading': 'Objectification, Observer and Mis-Externalization',
         'chain': 'Starting from continuous input, finite resources and operation across time, the preface presents a derivation through Objectification, Observer and Mis-Externalization, followed by the conditions for reality, existence, the Recognition-Realm, the current and generation. Consult the original forms for their precise propositions, domains, conditions and open obligations.',
-        'math_heading': 'Mathematical foundations and engineering', 'math': 'The Field Chapters develop sedimentation-field mathematics and dynamics. The Law and Principle Chapters address law, probability, principle and intention. The Computation, Field Concretization and Field Induction group forms form the engineering foundations of field construction. The Canon Chapters specify proof, organization and review. The Lighting Project investigates engineering construction, regulation and adjudication of self-manifestation fields and circuits.',
+        'math_heading': 'Mathematical foundations and engineering', 'math': 'The Field Chapters develop sedimentation-field mathematics and dynamics. The Law and Principle Chapters address law, probability, principle and intention. The Computation, Field Concretization and Field Induction group forms form the engineering foundations of field construction. Field Guidance examines how experience is organized, how to test for acquired abilities and how a field guides its own growth. The Canon Chapters specify proof, organization and review. The Lighting Project investigates engineering construction, regulation and adjudication of self-manifestation fields and circuits.',
         'social_heading': 'Society, civilization and worlds', 'social': 'The Outer Chapters reconsider cognition, language, evolution, life and death, generation, and entering and exiting worlds. The Social Chapters extend sedimentation-field research to social structure, institutional lock-in, power, civilizational stability and non-society. The Miscellaneous Chapters address mathematics and AI; Short Sayings explore the self, worlds and existence through philosophical reflections and fables.',
         'corpus_heading': 'Complete theoretical corpus', 'corpus_note': 'Sections, their roles and reading links below are derived from the published book contents. Each language retains its actual published coverage; Short Sayings, not included in the English contents, link to the Chinese originals.',
         'terms_heading': 'Core terms and primary sources', 'status_heading': 'Lighting Project: public research progress', 'publications_heading': 'Book, publications and citation',
@@ -187,7 +187,7 @@ def foundation_records(ed):
     paths = ('04-field/01.md', '04-field/04.md',
              '07-engineering/computation/00-master-map.md',
              '07-engineering/field-concretization/00-master-map.md',
-             '07-engineering/field-induction/00-master-map.md')
+             '07-engineering/field-induction/00-master-map.md', '07-engineering/field-guidance/00-master-map.md')
     return [rows[path] for path in paths]
 
 def public_status(records, archive_url, development_url):
@@ -219,7 +219,7 @@ def overview_body(zh, editions, terms, absolute, status, doi):
     for term in terms[:5]:
         html.append(f'<h3>{escape(term["term"][lang])}</h3><p>{escape(term["reading_note"][lang])} {link(term["primary_source"][lang], "原文" if zh else "Primary text")}</p>')
     html.append(block(t['math_heading'], t['math'], refs([(('zh/' if zh else '') + 'research-theory.html', '理论与研究方向' if zh else 'Theory and research directions'), (('zh/' if zh else '') + 'research-engineering.html', '工程研究与实验方法' if zh else 'Engineering research and experimental methods')])))
-    labels = ('场数理式', '场动力方程', '计算组式总图', '场具化组式总图', '势引组式总图') if zh else ('Field Mathematical Formulation', 'Field Dynamic Equations', 'Computation Group-Form master diagram', 'Field Concretization Group Form master map', 'Field Induction Group Form master map')
+    labels = ('场数理式', '场动力方程', '计算组式总图', '场具化组式总图', '势引组式总图', '场引组式总图') if zh else ('Field Mathematical Formulation', 'Field Dynamic Equations', 'Computation Group-Form master diagram', 'Field Concretization Group Form master map', 'Field Induction Group Form master map', 'Field Guidance Group Form master map')
     html.append('<p>' + ('数理与工程原文：' if zh else 'Primary mathematical and engineering texts: ') +
                 ' · '.join(link(row['url'], label) for row, label in zip(foundation_records(ed), labels)) + '</p>')
     html.append(block(t['social_heading'], t['social']))

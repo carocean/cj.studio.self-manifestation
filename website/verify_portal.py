@@ -52,6 +52,16 @@ def main():
         records=status[lang]['records'];latest=status[lang]['latest_development']
         paths=[home,*[base+prefix+x for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[r['url'] for r in records]]
         pages={u:Page(local(u)) for u in paths}
+        guidance=base+('zh/' if prefix else 'en/')+'07-engineering/field-guidance/'
+        for url, section, chapters in [(home,'findings',('00-master-map','01','03','05','54')),
+                                       (home,'evidence',('54',)),(base+prefix+'research-engineering.html','evidence',('54',))]:
+            block=pages[url].markup.split('id="'+section+'"',1)[-1].split('</section>',1)[0]
+            links={urljoin(url,x) for x in re.findall(r'href="([^"]+)"',block)}
+            for chapter in chapters:
+                target=guidance+chapter+'.html'
+                require(target in links and local(target).is_file(),f'Missing {target} in {url}#{section}')
+            if section=='evidence':
+                require(all(n in block for n in ('395','198','197')),f'Field Guidance inventory missing on {url}')
         # The current roadmap and the dated archive use different snapshots.
         if latest and latest.get('version')=='v1.22' and latest.get('micro_core_assessment')=='confirmed':
             zh=lang=='zh-CN'

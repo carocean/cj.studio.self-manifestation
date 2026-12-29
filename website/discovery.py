@@ -45,6 +45,8 @@ TERMS = [
      'The Mute-Manifest group investigates mute-manifest structure, phase transition, reachability, adjudication and construction.', '03-form/mute-manifest/01.md'),
     ('自显体', 'Self-Manifesting Being', '自显体范式研究从感知到自我觉察的结构与生成条件。',
      'The paradigm of the self-manifesting being investigates structural and generative conditions from perception to self-awareness.', '03-form/12.md'),
+    ('场引', 'Field Guidance', '按生长需要安排场的经历，并使安排实际用于场自身的形成。', 'An arrangement of experience made to meet a growth need and actually used in the field’s own formation.', '07-engineering/field-guidance/01.md'),
+    ('自主场引', 'Autonomous Field Guidance', '在所考察的方面，场自己作出的取舍经采用而参与同一处形成。', 'In the aspect under study, the field’s own choice is adopted and contributes to that same formation.', '07-engineering/field-guidance/03.md'),
 ]
 
 INTRO = {
@@ -303,6 +305,8 @@ def export(out, absolute, editions, terms, news, doi, sources, target, by_source
         f'- [理论]({absolute("zh/research-theory.html")}): 理论与研究方向。',
         f'- [Engineering]({absolute("research-engineering.html")}): Lighting Project, methods and public evidence.',
         f'- [工程]({absolute("zh/research-engineering.html")}): 点亮工程及实验方法。',
+        f'- [Field Guidance]({absolute("en/07-engineering/field-guidance/00-master-map.html")}) · [Programs and results]({absolute("en/07-engineering/field-guidance/54.html")})',
+        f'- [场引组式]({absolute("zh/07-engineering/field-guidance/00-master-map.html")}) · [程序与运行结果]({absolute("zh/07-engineering/field-guidance/54.html")})',
         f'- [R&D updates]({absolute("news-development.html")}): Dated public research releases.',
         f'- [研发进展]({absolute("zh/news-development.html")}): 按日期发布的研发记录。',
         f'- [PhilPeople]({PHIL}): Author profile.',

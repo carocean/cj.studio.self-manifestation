@@ -109,7 +109,7 @@ def main():
         for r in records:
             p=pages[r['url']]
             if r.get('micro_core_assessment')=='pending_author_review':
-                require('data-assessment="pending_author_review"' in p.markup and 'max="4" value="4"' in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
+                require('data-assessment="pending_author_review"' in p.markup and p.markup.count('data-milestone=')==5 and 'data-milestone="pending"' in p.markup and '<progress ' not in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
             elif r['category']=='development':
                 require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
             else:
@@ -168,7 +168,11 @@ def main():
                             page.locator('[data-announcement-prev]').click()
                             require(items.nth(0).is_visible(),'Announcement previous failed')
                     if kind=='detail':
-                        require(page.locator('progress').first.get_attribute('value')==str(next(r.get('attention_criteria_met',r.get('observation_domain_estimate_percent')) for r in status[lang]['records'] if r['url']==url)),'Detail progress incorrect')
+                        dated=next(r for r in status[lang]['records'] if r['url']==url)
+                        if dated.get('micro_core_assessment')=='pending_author_review':
+                            require(page.locator('[data-milestone="pending"]').count()==1 and page.locator('.tree-stage').count()==5 and not page.locator('progress').count(),'Incorrect stage or milestone')
+                        else:
+                            require(page.locator('progress').first.get_attribute('value')==str(dated['observation_domain_estimate_percent']),'Detail progress incorrect')
                     screen=args.screenshots/f'{lang}-{kind}-{urlsplit(url).path.strip("/").replace("/","-")}-{width}x{height}.png'
                     page.screenshot(path=screen)
                     if kind=='home':

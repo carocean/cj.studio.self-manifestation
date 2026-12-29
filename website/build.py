@@ -705,7 +705,7 @@ LIGHTING_STAGES = [
 
 def lighting_roadmap(zh):
     def T(en,cn): return cn if zh else en
-    statuses=[LIGHTING_STAGES[0][2],LIGHTING_STAGES[1][2],('Lighting achieved · overall assessment pending','点亮已成 · 微核整体待核定'),('Planned','计划中'),('Planned','计划中')]
+    statuses=[LIGHTING_STAGES[0][2],LIGHTING_STAGES[1][2],('Lighting achieved · overall review under way','点亮已成 · 微核整体核查中'),('Planned','计划中'),('Planned','计划中')]
     cards=[]
     for i,(name,description,milestone) in enumerate(LIGHTING_STAGES):
         current=' class="roadmap-active"' if i==2 else ''
@@ -1084,8 +1084,8 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 NEWS_PROGRESS = {
     'news-2026-12-26-cjm3-v122': {
         'version': 'v1.22', 'assessment': 'pending_author_review', 'roadmap_revision': 3,
-        'tree_done': [('Sensory circuits','感知回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Lighting · first perception–experience loop','点亮 · 第一个感知经验回路'),('Cued and spontaneous recall','外给与自起回想'),('Relearning checks','复调改学复核'),('Attention tests · 4/4','专注度四项达标'),('Pause response and vocal leakage checks','停顿接声与闭口漏声复核')],
-        'public_active': ('Overall assessment','微核整体核定'),
+        'tree_done': [('Minimal field','最简场'),('Minimal subfield organizations','各子场最简组织'),('Minimal tuning organization','调谐最简组织'),('Perception–experience loop','感知经验回路'),('Intra-modal content alignment','维内内容对齐'),('Cross-modal content alignment','维间内容对齐'),('Lighting','点亮')],
+        'public_active': ('Overall micro-core review','微核整体核查'),
     },
     'news-2026-12-20-cjm3': {
         'version': 'v1.7', 'observation': 70,
@@ -1213,8 +1213,18 @@ def news_progress_markup(article_id, zh):
     done_items += [pair(item) for item in data['tree_done']]
     def tasks(k,items): return [(k,item) for item in items]
     micro_tasks=tasks('done',done_items)+tasks('active',[pair(data['public_active']).rstrip('。').rstrip('.')])+tasks('planned',[T('Complete the observation-domain','完善观界'),T('Assess the micro-core as a whole','核定微核整体组织')])
-    if data.get('roadmap_revision')==3:
-        micro_tasks=tasks('done',done_items)+tasks('pending',[T('Overall micro-core assessment','微核整体核定')])+tasks('planned',[T('Vocal self-evaluation and interest in improvement','发声自评与进步兴趣')])
+    current=data.get('roadmap_revision')==3
+    if current:
+        status.update(tested=T('Demonstrated','已跑通'),partial=T('Partial results','阶段性成果'),review=T('Under review','核查中'),met=T('Criteria met','已达标'),checked=T('Review complete','已复核'))
+        micro_tasks=tasks('done',[pair(item) for item in data['tree_done']])+[
+            ('tested',T('Touch, vision and hearing circuits','触觉、视觉、听觉回路')),
+            ('partial',T('Observation-domain growth','观界生长')),
+            ('partial',T('Inner observation and recall','内观回路与回想')),
+            ('partial',T('Shadowing and spontaneous vocalisation','跟读与自行发声')),
+            ('met',T('Attention and switching','专注度与转移')),
+            ('checked',T('Outstanding items for this stage','本阶段余项')),
+            ('pending',T('Standard field-domain assessment','标准场域核定')),
+            ('review',T('Overall micro-core review','微核整体核查'))]
     if data.get('roadmap_revision')==2:
         # Author-approved public roadmap, 2026-12-20. No internal implementation detail.
         micro_tasks=tasks('done',[T('Minimal field','最简场'),T('Minimal subfield organizations','各子场最简组织'),T('Tuning','调谐'),T('Sensory circuits','感知回路'),T('Intra-modal content alignment','维内内容对齐'),T('Cross-modal content alignment','维间内容对齐')])+tasks('active',[T('Observation-domain growth','观界生长'),T('Inner observation circuit','内观回路')])+tasks('pending',[T('Standard field-domain assessment','标准场域核定')])+tasks('planned',[T('Overall micro-core assessment','微核整体核定')])
@@ -1225,11 +1235,15 @@ def news_progress_markup(article_id, zh):
         ('planned',(T('4. ','四、')+T(*LIGHTING_STAGES[3][0])),status['planned'],tasks('planned',[T('Field scaling','自显场规模化生长'),T('Subfield completion','各子场完整化'),T('Observation-domain completion','观界完整化'),T('Higher cognitive abilities','高阶认知能力生长')]+([T('Overall field assessment','自显场整体核定')] if data.get('roadmap_revision')==2 else [])),T(*LIGHTING_STAGES[3][2])),
         ('planned',(T('5. ','五、')+T(*LIGHTING_STAGES[4][0])),status['planned'],tasks('planned',[T('Introduce the Lawworker','律工引入'),T('Field maintenance and upgrading','自显场的维护与升级'),T('Observer–Lawworker coordination','观者与律工的协同')]),T(*LIGHTING_STAGES[4][2])),
     ]
-    if data.get('roadmap_revision')==3:
-        sections[0][3].append(('done',T('Field Guidance Group Form','场引组式')))
-        sections[2]=('pending',sections[2][1],status['pending'],micro_tasks,sections[2][4])
+    if current:
+        sections[2]=('active',sections[2][1],T('Overall review','整体核查中'),micro_tasks,sections[2][4])
+        sections[3][3].append(('planned',T('Overall field assessment','自显场整体核定')))
+    def tone(k):
+        return {'tested':'done','met':'done','checked':'done','partial':'active','review':'active'}.get(k,k)
     def dot(k): return f'<span class="tree-dot status-{k}" aria-hidden="true"></span>'
     def tree_item(k,name):
+        if current:
+            return f'<li>{dot(tone(k))}<span class="tree-task-name">{esc(name)}</span><span class="tree-task-state status-{tone(k)}">{esc(status[k])}</span></li>' 
         pending=f'<span class="tree-task-state status-pending">{esc(status[k])}</span>' if k=='pending' else ''
         return f'<li>{dot(k)}<span class="sr-only">{esc(status[k])}：</span><span class="tree-task-name">{esc(name)}</span>{pending}</li>'
     tree=''.join(f'<li class="tree-stage"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div><ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul><div class="tree-milestone status-{k}"><span class="milestone-label">{T("Milestone","里程碑")}</span> <span class="milestone-value">{esc(milestone)}</span></div></li>' for k,name,label,items,milestone in sections)
@@ -1239,8 +1253,17 @@ def news_progress_markup(article_id, zh):
     from datetime import date
     day=date.fromisoformat(article_id.removeprefix('news-')[:10])
     stamp=T(day.strftime('%B ')+str(day.day)+day.strftime(', %Y'),f'{day.year}年{day.month}月{day.day}日')+' · cjm3 '+data['version']
-    if data.get('assessment')=='pending_author_review':
-        panel=f'<div class="ignition-row" data-assessment="pending_author_review"><span>{T("Lighting achieved","点亮已成")}</span><strong>{T("Overall assessment pending","微核整体待核定")}</strong></div><strong class="ignition-percent">4 / 4</strong><progress class="progress-track" max="4" value="4" aria-label="{T("Attention criteria met","专注度达标项数")}"></progress><span class="ignition-label">{T("Attention criteria met · outstanding items reviewed","专注度达标项数 · 余项已复核")}</span></div>'
+    if current:
+        def stage_row(k,name,label,items,milestone):
+            mark='pending' if k=='active' else k
+            return (f'<li class="tree-stage"><div class="tree-heading"><span>{dot(k)}{esc(name)}</span><span class="status-{k}">{esc(label)}</span></div>'
+                    f'<ul class="tree-tasks">{"".join(tree_item(t,n) for t,n in items)}</ul>'
+                    f'<div class="tree-milestone status-{mark}" data-milestone="{mark}"><span class="milestone-label">{T("Milestone","里程碑")} · {esc(status[mark])}</span> <span class="milestone-value">{esc(milestone)}</span></div></li>')
+        tree=''.join(stage_row(*row) for row in sections)
+        legend=''.join(f'<span>{dot(k)}{label}</span>' for k,label in [('done',T('Complete or demonstrated','已成／已跑通')),('active',T('Partial results or under review','阶段性成果／核查中')),('planned',T('Planned or pending assessment','计划中／待核定'))])
+        panel=(f'<div class="ignition-row" data-assessment="pending_author_review"><span>{T("Current focus","当前主攻")} · {T("Overall micro-core review","微核整体核查")}</span><strong class="status-active">{T("Under review","核查中")}</strong></div>'
+               f'<div class="ignition-row"><span>{T("Within the micro-core","微核内部里程碑")}</span><strong class="status-done">{T("Lighting achieved","点亮已成")}</strong></div>'
+               f'<div class="ignition-row ignition-next"><span>{T("Next milestone","下一里程碑")}</span><strong>{T("Micro-core complete · pending assessment","微核成 · 待核定")}</strong></div></div>')
     else:
         panel=f'<div class="ignition-row"><span>{T("Current focus: observation-domain growth","当前主攻：观界生长")}</span><strong class="status-active">{esc(status["active"])}</strong></div><strong class="ignition-percent">{T("About","约")} {percent}%</strong><progress class="progress-track" max="100" value="{percent}" aria-label="{esc(stage,quote=True)}">{percent}%</progress><span class="ignition-label">{esc(stage)}</span><div class="ignition-row ignition-next"><span>{T("Next milestone","下一里程碑")}</span><strong>{T("Micro-core complete","微核成")}</strong></div></div>'
     return f'<div class="news-progress"><div class="ignition-kicker">SELF-MANIFESTATION LIGHTING PROJECT</div><h2>{esc(title)}</h2><div class="ignition-date">{esc(stamp)}</div><div class="ignition-dashboard"><span class="ignition-label">{T("Current stage","当前阶段")}</span><div class="ignition-stage">{T("Field micro-core","自显场微核")}</div>{panel}<div class="ignition-plan-heading" role="heading" aria-level="3">{T("Lighting Project Plan","点亮工程计划")}</div><div class="tree-legend">{legend}</div><ul class="progress-tree" aria-label="{esc(title,quote=True)}">{tree}</ul></div>'
@@ -1396,7 +1419,7 @@ def publish_topics(zh):
             # Already visible in the dated progress dashboard; not overall project completion.
             state=NEWS_PROGRESS[article_id]
             if 'assessment' in state:
-                published.update(micro_core_assessment=state['assessment'],lighting='achieved',attention_criteria_met=4,attention_criteria_total=4,version=state['version'])
+                published.update(current_stage='field_micro_core',current_focus='overall_micro_core_review',next_milestone='micro_core_complete',overall_percent=None,micro_core_assessment=state['assessment'],lighting='achieved',attention_criteria_met=4,attention_criteria_total=4,version=state['version'])
             else:
                 published['observation_domain_estimate_percent']=state['observation']
         kind=re.search(r'<article\b[^>]*\bdata-news-kind="([^"]+)"',article)

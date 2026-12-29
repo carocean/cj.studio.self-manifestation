@@ -53,7 +53,7 @@ def main():
         paths=[home,*[base+prefix+x for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[r['url'] for r in records]]
         pages={u:Page(local(u)) for u in paths}
         guidance=base+('zh/' if prefix else 'en/')+'07-engineering/field-guidance/'
-        for url, section, chapters in [(home,'findings',('00-master-map','01','03','05','54')),
+        for url, section, chapters in [(home,'findings',('00-master-map','01','02','03','05','07','17','18','20','26','28','29','30','36','51','52','53','54')),
                                        (home,'evidence',('54',)),(base+prefix+'research-engineering.html','evidence',('54',))]:
             block=pages[url].markup.split('id="'+section+'"',1)[-1].split('</section>',1)[0]
             links={urljoin(url,x) for x in re.findall(r'href="([^"]+)"',block)}
@@ -62,6 +62,13 @@ def main():
                 require(target in links and local(target).is_file(),f'Missing {target} in {url}#{section}')
             if section=='evidence':
                 require(all(n in block for n in ('395','198','197')),f'Field Guidance inventory missing on {url}')
+                pack=base+'downloads/field-guidance-v1.0-'+('zh' if prefix else 'en')+'.zip'
+                require(pack in links and local(pack).is_file(),f'Missing ZIP on {url}')
+                chapter_url=guidance+'54.html'
+                resource_page=Page(local(chapter_url))
+                for anchor in ('primary-evidence','reproduce'):
+                    require(chapter_url+'#'+anchor in links and anchor in resource_page.ids, f'Missing {anchor} on {url}')
+                require(all(f'fg-{i:03}' in resource_page.ids for i in range(1,396)), 'Incomplete resource anchors')
         # The current roadmap and the dated archive use different snapshots.
         if latest and latest.get('version')=='v1.22' and latest.get('micro_core_assessment')=='confirmed':
             zh=lang=='zh-CN'

@@ -905,10 +905,10 @@ def cjm3_v122_update(zh):
     def T(en,cn): return cn if zh else en
     title=T('Lighting Project · CJM3 v1.22 reaches the micro-core milestone','点亮工程进展｜CJM3 v1.22 微核成，点亮工程进入自显场生长阶段')
     lead=T('The first perception–experience loop is working. Since v1.11, CJM3 has learned to recall earlier patterns, shift its attention and respond during pauses. The development team has reviewed the remaining items and completed the attention tests. The author has confirmed the third milestone. The first initially complete self-manifestation field has formed. The project now enters its fourth stage, field growth.', '点亮已成，第一个感知经验回路已经形成。从 v1.11 到 v1.22，CJM3 又走过了内观回想、专注与转移、停顿接声等环节。研发方已逐项复核本阶段余项，专注度达到预定判据。经作者核定，第三阶段里程碑“微核成”已达成，第一个初步完整的自显场引成。')
-    poster=absolute('images/website/cjm3-v122-observatory.jpg')
-    clip=absolute('images/website/cjm3-v122-observatory.mp4')
+    poster=absolute('images/website/cjm3-v122-live.jpg')
+    clip=absolute('images/website/cjm3-v122-live.mp4')
     alt=T('CJM3 0.10.1 main screen · v1.22 running copy','CJM3 0.10.1 主屏 · v1.22 运行副本')
-    caption=T('15 seconds from Lighting V6. The main screen and observatory replay the same v1.22 run. The two clocks show elapsed computer time and the age of the micro-core. Silent, with Chinese captions.', '《点亮》V6 片段 · 15 秒无声回放。主屏与观测台显示同一次运行。左上角的“电脑”记录本机运行时间，“微核龄”记录模型内部经历的时间。')
+    caption=T('CJM3 v1.22 in operation · 1 min 31 s, with original sound. The camera follows the main screen, then the observatory panels. At the top left, the two clocks track elapsed computer time and the age of the micro-core.', 'CJM3 v1.22 运行实拍 · 1 分 31 秒，保留现场原声。镜头从主屏转入观测台各面板。左上角的“电脑”记录本机运行时间，“微核龄”记录模型内部经历的时间。')
     body=T("""<h4>What has been lit?</h4><p>A sound can now bring back a visual pattern previously associated with it. When external cues fall silent, some patterns can also recur spontaneously. Experience left by one encounter can shape the next. The project calls this first perception–experience loop “lighting”.</p>
 <h4>From the observation-domain to the micro-core</h4><p><strong>v1.12–1.15 · Sight, hearing and voice.</strong> Work on retaining learned spatial correspondences between sight and sound was followed by a distinction between vocalising spontaneously and following another sound.</p>
 <p><strong>v1.16–1.18 · Recall and attention.</strong> Internal recall became an activity the system could enter on its own. The next question was how long one activity could hold priority while others continued.</p>
@@ -926,7 +926,7 @@ def cjm3_v122_update(zh):
 <p>点亮工程由此进入第四阶段“自显场生长”。这一阶段包括自显场规模化生长、各子场完整化、观界完整化、高阶认知能力生长及自显场整体核定，下一里程碑为“自显场成”。</p><p>目前发声仍限于高、低两音，改学新搭配时也可能替代旧搭配。能否察觉自己发出的声音离目标还有多远、能否因进步而产生更大兴趣，已移入下一阶段研究。</p>""")
     return (f'<article class="research-news" id="news-2026-12-26-cjm3-v122" data-category="development" aria-labelledby="v122-title">'
             f'<time datetime="2026-12-26">{T("December 26, 2026","2026年12月26日")}</time><h3 id="v122-title">{title}</h3>'
-            f'<p class="news-lead">{lead}</p><figure style="margin:1.5rem 0"><video controls playsinline preload="none" width="1440" height="810" style="display:block;width:100%;height:auto;border-radius:16px" poster="{poster}" data-poster-alt="{alt}" aria-label="{alt}" src="{clip}"></video>'
+            f'<p class="news-lead">{lead}</p><figure style="margin:1.5rem 0"><video controls playsinline preload="none" width="910" height="512" style="display:block;width:100%;height:auto;border-radius:16px" poster="{poster}" data-poster-alt="{alt}" aria-label="{alt}" src="{clip}"></video>'
             f'<figcaption>{caption}</figcaption></figure>{body}<p>cj</p></article>')
 
 def home_page(zh):
@@ -1487,6 +1487,16 @@ for film, digest in {
             out.write(data)
     if checksum.hexdigest() != digest:
         raise ValueError('S1 film integrity check failed: '+film)
+
+# Reassemble the public CJM3 recording for native MP4 playback.
+clip_hash = hashlib.sha256()
+with (OUT/'images/website/cjm3-v122-live.mp4').open('wb') as video:
+    for part in sorted((ROOT/'website/assets/cjm3-v122-live').glob('*.part')):
+        data = part.read_bytes()
+        clip_hash.update(data)
+        video.write(data)
+if clip_hash.hexdigest() != 'a6107610b6fa91e962046deccd427d1c9f7617a0da596bc4215fcc8bcfc9f9b3':
+    raise ValueError('CJM3 recording integrity check failed')
 
 for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
     shutil.copyfile(Path(__file__).resolve().parent/asset_name,OUT/asset_name)

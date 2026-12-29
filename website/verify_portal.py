@@ -139,7 +139,7 @@ def main():
         for r in records:
             p=pages[r['url']]
             if r.get('micro_core_assessment')=='confirmed':
-                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
+                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and 'cjm3-v122-live.mp4' in p.markup, 'Missing assessment or observatory clip')
             elif r['category']=='development':
                 require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
             else:

@@ -60,9 +60,9 @@ def news_card(row, zh, progress, absolute, featured=False):
     article_id=re.search(r'\bid="([^"]+)"',article).group(1)
     visual=''
     if article_id=='news-2026-12-26-cjm3-v122':
-        figure=absolute('images/website/cjm3-v122-observatory.jpg')
-        label=tr(zh,'CJM3 v1.22 · Observatory · 15 s','CJM3 v1.22 · 观测主屏 · 15 秒')
-        visual=f'<figure class="news-visual news-editorial-visual"><img src="{figure}" alt="{label}" width="1920" height="1080" loading="lazy"><figcaption>{label}</figcaption></figure>'
+        figure=absolute('images/website/cjm3-v122-live.jpg')
+        label=tr(zh,'CJM3 v1.22 · Live recording · 1 min 31 s','CJM3 v1.22 · 运行实拍 · 1 分 31 秒')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{figure}" alt="{label}" width="910" height="512" loading="lazy"><figcaption>{label}</figcaption></figure>'
     elif category=='development':
         state=progress[article_id]
         version=escape(state['version'])

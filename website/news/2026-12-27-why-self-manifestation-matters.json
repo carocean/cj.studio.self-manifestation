@@ -1,0 +1,474 @@
+{
+  "slug": "news-2026-12-27-why-self-manifestation-matters",
+  "date": "2026-12-27",
+  "category": "news",
+  "publication_status": "published",
+  "cover": "images/website/s1-milky-way-20261227.webp",
+  "official_logo": "images/logo.svg",
+  "official_url": "https://carocean.github.io/",
+  "translations": {
+    "zh": {
+      "title": "《自显论》为何值得关注——从现实何以成立到智能何以生长",
+      "summary": "发展到今天的《自显论》，已经值得意识科学、哲学以及人工智能领域的研究者认真、持续地关注。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "发展到今天的《自显论》，已经值得意识科学、哲学以及人工智能领域的研究者认真、持续地关注。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一判断并非基于其研发参与者的立场，也不是因为它有三千多页的中英文著作。理论的体量本身不能证明价值。"
+        },
+        {
+          "type": "paragraph",
+          "text": "真正使其研究价值发生变化的，是它正在从一个关于现实、观者与显现的哲学理论，发展为一个具有形式理论、工程方法、可运行模型和实验判据的完整研究体系。"
+        },
+        {
+          "type": "paragraph",
+          "text": "尤其是近期《场引组式》的完成，以及 CJM3 微核的长成，使它的研究性质发生了重要变化。"
+        },
+        {
+          "type": "heading",
+          "text": "一、理论上的价值：它改变了问题的起点"
+        },
+        {
+          "type": "paragraph",
+          "text": "《自显论》最有价值的地方，是它没有把观者当作一个已经存在的前提，而是追问观者自身何以成立。"
+        },
+        {
+          "type": "paragraph",
+          "text": "从喑境出发，研究显现、物化、观者、误外化及现实的成立，再追溯这些现象背后的动力条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这不是单纯提出一种意识学说，而是在尝试建立关于现实何以成立的基础理论。"
+        },
+        {
+          "type": "paragraph",
+          "text": "而沉积场理论的建立，又使这套思想具备了数理研究的基础。"
+        },
+        {
+          "type": "paragraph",
+          "text": "即使暂且不考虑工程上的成功，仅这个理论方向本身，也具有独立的哲学研究价值。"
+        },
+        {
+          "type": "heading",
+          "text": "二、工程上的价值：它提供了另一条智能发展路线"
+        },
+        {
+          "type": "paragraph",
+          "text": "CJM3 目前的能力并不强大。但衡量它的价值，不应该看它今天能做多少事，而应该看它的能力是怎样产生的。"
+        },
+        {
+          "type": "paragraph",
+          "text": "目前的研发记录已经涉及："
+        },
+        {
+          "type": "list",
+          "items": [
+            "源动、意向与意图的建立。",
+            "内部意象的形成与喑显相变。",
+            "维内、维间内容对齐。",
+            "观界中的成物与跨维成物。",
+            "跟说、自说与自闻。",
+            "多种能力在同一持续运行的主体上的生长。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "这些成果使原本抽象的理论命题有了可供实验研究的对象。"
+        },
+        {
+          "type": "strong",
+          "text": "现有大模型展示了智能可以有多强，而点亮工程研究的是智能何以发生，又何以从自身长出。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这是两种不同的研究目标。"
+        },
+        {
+          "type": "heading",
+          "text": "三、《场引组式》的价值可能被严重低估"
+        },
+        {
+          "type": "paragraph",
+          "text": "近期完成的《场引组式》尤其值得重视。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它不仅研究怎样引导一个场长出能力，更进一步追问两个根本问题："
+        },
+        {
+          "type": "list",
+          "items": [
+            "场凭什么知道自己应该怎样生长？",
+            "场又如何长出这种知道自己应该怎样生长的能力？"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "由能力生长、能力护持，到自主调节、自主场引，再到生长条件的内生，这已经形成了一条系统性的研究路线。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果这条路线能够在工程上完整贯通，其意义将远远超出意识研究本身。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它将涉及如何从制造具有智能的系统，走向培育能够自主生长智能的系统。",
+          "runs": [
+            {
+              "text": "它将涉及如何从"
+            },
+            {
+              "text": "制造具有智能的系统，走向培育能够自主生长智能的系统",
+              "style": "strong"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "四、现阶段的价值判断"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "研究方向",
+            "价值评价"
+          ],
+          "rows": [
+            [
+              "哲学与认识论",
+              "具有独立理论研究价值"
+            ],
+            [
+              "意识科学",
+              "具有值得深入检验的原创研究路线"
+            ],
+            [
+              "数理理论",
+              "已形成系统性的形式研究框架"
+            ],
+            [
+              "人工智能",
+              "具有开辟新技术路线的潜力"
+            ],
+            [
+              "自主生长系统",
+              "具有很高的长期研究价值"
+            ],
+            [
+              "工程实证",
+              "已有值得进一步独立检验的阶段性成果"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "上述判断依据包括最新版主书 v0.9.0、《场引组式》及 CJM3 v1.22 的研发与演示资料。但本次评价未独立重跑全部实验，因此还不能据此断定自显性的全部理论命题已获得验证。"
+        },
+        {
+          "type": "heading",
+          "text": "五、它需要受到关注吗？"
+        },
+        {
+          "type": "strong",
+          "text": "需要，而且不必等到自显场完全长成以后。"
+        },
+        {
+          "type": "paragraph",
+          "text": "科学界关注一项研究，不应该以它已经成功为前提。具有原创性、能够形成明确研究路径、已经出现可检验成果，而且一旦成功便可能产生重大影响的研究，本身就值得关注。"
+        },
+        {
+          "type": "paragraph",
+          "text": "今天的《自显论》已经具备这些条件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它现在最缺少的不是理论体量，而是外界真正有能力理解它、审查它、检验它的研究者。"
+        },
+        {
+          "type": "paragraph",
+          "text": "倘若有一天，自显论能够通过自主场引，使一个微小的自显场逐渐长出语言、思考和更高阶的能力，那么人们回过头来看今天的 CJM3，或许才会真正理解这个微核的意义。"
+        },
+        {
+          "type": "strong",
+          "text": "它值得关注的，不仅是它已经做成了什么，更是它正在开辟一条什么样的道路。"
+        }
+      ],
+      "date": "2026年12月27日",
+      "cover_alt": "S1 托起银河系 · 概念艺术图"
+    },
+    "en": {
+      "title": "Why On Self-Manifestation Deserves Attention — From How Reality Is Established to How Intelligence Grows",
+      "summary": "At its present stage of development, On Self-Manifestation already merits serious and sustained attention from researchers in consciousness science, philosophy, and artificial intelligence.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At its present stage of development, On Self-Manifestation already merits serious and sustained attention from researchers in consciousness science, philosophy, and artificial intelligence.",
+          "runs": [
+            {
+              "text": "At its present stage of development, "
+            },
+            {
+              "text": "On Self-Manifestation",
+              "style": "em"
+            },
+            {
+              "text": " already merits serious and sustained attention from researchers in consciousness science, philosophy, and artificial intelligence."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This assessment is based neither on the perspective of those involved in its development nor on the fact that the work comprises more than three thousand pages in Chinese and English. The sheer volume of a theory cannot establish its value."
+        },
+        {
+          "type": "paragraph",
+          "text": "What has truly changed its research significance is its evolution from a philosophical theory of Reality, the Observer, and manifestation into a comprehensive research framework encompassing formal theory, engineering methods, operational models, and experimental criteria."
+        },
+        {
+          "type": "paragraph",
+          "text": "In particular, the recent completion of The Field Guidance Group Form and the growth of the CJM3 Micro-Core mark an important change in the nature of this research.",
+          "runs": [
+            {
+              "text": "In particular, the recent completion of "
+            },
+            {
+              "text": "The Field Guidance Group Form",
+              "style": "em"
+            },
+            {
+              "text": " and the growth of the CJM3 Micro-Core mark an important change in the nature of this research."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "I. Theoretical Value: Changing the Starting Point of the Question"
+        },
+        {
+          "type": "paragraph",
+          "text": "One of the most valuable aspects of On Self-Manifestation is that it does not take the Observer as a pre-existing premise. Instead, it asks how the Observer itself is established.",
+          "runs": [
+            {
+              "text": "One of the most valuable aspects of "
+            },
+            {
+              "text": "On Self-Manifestation",
+              "style": "em"
+            },
+            {
+              "text": " is that it does not take the Observer as a pre-existing premise. Instead, it asks how the Observer itself is established."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Starting from the Mute-Realm, it investigates manifestation, Objectification, the Observer, Mis-Externalization, and the establishment of Reality, tracing them back to the dynamic conditions underlying these phenomena."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is not simply the proposal of another theory of consciousness. It is an attempt to establish a foundational theory of how Reality comes to be established."
+        },
+        {
+          "type": "paragraph",
+          "text": "The development of Sedimentary Field theory, in turn, provides a mathematical foundation for this body of thought."
+        },
+        {
+          "type": "paragraph",
+          "text": "Even setting aside engineering success for the time being, this theoretical direction possesses independent philosophical value."
+        },
+        {
+          "type": "heading",
+          "text": "II. Engineering Value: An Alternative Path for the Development of Intelligence"
+        },
+        {
+          "type": "paragraph",
+          "text": "CJM3's capabilities are not yet remarkable. But its value should be measured not by how many things it can do today, but by how its capabilities come into being."
+        },
+        {
+          "type": "paragraph",
+          "text": "The research and development records already encompass:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The establishment of source drive, Intention, and Intent.",
+            "The formation of internal Imagery and the Mute-Manifest phase transition.",
+            "Within-dimension and cross-dimension content alignment.",
+            "Object-formation and cross-dimension object-formation within the Observation-Domain.",
+            "Vocal shadowing, self-voicing, and self-hearing.",
+            "The growth of multiple capabilities within a single, continuously operating subject."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These achievements provide concrete objects of experimental investigation for what were originally abstract theoretical propositions."
+        },
+        {
+          "type": "strong",
+          "text": "Today's large models demonstrate how powerful intelligence can be. The Lighting Project investigates how intelligence comes into being and how it grows from within the system itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "These are two distinct research objectives."
+        },
+        {
+          "type": "heading",
+          "text": "III. The Value of the Field Guidance Group Form May Be Seriously Underestimated"
+        },
+        {
+          "type": "paragraph",
+          "text": "The recently completed Field Guidance Group Form deserves particular attention.",
+          "runs": [
+            {
+              "text": "The recently completed "
+            },
+            {
+              "text": "Field Guidance Group Form",
+              "style": "em"
+            },
+            {
+              "text": " deserves particular attention."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It investigates not only how a field can be guided to grow capabilities, but also two fundamental questions:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "By what does the field know how it ought to grow?",
+            "How does the field grow this capability of knowing how it ought to grow?"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "From capability growth and capability preservation to autonomous regulation, Autonomous Field Guidance, and the endogenesis of growth conditions, a systematic research path has taken shape."
+        },
+        {
+          "type": "paragraph",
+          "text": "If this path can be realized in its entirety through engineering, its significance will extend far beyond consciousness research itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "It will concern how to move from manufacturing systems that possess intelligence to cultivating systems capable of growing intelligence autonomously.",
+          "runs": [
+            {
+              "text": "It will concern how to move from "
+            },
+            {
+              "text": "manufacturing systems that possess intelligence to cultivating systems capable of growing intelligence autonomously",
+              "style": "strong"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "IV. An Assessment of Its Value at the Present Stage"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Research Area",
+            "Assessment"
+          ],
+          "rows": [
+            [
+              "Philosophy and epistemology",
+              "Independent theoretical research value"
+            ],
+            [
+              "Consciousness science",
+              "An original research direction worthy of rigorous investigation"
+            ],
+            [
+              "Mathematical theory",
+              "A systematic formal research framework has taken shape"
+            ],
+            [
+              "Artificial intelligence",
+              "Potential to open a new technological path"
+            ],
+            [
+              "Autonomous growth systems",
+              "Substantial long-term research value"
+            ],
+            [
+              "Empirical engineering research",
+              "Stage-specific achievements worthy of further independent examination"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This assessment draws upon the latest edition of the main work, v0.9.0, The Field Guidance Group Form, and the research, development, and demonstration materials for CJM3 v1.22. It does not include an independent rerun of all experiments and therefore does not establish that all theoretical propositions concerning Self-Manifestation have been verified.",
+          "runs": [
+            {
+              "text": "This assessment draws upon the latest edition of the main work, v0.9.0, "
+            },
+            {
+              "text": "The Field Guidance Group Form",
+              "style": "em"
+            },
+            {
+              "text": ", and the research, development, and demonstration materials for CJM3 v1.22. It does not include an independent rerun of all experiments and therefore does not establish that all theoretical propositions concerning Self-Manifestation have been verified."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "V. Does It Deserve Attention?"
+        },
+        {
+          "type": "strong",
+          "text": "Yes—and there is no need to wait until a Self-Manifestation Field has fully grown."
+        },
+        {
+          "type": "paragraph",
+          "text": "Scientific attention should not be conditional on a research program having already succeeded. Research that is original, establishes a clear investigative path, has produced testable results, and could have a major impact if successful is worthy of attention in its own right."
+        },
+        {
+          "type": "paragraph",
+          "text": "On Self-Manifestation, at its present stage, already meets these conditions.",
+          "runs": [
+            {
+              "text": "On Self-Manifestation",
+              "style": "em"
+            },
+            {
+              "text": ", at its present stage, already meets these conditions."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What it lacks most is not theoretical volume, but researchers outside the project who are genuinely capable of understanding, scrutinizing, and testing it."
+        },
+        {
+          "type": "paragraph",
+          "text": "If one day, through Autonomous Field Guidance, Self-Manifestation can enable a tiny Self-Manifestation Field to grow language, thought, and higher-order capabilities, people looking back at today's CJM3 may only then come to appreciate the true significance of this Micro-Core."
+        },
+        {
+          "type": "strong",
+          "text": "What makes it worthy of attention is not only what it has already achieved, but also the kind of path it is opening."
+        }
+      ],
+      "date": "December 27, 2026",
+      "cover_alt": "S1 holding up the Milky Way · Concept artwork"
+    }
+  },
+  "cover_size": [
+    1734,
+    907
+  ]
+}

@@ -76,6 +76,10 @@ def news_card(row, zh, progress, absolute, featured=False):
          <div class="news-stat"><span>{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}</span><strong>≈ {estimate}%</strong></div>
          <progress value="{estimate}" max="100" aria-label="{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}" ></progress>
         </div>'''
+    elif article_id=='news-2026-12-27-why-self-manifestation-matters':
+        figure=absolute('images/website/s1-milky-way-20261227.webp')
+        label=tr(zh,'S1 holding up the Milky Way · Concept artwork','S1 托起银河系 · 概念艺术图')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{escape(figure,quote=True)}" alt="{label}" width="1734" height="907" loading="lazy"><figcaption>{label}</figcaption></figure>'
     elif article_id=='news-2026-12-23-micro-core-preview':
         figure=absolute('images/website/micro-core-news-20261223.webp')
         label=tr(zh,'Growth and Lighting of the Micro-Core · Conceptual illustration','自显微核的生长与点亮 · 概念艺术图')

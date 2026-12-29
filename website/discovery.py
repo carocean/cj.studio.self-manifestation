@@ -51,7 +51,7 @@ TERMS = [
 
 INTRO = {
     True: {
-        'title': '什么是自显论？', 'description': '赵向彬《自显论》的核心问题、物化—观者—误外化推导链、完整理论体系、沉积场数理、点亮工程与研究文献。',
+        'title': '自显论：理论总述', 'description': '自显论（On Self-Manifestation）是什么？赵向彬所提出理论体系的核心问题、完整主书、物化—观者—误外化推导链、沉积场数理与点亮工程。',
         'definition': '《自显论》（On Self-Manifestation）是赵向彬（Xiangbin Zhao）提出并持续研究的理论体系，以观者、现实与自显性的生成条件为核心。在自显论中，自显研究的是观者及其现实如何在系统内部生成，而非社会心理学中的自我呈现或流行文化中的愿望显化。理论体系涵盖哲学、形式论证、沉积场数理与工程研究，并延伸至社会、文明和世界。',
         'official_label': '自显论官网', 'other_home_label': 'English official website', 'other_overview_label': 'English overview',
         'question_heading': '核心问题：从描述到生成条件',
@@ -66,7 +66,7 @@ INTRO = {
         'metadata': '机器可读索引', 'front': '卷首：序言、导读、版本更新',
     },
     False: {
-        'title': 'What is Self-Manifestation Theory?', 'description': 'An overview of Xiangbin Zhao’s On Self-Manifestation: core questions, formal and field foundations, the Lighting Project, and the complete published corpus.',
+        'title': 'On Self-Manifestation (自显论)', 'description': 'What is On Self-Manifestation by Xiangbin Zhao? The complete theory, formal and field foundations, the Lighting Project, and the published research corpus.',
         'definition': 'On Self-Manifestation (自显论) is a theoretical research programme developed by Xiangbin Zhao (赵向彬), concerned with the generative conditions of the observer, reality and self-manifestation. Here self-manifestation concerns how an observer and its reality arise within a system, distinct from social-psychological self-presentation or manifestation of wishes in popular culture. The corpus encompasses philosophy, formal arguments, sedimentation-field mathematics and engineering, and extends to society, civilization and worlds.',
         'official_label': 'Official Self-Manifestation research website', 'other_home_label': '中文官网', 'other_overview_label': '中文理论总述',
         'question_heading': 'The central question: generative conditions',
@@ -269,6 +269,8 @@ def export(out, absolute, editions, terms, news, doi, sources, target, by_source
             raise ValueError('Missing published source: ' + source)
         other.append({'source': source, 'url': absolute(path), 'catalogued_in_main_contents': False})
     identity = {'name': 'On Self-Manifestation', 'alternate_name': '自显论',
+                'names': {'zh-CN': '自显论', 'en': 'On Self-Manifestation'},
+                'definitions': {'zh-CN': INTRO[True]['definition'], 'en': INTRO[False]['definition']},
                 'author': {'name': 'Xiangbin Zhao', 'alternate_name': '赵向彬', 'profile': PHIL},
                 'official_website': absolute('index.html'),
                 'official_homepages': official_homepages(absolute),
@@ -287,6 +289,8 @@ def export(out, absolute, editions, terms, news, doi, sources, target, by_source
         '> Official bilingual research website of On Self-Manifestation by Xiangbin Zhao (赵向彬).',
         '',
         INTRO[False]['definition'],
+        '',
+        INTRO[True]['definition'],
         '',
         'The authoritative source for precise definitions, propositions and proof conditions is the original published book. The research status links refer to dated public releases.',
         '',

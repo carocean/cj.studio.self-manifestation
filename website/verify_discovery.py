@@ -85,6 +85,8 @@ editions = index['editions']
 require(set(editions) == {'zh-CN','en'}, 'Missing edition')
 require(index['identity'] == glossary['identity'] == status['identity'], 'Conflicting identities')
 require(index['identity']['official_website'] == BASE, 'Wrong site identity')
+require(index['identity']['names']=={'zh-CN':'自显论','en':'On Self-Manifestation'}, 'Exact bilingual names missing')
+require(all(index['identity']['definitions'][lang] for lang in editions), 'Missing bilingual theory definitions')
 homes={'en':BASE,'zh-CN':BASE+('zh/' if BASE=='https://carocean.github.io/' else 'zh/home.html')}
 require(index['identity']['official_homepages']==homes, 'Missing bilingual official homepage identity')
 # Ensure the approved public identity is indexed consistently and uses a crawlable square favicon.
@@ -102,7 +104,18 @@ for home_url in (BASE, BASE+('zh/' if BASE=='https://carocean.github.io/' else '
     require(website['image']['@id']==research['logo']['@id'],'Unlinked website identity image')
     require({n['@id'] for n in website['about']}=={BASE+'#book',BASE+'#research'}, 'Website not connected to the book and research project')
     require(website['publisher']['@id']==BASE+'#author' and research['founder']['@id']==BASE+'#author', 'Inconsistent website authorship')
-sitemap = {a.text for a in ET.parse(OUT/'sitemap.xml').findall('s:url/s:loc',NS)}
+    require({'自显论','On Self-Manifestation'}.issubset(website['alternateName']) and {'自显论','On Self-Manifestation'}.issubset(research['alternateName']), 'Missing exact bilingual brand aliases')
+sitemap_root=ET.parse(OUT/'sitemap.xml')
+sitemap = {a.text for a in sitemap_root.findall('s:url/s:loc',NS)}
+if BASE=='https://carocean.github.io/':
+    core=ET.parse(OUT/'sitemap-core.xml')
+    entries={e.find('s:loc',NS).text:ET.tostring(e) for e in sitemap_root.findall('s:url',NS)}
+    core_entries={e.find('s:loc',NS).text:ET.tostring(e) for e in core.findall('s:url',NS)}
+    expected=set(homes.values())|{ed['overview_url'] for ed in editions.values()}
+    require(set(core_entries)==expected and len(core.findall('s:url',NS))==4,'Unexpected core sitemap URLs')
+    require(all(core_entries[url]==entries[url] for url in expected),'Core sitemap differs from canonical entries')
+    require('Sitemap: '+BASE+'sitemap-core.xml' in (OUT/'robots.txt').read_text(),'Core sitemap missing in robots')
+    print('Core sitemap verified: four canonical bilingual entry pages with reciprocal language links.')
 # Validate metadata on every public canonical URL, not only portal and glossary pages.
 titles, descriptions = {}, {}
 for url in sorted(sitemap):
@@ -142,6 +155,13 @@ for lang, ed in editions.items():
         require(has_link(o,overview,dest) and dest in o.schemas[0]['citation'], 'Missing primary mathematical/engineering citation: '+dest)
         require(page(dest).lang==lang, 'Incorrect primary citation language')
     require(o.schemas[0]['mainEntity']['@id'] == BASE+'#book', 'Wrong book identity on overview')
+    brand=index['identity']['names'][lang]
+    require(titles and re.search(r'<title>'+re.escape(brand),local_path(home).read_text()),'Homepage title does not begin with exact name')
+    overview_html=local_path(overview).read_text()
+    require(re.search(r'<title>'+re.escape(brand),overview_html),'Overview title does not begin with exact name')
+    require(re.search(r'<h1[^>]*>'+re.escape(brand),overview_html),'Overview heading does not begin with exact name')
+    require(o.schemas[0]['description']==index['identity']['definitions'][lang], 'Inconsistent theory definition')
+    require(o.schemas[0]['about'][0]['@id']==BASE+'#research', 'Overview missing research entity')
     for href in o.links:
         url = urljoin(overview, href)
         if url.startswith(ed['contents_url']+'#') or url.startswith(editions['zh-CN']['contents_url']+'#'):
@@ -206,6 +226,7 @@ for term in glossary['terms']:
     for lang, url in term['primary_source'].items():
         require(url in all_catalogued and page(url).lang==lang, 'Glossary source not catalogued')
 llms=(OUT/'llms.txt').read_text(encoding='utf-8')
+require(all(v in llms for v in index['identity']['definitions'].values()),'Missing bilingual definitions in llms.txt')
 for link in re.findall(r'\]\((https://[^)]+)\)',llms):
     if link.startswith(BASE):
         require(local_path(link).is_file(), 'llms.txt has broken public URL '+link)

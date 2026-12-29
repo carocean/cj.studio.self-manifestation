@@ -8,8 +8,8 @@
 
 ## 自显论官网 · Official Research Website
 
-- [自显论研究门户（中文）](https://carocean.github.io/zh/)
-- [On Self-Manifestation — Official Research Website (English)](https://carocean.github.io/)
+- [自显论（中文官网）](https://carocean.github.io/zh/)
+- [On Self-Manifestation (Official Research Website)](https://carocean.github.io/)
 - [什么是自显论？完整理论总述](https://carocean.github.io/zh/overview.html) · [What is Self-Manifestation Theory?](https://carocean.github.io/overview.html)
 - [双语理论索引 / Bilingual theory index](https://carocean.github.io/theory-index.json) · [AI 阅读导航 / Machine-readable reading guide](https://carocean.github.io/llms.txt)
 

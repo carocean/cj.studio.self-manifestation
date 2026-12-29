@@ -20,6 +20,7 @@ DOI = 'https://doi.org/10.5281/zenodo.25671812'
 # Significant homepage/news metadata revision, not the transient build date.
 SEO_TOPIC_REVISION = '2026-12-22'
 DISCOVERY_REVISION = '2026-12-26'
+BRAND_SEO_REVISION = '2026-12-27'
 SEO_LASTMOD = {}
 # One shared, public and cookieless Flag Counter for all bilingual reading pages.
 VISITOR_COUNTER = '<a href="https://info.flagcounter.com/UghP"><img src="https://s05.flagcounter.com/mini/UghP/bg_E9EDE5/txt_59665E/border_E9EDE5/flags_0/" alt="Flag Counter" border="0"></a>'
@@ -940,8 +941,8 @@ def home_page(zh):
     canonical=absolute(dest)
     def url(path): return relative(dest,path)
     def T(en,cn): return cn if zh else en
-    title=T('On Self-Manifestation (自显论) | Official Research Website','自显论官网 | 赵向彬《自显论》理论、数理与工程研究')
-    description=T('Xiangbin Zhao’s bilingual research on observer, reality, consciousness and sedimentation-field theory, with Lighting Project R&D and publications.','自显论官网（On Self-Manifestation），赵向彬的独立科研项目。研究观者、现实、自显性、意识与沉积场动力学，发布点亮工程研发进展、公开实验记录、数理组式及中英文研究文献。')
+    title=T('On Self-Manifestation (自显论) | Official Research Website','自显论 | 官方研究网站 · On Self-Manifestation')
+    description=T('On Self-Manifestation by Xiangbin Zhao studies the generation of the observer, reality and self-manifestation. Official theory, mathematics and engineering.','自显论（On Self-Manifestation）是赵向彬提出的理论体系，研究观者、现实与自显性的生成条件。官网汇集完整中英文主书、沉积场数理、工程组式及点亮工程公开进展。')
     # Follow the author's front-matter guide and the published contents, not an invented taxonomy.
     # English edition has no Short Sayings section in v0.9.0; link its Chinese original.
     sections = [
@@ -1013,18 +1014,19 @@ def home_page(zh):
             sample_links.append(f'<a href="{url(target(source))}">{esc(T(label_en,label_cn))}</a>')
         return f'<article class="topic"><div><h3><a href="{link}">{esc(title)}</a></h3><p class="section-role">{esc(T(sub_en,sub_cn))}</p></div><p>{esc(T(desc_en,desc_cn))}</p><div class="topic-nav"><div class="topic-links">{ " · ".join(sample_links) }</div><a class="section-entry" href="{link}">{T("Browse this section" if not is_short else "Browse Chinese originals","进入"+cn+"目录")} →</a></div></article>'
     cards=''.join(section_card(section) for section in sections)
-    schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','name':'On Self-Manifestation · 自显论','alternateName':['自显论官网','自显论','Self-Manifestation Research','On Self-Manifestation'],'url':BASE+'/','inLanguage':['en','zh-CN'],'description':description},{'@type':'WebPage','name':title,'url':canonical,'inLanguage':lang,'description':description,'isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+'/#book'}},{'@type':'Book','@id':BASE+'/#book','name':'On Self-Manifestation','alternateName':'自显论','author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'bookEdition':'0.9.0','inLanguage':['en','zh-CN'],'url':BASE+'/','sameAs':[DOI,'https://doi.org/10.5281/zenodo.25672216','https://doi.org/10.5281/zenodo.25672217','https://philpapers.org/rec/ZHAOSW','https://philpapers.org/rec/ZHAGPD',REPO],'license':'https://creativecommons.org/licenses/by/4.0/','description':description}]}
+    schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','name':'On Self-Manifestation · 自显论','alternateName':['自显论','On Self-Manifestation','自显论官网','Self-Manifestation Research'],'url':BASE+'/','inLanguage':['en','zh-CN'],'description':description},{'@type':'WebPage','name':title,'url':canonical,'inLanguage':lang,'description':description,'isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+'/#book'}},{'@type':'Book','@id':BASE+'/#book','name':'On Self-Manifestation','alternateName':'自显论','author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'bookEdition':'0.9.0','inLanguage':['en','zh-CN'],'url':BASE+'/','sameAs':[DOI,'https://doi.org/10.5281/zenodo.25672216','https://doi.org/10.5281/zenodo.25672217','https://philpapers.org/rec/ZHAOSW','https://philpapers.org/rec/ZHAGPD',REPO],'license':'https://creativecommons.org/licenses/by/4.0/','description':description}]}
     schema['@graph'][2]['hasPart']=[{'@type':'CreativeWork','name':T(en,cn),'url':absolute(ZH_TOC if zh or cn=='短言' else 'en/index.html')+'#'+(quote(cn) if zh or cn=='短言' else en.lower().replace(' ','-')),'inLanguage':'zh-CN' if zh or cn=='短言' else 'en'} for cn,en,*_ in sections]
     schema['@graph'][0]['about']=[{'@id':BOOK_ID},{'@id':RESEARCH_ID}]
     schema['@graph'][0]['publisher']={'@id':AUTHOR_ID}
     schema['@graph'][1]['@id']=canonical+'#webpage'
     schema['@graph'][1]['mainEntity']={'@id':RESEARCH_ID}
     schema['@graph'][1]['about']=[{'@id':BOOK_ID},{'@id':RESEARCH_ID}]
-    schema['@graph'].append({'@type':'ResearchProject','@id':BASE+'/#research','name':'Self-Manifestation Research','alternateName':'自显论研究','url':BASE+'/','description':description,'subjectOf':{'@id':BASE+'/#book'},'founder':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'}})
+    schema['@graph'].append({'@type':'ResearchProject','@id':BASE+'/#research','name':'Self-Manifestation Research','alternateName':['自显论','On Self-Manifestation','自显论研究'],'url':BASE+'/','description':description,'subjectOf':{'@id':BASE+'/#book'},'founder':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'}})
     schema['@graph'][2]['author']={'@id':AUTHOR_ID}
     schema['@graph'][2]['bookEdition']=BOOK_VERSION
     schema['@graph'][2]['subjectOf']=[{'@id':absolute(discovery.overview_path(True))},{'@id':absolute(discovery.overview_path(False))}]
     schema['@graph'][-1]['mainEntityOfPage']={'@id':BASE+'/#webpage'}
+    schema['@graph'][-1]['subjectOf']=[{'@id':absolute(discovery.overview_path(True))},{'@id':absolute(discovery.overview_path(False))},{'@id':BOOK_ID}]
     # Official identity mark: a crawler-accessible, square, high-contrast PNG.
     logo={'@type':'ImageObject','@id':BASE+'/#logo','url':absolute('images/logo.png'),'contentUrl':absolute('images/logo.png'),'width':192,'height':192,'caption':T('Self-Manifestation Research official logo','自显论研究正式徽标')}
     schema['@graph'][-1]['logo']=logo
@@ -1321,9 +1323,14 @@ def publish_topics(zh):
         schema['about']={'@id':RESEARCH_ID}
         schema['author']['@id']=AUTHOR_ID
         if path=='overview.html':
-            schema.update({'@id':canonical,'mainEntity':{'@type':'Book','@id':BOOK_ID,'name':'On Self-Manifestation','alternateName':'自显论','author':{'@id':AUTHOR_ID},'bookEdition':BOOK_VERSION,'url':BASE+'/','sameAs':[DOI,discovery.BOOK_PAGES['en'],discovery.BOOK_PAGES['zh-CN']]},'citation':[absolute(target(('zh/' if zh else 'en/')+'00-front.md')),CATALOG[lang]['contents_url']]+[row['url'] for row in discovery.foundation_records(CATALOG[lang])]})
+            schema['about']=[{'@type':'ResearchProject','@id':RESEARCH_ID,'name':'Self-Manifestation Research','alternateName':['自显论','On Self-Manifestation'],'url':BASE+'/'},{'@id':BOOK_ID}]
+            schema['description']=discovery.INTRO[zh]['definition']
+            schema['dateModified']=BRAND_SEO_REVISION
+            schema.update({'@id':canonical,'mainEntity':{'@type':'Book','@id':BOOK_ID,'name':'On Self-Manifestation','alternateName':'自显论','author':{'@id':AUTHOR_ID},'bookEdition':BOOK_VERSION,'url':BASE+'/','sameAs':[DOI,discovery.BOOK_PAGES['en'],discovery.BOOK_PAGES['zh-CN']]},'citation':[absolute(target(('zh/' if zh else 'en/')+'00-front.md')),absolute(target(('zh/' if zh else 'en/')+'01-inner/01.md')),CATALOG[lang]['contents_url']]+[row['url'] for row in discovery.foundation_records(CATALOG[lang])]})
         schema_text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
         html_title=title+' | '+T('Self-Manifestation Research','自显论研究')
+        if path=='overview.html':
+            html_title=title+' | '+T('Official Theory Overview','官方理论总述')
         if path in ('news.html','news-general.html','news-development.html'):
             html_title=T('Self-Manifestation '+title,'自显论'+title)+' | '+T('Xiangbin Zhao','赵向彬')
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
@@ -1390,7 +1397,7 @@ def publish_topics(zh):
     if not records: raise ValueError('No research update records')
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
-    SEO_LASTMOD[home_dest]=max(records[0][0],DISCOVERY_REVISION)
+    SEO_LASTMOD[home_dest]=max(records[0][0],DISCOVERY_REVISION,BRAND_SEO_REVISION)
     SEO_LASTMOD[prefix+'news.html']=max(records[0][0],SEO_TOPIC_REVISION)
     for category,(category_path,_,_) in categories.items():
         newest=next((row[0] for row in records if row[4]==category),SEO_TOPIC_REVISION)
@@ -1425,7 +1432,7 @@ def publish_topics(zh):
     write_topic('overview.html',overview['title'],overview['description'],
                 intro(overview['title'],overview['description'])+
                 discovery.overview_body(zh,CATALOG,TERMS,absolute,PUBLIC_NEWS[lang],DOI))
-    SEO_LASTMOD[prefix+'overview.html']=max(DISCOVERY_REVISION,records[0][0])
+    SEO_LASTMOD[prefix+'overview.html']=max(DISCOVERY_REVISION,BRAND_SEO_REVISION,records[0][0])
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
     def archive_body(rows,active):
@@ -1615,7 +1622,20 @@ for p in ordered_pages:
     for lang,href in alternates.get(canonical,{}).items():
         SubElement(entry,'{'+xhtml+'}link',{'rel':'alternate','hreflang':lang,'href':href})
 ElementTree(root).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
-(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
+# Keep the comprehensive sitemap intact. A small, independent sitemap gives
+# search engines a second discoverable route to the four theory entry pages,
+# and lets Search Console diagnose core-page discovery separately.
+robots='User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n'
+if ROOT_SITE:
+    core=Element('{'+ns+'}urlset')
+    core_urls={absolute(p) for p in ('index.html',ZH_HOME,discovery.overview_path(True),discovery.overview_path(False))}
+    for entry in root:
+        if entry.find('{'+ns+'}loc').text in core_urls:
+            core.append(entry)
+    assert len(core)==4
+    ElementTree(core).write(OUT/'sitemap-core.xml',encoding='utf-8',xml_declaration=True)
+    robots+='Sitemap: '+BASE+'/sitemap-core.xml\n'
+(OUT/'robots.txt').write_text(robots,encoding='utf-8')
 print(f'Built {len(pages)} HTML pages; sitemap contains {len(pages)} URLs with {len(alternates)} reciprocal bilingual entries.')
 subprocess.run([sys.executable, str(ROOT/'website/verify_discovery.py'), str(OUT), BASE], check=True)
 subprocess.run([sys.executable, str(ROOT/'website/verify_share_images.py'), str(OUT), BASE], check=True)

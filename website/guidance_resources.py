@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 import zipfile
 import guidance_extract
+from guidance_reproduction import links
 
 def publish(body, raw, source, out, zh):
     lang = 'zh' if zh else 'en'
@@ -40,5 +41,6 @@ def publish(body, raw, source, out, zh):
     guide = '取出与复算' if zh else 'Extraction and reproduction'
     menu = (f'<p><a download href="../../../downloads/{archive}">{download}</a> · <a href="#reproduce">{guide}</a></p>'
             f'<details open><summary id="primary-evidence"><strong>{title}</strong></summary><ul>{rows}</ul></details>')
+    menu = links(zh, lambda path: '../../../' + path) + menu
     body = body.replace('</h1>','</h1>'+menu,1)
     return re.sub(r'(<h3[^>]*>1\.5\s)',r'<div id="reproduce"></div>\1',body,count=1)

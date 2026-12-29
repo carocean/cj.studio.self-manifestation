@@ -71,6 +71,16 @@ def main():
                     require(('微核成' if zh else 'Micro-core complete') in rows[2] and ('自显场成' if zh else 'Self-manifestation field complete') in rows[3],f'Milestone mismatch: {url}')
                     markup=rows[0]
                 require(all(form in markup for form in forms),f'Missing engineering foundation: {url}')
+            for topic in ('research-theory.html','research-engineering.html'):
+                url=base+prefix+topic
+                doc=pages[url]
+                for key in ('computation','field-concretization','field-induction','field-guidance'):
+                    target=base+('zh/' if zh else 'en/')+'07-engineering/'+key+'/00-master-map.html'
+                    require(target in {urljoin(url,x) for x in doc.links} and local(target).is_file(),f'Broken foundation link {key}: {url}')
+            for url in (home,base+prefix+'research-theory.html',base+prefix+'research-engineering.html',base+prefix+'overview.html',latest['url']):
+                for stale in ('three foundational groups of forms','三大工程理论基础组式','proposed micro-core','微核整体待核定','微核整体核查中','微核整体是否已成','overall micro-core assessment is pending'):
+                    require(stale not in pages[url].markup,f'Stale current status {stale}: {url}')
+            print(f'{lang}: checked four master maps on both topic pages and current milestone wording')
             print(f'{lang}: 4 engineering foundations, 25 plan items, 3 milestones complete, stage 4 active')
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')

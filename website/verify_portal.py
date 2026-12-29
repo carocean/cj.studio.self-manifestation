@@ -108,8 +108,8 @@ def main():
             require(p.cards==expected,f'Wrong archive membership/order {p.path}')
         for r in records:
             p=pages[r['url']]
-            if r.get('micro_core_assessment')=='pending_author_review':
-                require('data-assessment="pending_author_review"' in p.markup and p.markup.count('data-milestone=')==5 and 'data-milestone="pending"' in p.markup and '<progress ' not in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
+            if r.get('micro_core_assessment')=='confirmed':
+                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
             elif r['category']=='development':
                 require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
             else:
@@ -169,8 +169,8 @@ def main():
                             require(items.nth(0).is_visible(),'Announcement previous failed')
                     if kind=='detail':
                         dated=next(r for r in status[lang]['records'] if r['url']==url)
-                        if dated.get('micro_core_assessment')=='pending_author_review':
-                            require(page.locator('[data-milestone="pending"]').count()==1 and page.locator('.tree-stage').count()==5 and not page.locator('progress').count(),'Incorrect stage or milestone')
+                        if dated.get('micro_core_assessment')=='confirmed':
+                            require(page.locator('[data-milestone="done"]').count()==3 and page.locator('.tree-stage').count()==5 and not page.locator('progress').count(),'Incorrect stage or milestone')
                         else:
                             require(page.locator('progress').first.get_attribute('value')==str(dated['observation_domain_estimate_percent']),'Detail progress incorrect')
                     screen=args.screenshots/f'{lang}-{kind}-{urlsplit(url).path.strip("/").replace("/","-")}-{width}x{height}.png'

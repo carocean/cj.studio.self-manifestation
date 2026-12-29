@@ -177,9 +177,9 @@ for lang, ed in editions.items():
     for record in status['languages'][lang]['records']:
         require(record['url'] in sitemap and page(record['url']).lang == lang, 'News URL is not a public article')
         require(record['summary'] and record['title'], 'Missing public news summary')
-        if record.get('micro_core_assessment')=='pending_author_review':
+        if record.get('micro_core_assessment')=='confirmed':
             assessment_html=local_path(record['url']).read_text(encoding='utf-8')
-            require(record['category']=='development' and 'data-assessment="pending_author_review"' in assessment_html and 'observation_domain_estimate_percent' not in record and record['attention_criteria_met']==record['attention_criteria_total']==4 and record['overall_percent'] is None and record['current_focus']=='overall_micro_core_review' and assessment_html.count('data-milestone="pending"')==1 and '<progress ' not in assessment_html, 'Invalid micro-core review status')
+            require(record['category']=='development' and 'data-assessment="confirmed"' in assessment_html and 'observation_domain_estimate_percent' not in record and record['attention_criteria_met']==record['attention_criteria_total']==4 and record['overall_percent'] is None and record['current_stage']=='field_growth' and record['next_milestone']=='self_manifestation_field_complete' and assessment_html.count('data-milestone="done"')==3 and '<progress ' not in assessment_html, 'Invalid micro-core review status')
         elif record['category']=='development':
             value=record['observation_domain_estimate_percent']
             require(isinstance(value,int) and 0<=value<=100 and f'value="{value}"' in local_path(record['url']).read_text(encoding='utf-8'), 'Status estimate does not match public progress dashboard')

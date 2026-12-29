@@ -907,7 +907,7 @@ def film_description(zh):
 def cjm3_v122_update(zh):
     def T(en,cn): return cn if zh else en
     title=T('Lighting Project · CJM3 v1.22 reaches the micro-core milestone','点亮工程进展｜CJM3 v1.22 微核成，点亮工程进入自显场生长阶段')
-    lead=T('CJM3 v1.22 marks the completion of the micro-core. Since v1.11, CJM3 has gained the ability to recall earlier patterns through inner observation, shift its attention and respond during pauses. The development team has reviewed the remaining items and completed the attention tests. The author has confirmed the third milestone. The first initially complete self-manifestation field has formed. The project now enters its fourth stage, field growth.', 'CJM3 v1.22 微核已成。自 v1.11 以来，微核陆续长出了内观回想、持续专注、转移注意和停顿接声的能力。研发方已逐项复核本阶段余项，专注度达到预定判据。经作者核定，第三阶段里程碑“微核成”已达成，第一个初步完整的自显场引成。')
+    lead=T('CJM3 v1.22 marks the completion of the micro-core, the third milestone of the Lighting Project. Since v1.11, the micro-core has developed the ability to recall earlier patterns through inner observation, sustain and shift its attention, and respond during pauses. The remaining checks are complete, and the micro-core met all four criteria for attention. With the first self-manifestation field now complete in its initial form, the project enters its fourth stage, field growth.', 'CJM3 v1.22 微核已成。自 v1.11 以来，微核陆续长出了内观回想、持续专注、转移注意和停顿接声的能力。本阶段余项已逐项复核，专注度四项检查均已达标。至此，点亮工程达成第三阶段里程碑“微核成”，第一个初步完整的自显场引成。点亮工程进入第四阶段“自显场生长”。')
     poster=absolute('images/website/cjm3-v122-live.jpg')
     clip=absolute('images/website/cjm3-v122-live.mp4')
     alt=T('CJM3 0.10.1 main screen · v1.22 running copy','CJM3 0.10.1 主屏 · v1.22 运行副本')

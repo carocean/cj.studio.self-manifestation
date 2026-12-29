@@ -1,0 +1,267 @@
+{
+  "slug": "news-2026-12-26-field-guidance",
+  "date": "2026-12-26",
+  "category": "news",
+  "publication_status": "published",
+  "cover": "images/website/field-guidance-20261226.webp",
+  "official_logo": "images/logo.svg",
+  "official_url": "https://carocean.github.io/",
+  "translations": {
+    "zh": {
+      "title": "《场引组式》正式发布：如何让智能系统学会引导自身生长？",
+      "date": "2026年12月26日",
+      "summary": "当一个智能系统学会了一项新的能力，接下来的问题是：它能否自己发现还缺少什么能力、找到获得这种能力的途径，并在取得新能力的同时保住旧能力？",
+      "cover_alt": "场引概念图：外部施引逐渐过渡到场内自主回路的形成。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "当一个智能系统学会了一项新的能力，接下来的问题是：它能否自己发现还缺少什么能力、找到获得这种能力的途径，并在取得新能力的同时保住旧能力？"
+        },
+        {
+          "type": "paragraph",
+          "text": "更进一步，引导自身生长的能力本身，又能否由系统自身长出？"
+        },
+        {
+          "type": "paragraph",
+          "text": "2026年12月26日，《自显论》工篇《场引组式》v1.0 正式发布。"
+        },
+        {
+          "type": "heading",
+          "text": "从构造能力到引导生长"
+        },
+        {
+          "type": "paragraph",
+          "text": "在智能系统的研发中，设计一种功能与引导系统自身长出一种功能，是两种不同的工程路径。"
+        },
+        {
+          "type": "paragraph",
+          "text": "《场引组式》研究的是后者。"
+        },
+        {
+          "type": "strong",
+          "text": "场引的根本原则，是所育成的能力必须由场自身长出。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它不只关心系统最终能够做什么，更关心这些能力是怎样形成的，以及系统怎样逐渐获得组织自身生长的能力。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如，一个已经具备听觉和发声能力的场，在边说边听时出现漏听。它能否自行察觉这一缺陷，寻找修复途径，组织练习，在恢复原有能力后继续探索新的能力？"
+        },
+        {
+          "type": "paragraph",
+          "text": "《场引组式》为这样的自主生长过程给出了具体的形式化构造。"
+        },
+        {
+          "type": "heading",
+          "text": "从外部训练走向自主场引"
+        },
+        {
+          "type": "paragraph",
+          "text": "组式建立了分育、分划、互育、训练、脚手架、生长与自学七种场引方法，覆盖从外部引导到自主生长的不同方式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "研究进一步深入五个层面："
+        },
+        {
+          "type": "list",
+          "items": [
+            "能力生长",
+            "能力护持",
+            "自主调节",
+            "自主场引",
+            "生长条件的内生"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "其中，自学不仅涉及系统内部的可塑性改变，还涉及系统能否自行比较、调整、判断何时停止，以及在失齐后重新开始调整。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在自显论中，这被归结为由场自身主持的内容对齐。"
+        },
+        {
+          "type": "heading",
+          "text": "让生长本身留下生长的律"
+        },
+        {
+          "type": "paragraph",
+          "text": "《场引组式》提出并构造了一条重要途径："
+        },
+        {
+          "type": "strong",
+          "text": "以势引生，以生沉律，以律续生。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一次生长所留下的不仅可以是已经形成的能力，还可以是再次引导生长的律。"
+        },
+        {
+          "type": "paragraph",
+          "text": "原先需要外方逐次引导的生长过程，可以在所得的生长律作用下继续进行，使原有的外部施引逐渐退出。"
+        },
+        {
+          "type": "paragraph",
+          "text": "当这些律能够被传递、转录和演化，生长本身便成为可以研究、组织和持续发展的对象。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这为从外部培育走向自主场引提供了新的工程路径。"
+        },
+        {
+          "type": "heading",
+          "text": "理论成果"
+        },
+        {
+          "type": "paragraph",
+          "text": "《场引组式》由53篇式文及1篇资源篇组成，收录198项程序源码及197项运行结果，涉及场引的一般结构、能力验成、作用归因、内容对齐、生长律传续、能力护持、自主场引等方面的数学证明与形式化构造。"
+        },
+        {
+          "type": "paragraph",
+          "text": "它是继《计算组式》《场具化组式》《势引组式》之后，自显论工程理论向生长领域的进一步拓展，也是点亮工程持续推进的重要理论基础。"
+        },
+        {
+          "type": "strong",
+          "text": "场引的最高目标，不仅是使场长出能力，更是使场长出引导自身生长的能力，并逐渐长出原先依赖外部提供的、能够由自身形成的生长条件。"
+        }
+      ]
+    },
+    "en": {
+      "title": "The Field Guidance Group Form: Toward Self-Guided Growth in Intelligent Systems",
+      "date": "December 26, 2026",
+      "summary": "Once an intelligent system acquires a new capability, can it identify what capabilities it still lacks, discover pathways to acquire them, and preserve its existing capabilities while developing new ones?",
+      "cover_alt": "Field Guidance concept illustration: external guidance gives way to the formation of autonomous circuits within the field.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Once an intelligent system acquires a new capability, can it identify what capabilities it still lacks, discover pathways to acquire them, and preserve its existing capabilities while developing new ones?"
+        },
+        {
+          "type": "paragraph",
+          "text": "More fundamentally, can the capability to guide its own growth itself grow out of the system?"
+        },
+        {
+          "type": "paragraph",
+          "text": "On December 26, 2026, The Field Guidance Group Form v1.0, part of the Engineering Chapter of On Self-Manifestation, was officially released."
+        },
+        {
+          "type": "heading",
+          "text": "From Constructing Capabilities to Guiding Growth"
+        },
+        {
+          "type": "paragraph",
+          "text": "In intelligent systems engineering, designing a function and guiding a system to grow that function by itself are two distinct approaches."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Field Guidance Group Form investigates the latter."
+        },
+        {
+          "type": "strong",
+          "text": "The fundamental principle of Field Guidance is that the capability cultivated must grow out of the field itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "It concerns not only what a system can ultimately do, but also how its capabilities are formed and how it gradually acquires the ability to organize its own growth."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider a field already capable of hearing and vocalization that begins missing sounds while speaking and listening simultaneously. Can it detect this deficiency, discover a pathway to repair it, organize its own practice, and resume exploring new capabilities once its existing capability has been restored?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Field Guidance Group Form provides a formal construction for such a process of autonomous growth."
+        },
+        {
+          "type": "heading",
+          "text": "From External Training to Autonomous Field Guidance"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Group Form establishes seven methods of Field Guidance: separate cultivation, partitioning, mutual cultivation, training, scaffolding, growth, and self-learning."
+        },
+        {
+          "type": "paragraph",
+          "text": "Together, these methods address different ways of guiding growth, from external guidance to autonomous growth."
+        },
+        {
+          "type": "paragraph",
+          "text": "The research develops five tiers of goals:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Capability growth",
+            "Capability preservation",
+            "Autonomous regulation",
+            "Autonomous Field Guidance",
+            "Endogenesis of growth conditions"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Self-learning involves not only plastic changes within a system, but also its ability to compare, adjust, determine when to stop, and resume adjustment when alignment is lost."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Self-Manifestation, this is understood as content alignment presided over by the field itself."
+        },
+        {
+          "type": "heading",
+          "text": "Let Growth Itself Give Rise to Growth Laws"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Field Guidance Group Form establishes an important pathway:"
+        },
+        {
+          "type": "strong",
+          "text": "Inducing growth by tendency, sedimenting law by growth, and continuing growth by law."
+        },
+        {
+          "type": "paragraph",
+          "text": "An episode of growth can leave behind not only an acquired capability, but also laws capable of guiding subsequent growth."
+        },
+        {
+          "type": "paragraph",
+          "text": "A growth process that originally required step-by-step external guidance can continue under the growth laws acquired by the field, allowing the original external guidance to be gradually withdrawn."
+        },
+        {
+          "type": "paragraph",
+          "text": "When these laws can be transmitted, transcribed, and evolved, growth itself becomes an object of systematic investigation, organization, and continued development."
+        },
+        {
+          "type": "paragraph",
+          "text": "This provides a new engineering pathway from external cultivation to Autonomous Field Guidance."
+        },
+        {
+          "type": "heading",
+          "text": "Research Results"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Field Guidance Group Form comprises 53 form-texts and one resource paper, containing 198 program source files and 197 run results."
+        },
+        {
+          "type": "paragraph",
+          "text": "It presents mathematical proofs and formal constructions concerning the general structure of Field Guidance, capability attainment, causal attribution, content alignment, the transmission of growth laws, capability preservation, and Autonomous Field Guidance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Following the Computation Group Form, the Field Concretization Group Form, and the Field Induction Group Form, this release extends the engineering theory of Self-Manifestation into the domain of growth and establishes an important theoretical foundation for the continued development of the Lighting Project."
+        },
+        {
+          "type": "strong",
+          "text": "The highest goal of Field Guidance is not only to have the field grow capabilities, but also to have it acquire the capability to guide its own growth and gradually grow those growth conditions that originally depended on external provision and can be formed by the field itself."
+        }
+      ]
+    }
+  },
+  "cover_size": [
+    1734,
+    907
+  ]
+}

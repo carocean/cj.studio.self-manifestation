@@ -108,7 +108,9 @@ def main():
             require(p.cards==expected,f'Wrong archive membership/order {p.path}')
         for r in records:
             p=pages[r['url']]
-            if r['category']=='development':
+            if r.get('micro_core_assessment')=='pending_author_review':
+                require('data-assessment="pending_author_review"' in p.markup and 'max="4" value="4"' in p.markup and 'cjm3-v122-observatory.mp4' in p.markup, 'Missing assessment or observatory clip')
+            elif r['category']=='development':
                 require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
             else:
                 require('class="news-progress"' not in p.markup,f'General story given R&D dashboard {r["url"]}')
@@ -166,7 +168,7 @@ def main():
                             page.locator('[data-announcement-prev]').click()
                             require(items.nth(0).is_visible(),'Announcement previous failed')
                     if kind=='detail':
-                        require(page.locator('progress').first.get_attribute('value')==str(next(r['observation_domain_estimate_percent'] for r in status[lang]['records'] if r['url']==url)),'Detail progress incorrect')
+                        require(page.locator('progress').first.get_attribute('value')==str(next(r.get('attention_criteria_met',r.get('observation_domain_estimate_percent')) for r in status[lang]['records'] if r['url']==url)),'Detail progress incorrect')
                     screen=args.screenshots/f'{lang}-{kind}-{urlsplit(url).path.strip("/").replace("/","-")}-{width}x{height}.png'
                     page.screenshot(path=screen)
                     if kind=='home':

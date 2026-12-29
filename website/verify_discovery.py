@@ -177,7 +177,10 @@ for lang, ed in editions.items():
     for record in status['languages'][lang]['records']:
         require(record['url'] in sitemap and page(record['url']).lang == lang, 'News URL is not a public article')
         require(record['summary'] and record['title'], 'Missing public news summary')
-        if record['category']=='development':
+        if record.get('micro_core_assessment')=='pending_author_review':
+            page=local_path(record['url']).read_text(encoding='utf-8')
+            require(record['category']=='development' and 'data-assessment="pending_author_review"' in page and 'observation_domain_estimate_percent' not in record and record['attention_criteria_met']==record['attention_criteria_total']==4 and 'max="4" value="4"' in page, 'Invalid micro-core review status')
+        elif record['category']=='development':
             value=record['observation_domain_estimate_percent']
             require(isinstance(value,int) and 0<=value<=100 and f'value="{value}"' in local_path(record['url']).read_text(encoding='utf-8'), 'Status estimate does not match public progress dashboard')
         else:

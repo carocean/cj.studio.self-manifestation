@@ -52,6 +52,26 @@ def main():
         records=status[lang]['records'];latest=status[lang]['latest_development']
         paths=[home,*[base+prefix+x for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[r['url'] for r in records]]
         pages={u:Page(local(u)) for u in paths}
+        # The current roadmap and the dated archive use different snapshots.
+        if latest and latest.get('version')=='v1.22' and latest.get('micro_core_assessment')=='confirmed':
+            zh=lang=='zh-CN'
+            forms=['计算组式','场具化组式','势引组式','场引组式'] if zh else ['Computation','Field-Concretization','Field-Induction','Field Guidance']
+            article=pages[latest['url']].markup
+            tasks=re.findall(r'<span class="tree-task-name">(.*?)</span>',article)
+            old=next(row for row in records if row['url'].endswith('2026-12-20-cjm3-v111.html'))
+            previous=re.findall(r'<span class="tree-task-name">(.*?)</span>',pages[old['url']].markup)
+            require(len(previous)==24 and tasks==previous[:3]+[('场引组式' if zh else 'Field Guidance Group Form')]+previous[3:],f'Public plan items changed: {lang}')
+            require(latest['current_stage']=='field_growth' and latest['next_milestone']=='self_manifestation_field_complete' and latest['overall_percent'] is None,f'Wrong current milestone: {lang}')
+            for url in [home,base+prefix+'research-engineering.html',base+prefix+'overview.html']:
+                markup=pages[url].markup
+                if not url.endswith('/overview.html'):
+                    roadmap=markup.split('<ol class="roadmap-list">',1)[1].split('</ol>',1)[0]
+                    rows=roadmap.split('</li>')[:-1]
+                    require(len(rows)==5 and [i for i,row in enumerate(rows) if 'roadmap-active' in row]==[3],f'Wrong active stage: {url}')
+                    require(('微核成' if zh else 'Micro-core complete') in rows[2] and ('自显场成' if zh else 'Self-manifestation field complete') in rows[3],f'Milestone mismatch: {url}')
+                    markup=rows[0]
+                require(all(form in markup for form in forms),f'Missing engineering foundation: {url}')
+            print(f'{lang}: 4 engineering foundations, 25 plan items, 3 milestones complete, stage 4 active')
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')

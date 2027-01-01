@@ -927,7 +927,9 @@ def film_description(zh):
             'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
 
 def cjm3_player(zh,version,alt):
-    video_id,duration={'v122':('sQ7EXibByeA','1:31'),'v123':('bfp1xF4BzHo','0:46'),'map':('Ox_bAwP0EVs','1:02')}[version]
+    if version=='map' and not zh:
+        version='map-en'
+    video_id,duration={'map-en':('1N_-kZVo_zE','1:02'),'v122':('sQ7EXibByeA','1:31'),'v123':('bfp1xF4BzHo','0:46'),'map':('Ox_bAwP0EVs','1:02')}[version]
     poster=absolute(f'images/website/cjm3-{version}-live.jpg')
     watch=f'https://www.youtube.com/watch?v={video_id}'
     label=html.escape(('播放视频 · ' if zh else 'Play video · ')+alt+' · '+duration+' · YouTube',quote=True)

@@ -60,7 +60,7 @@ def news_card(row, zh, progress, absolute, featured=False):
     article_id=re.search(r'\bid="([^"]+)"',article).group(1)
     visual=''
     if article_id=='news-2026-12-29-cjm3-neural-field-map':
-        figure=absolute('images/website/cjm3-map-live.jpg')
+        figure=absolute('images/website/cjm3-map-live.jpg' if zh else 'images/website/cjm3-map-en-live.jpg')
         label=tr(zh,'CJM3 v1.24 · Observatory 0.21.0 · 1 min 02 s','CJM3 v1.24 · 观测台 0.21.0 · 1 分 02 秒')
         visual=f'<figure class="news-visual news-editorial-visual" style="background:#0e2338"><a style="display:block;position:absolute;inset:0" href="{escape(url,quote=True)}"><img style="object-fit:contain" src="{figure}" alt="{label}" width="1280" height="720" loading="lazy"></a><figcaption>{label}</figcaption></figure>'
     elif article_id=='news-2026-12-28-cjm3-v123':

@@ -103,8 +103,13 @@ def main():
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
-            require('portal-v19.css?v=19.2' in p.markup and 'portal-v19.js?v=19.1' in p.markup,f'Portal assets not included {u}')
+            require('portal-v19.css?v=19.3' in p.markup and 'portal-v19.js?v=19.2' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
+            for group in ('portal-navlinks','portal-menu-panel'):
+                block=re.search(r'<div class="'+group+r'">(.*?)</div>',p.markup,re.S)
+                require(block,f'Missing {group} {u}')
+                targets=[urljoin(u,v) for v in re.findall(r'<a [^>]*href="([^"]+)"',block[1])]
+                require(len(targets)==9 and targets[-1]==base+prefix+'downloads.html',f'Expected Downloads as ninth item of {group} {u}')
             switch=re.findall(r'<a class="header-link language"[^>]*>(.*?)</a>',p.markup,re.S)
             require(switch==(['中文'] if lang=='en' else ['English']),f'Language selector must display only the destination language: {u}')
             if args.baseline:
@@ -198,22 +203,26 @@ def main():
                     page.goto(url,wait_until='load')
                     require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {lang} {width} {kind}')
                     require(page.locator('.portal-menu summary').count()==1,f'Menu missing {url}')
-                    direct=width>=761 or (width>=600 and width>height)
+                    direct=width>=1021
                     nav=page.locator('.portal-navlinks')
                     menu=page.locator('.portal-menu')
                     require(nav.is_visible()==direct and menu.is_visible()!=direct,f'Wrong navigation mode: {lang} {width}x{height} {url}')
                     if direct:
                         links=nav.locator('a')
-                        require(links.count()==8,f'Direct navigation missing entries: {url}')
+                        require(links.count()==9,f'Direct navigation missing entries: {url}')
                         for link in links.all():
                             box=link.bounding_box()
                             require(box and box['width']>0 and box['height']>=44 and box['x']>=-1 and box['x']+box['width']<=width+1,f'Clipped navigation entry: {lang} {width} {link.inner_text()}')
                     else:
                         page.locator('.portal-menu summary').click()
                         require(menu.get_attribute('open') is not None,'Mobile menu failed to open')
-                        require(menu.locator('a').count()==8,'Mobile menu missing entries')
+                        require(menu.locator('a').count()==9,'Mobile menu missing entries')
                         dividers=menu.locator('a').evaluate_all('(links) => links.map(link => parseFloat(getComputedStyle(link).borderBottomWidth))')
-                        require(all(w>0 for w in dividers[:-2]) and dividers[-2:]==[0,0],f'Mobile menu dividers must separate rows, not decorate the final row: {url}')
+                        require(all(w>0 for w in dividers[:6]) and dividers[6:]==[0,0,0],f'Mobile row dividers: {url}')
+                        rows=menu.locator('a').evaluate_all('(items)=>items.map(a=>[a.offsetTop,a.offsetLeft,a.offsetWidth,a.offsetHeight])')
+                        require(all(rows[i][0]==rows[i+1][0] and rows[i][1]<rows[i+1][1] for i in range(0,8,2)),f'Two-column menu: {url}')
+                        require(rows[-1][2]>=2*rows[0][2] and rows[-1][0]>rows[-2][0] and min(r[3] for r in rows)>=44,f'Downloads row or tap targets: {url}')
+                        require(menu.locator('a').last.evaluate("e=>parseFloat(getComputedStyle(e).borderTopWidth)>0"),f'Missing Downloads divider: {url}')
                         page.keyboard.press('Escape')
                         require(menu.get_attribute('open') is None,'Mobile escape did not close')
                     if kind=='home':

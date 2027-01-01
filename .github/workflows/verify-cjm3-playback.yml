@@ -17,6 +17,7 @@ jobs:
           /tmp/cjm3-playback/bin/python -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from time import monotonic, sleep
+          import re
           
           videos = {'26-cjm3-v122':'sQ7EXibByeA','28-cjm3-v123':'bfp1xF4BzHo'}
           failures = []
@@ -31,12 +32,19 @@ jobs:
                       print(url, flush=True)
                       try:
                           page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                          cover = page.locator('article a[data-embed]')
-                          assert cover.get_attribute('href') == 'https://www.youtube.com/watch?v=' + video_id
-                          cover.click()
-                          iframe = page.locator('article iframe')
-                          assert iframe.get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/' + video_id + '?')
-                          player = page.frame_locator('article iframe')
+                          iframe = page.locator('article iframe.cjm3-youtube')
+                          assert iframe.count() == 1 and page.locator('article a[data-embed]').count() == 0
+                          assert iframe.get_attribute('src') == 'https://www.youtube-nocookie.com/embed/' + video_id + '?playsinline=1&rel=0'
+                          assert page.locator('article .cjm3-media a').get_attribute('href') == 'https://www.youtube.com/watch?v=' + video_id
+                          iframe.scroll_into_view_if_needed()
+                          player = page.frame_locator('article iframe.cjm3-youtube')
+                          prompt = player.get_by_text('Sign in to confirm', exact=False).first
+                          play = player.get_by_role('button', name=re.compile(r'^(Play( video)?|播放(视频)?)( \(k\))?$', re.I)).first
+                          play.or_(prompt).first.wait_for(state='visible')
+                          if prompt.is_visible():
+                              raise RuntimeError('YouTube requires sign-in to confirm visitor')
+                          play.click()
+                          print('Clicked native player once', flush=True)
                           video = player.locator('video').first
                           start = None
                           deadline = monotonic() + 40

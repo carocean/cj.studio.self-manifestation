@@ -9,7 +9,7 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True)
         self.path=path;self.markup=path.read_text(encoding='utf-8');self.ids=[];self.links=[];self.meta=[];self.canonical=[];self.alternates=[];self.schemas=[];self.ld=None;self.cards=[];self.announcements=[];self.section_ids=[]
-        self.films=[];self.film_homes=[];self.film_explore=[]
+        self.films=[];self.film_homes=[];self.film_explore=[];self.players=[]
         self.feed(self.markup);self.close()
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);classes=a.get('class','').split()
@@ -19,6 +19,7 @@ class Page(HTMLParser):
             if 'data-s1-film' in a:self.films.append(a)
             if 'data-announcement-item' in a:self.announcements.append((a['href'],'hidden' in a))
             if 's1-return' in classes:self.film_homes.append(a['href'])
+        if tag=='iframe' and 'cjm3-youtube' in classes:self.players.append(a)
         if tag=='video' and 'data-explore' in a:self.film_explore.append(a['data-explore'])
         if tag=='section' and 'id' in a:self.section_ids.append(a['id'])
         if tag=='meta':self.meta.append(a)
@@ -158,7 +159,10 @@ def main():
             if r.get('micro_core_assessment')=='confirmed':
                 require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup, 'Missing assessment')
                 video_id={'v1.22':'sQ7EXibByeA','v1.23':'bfp1xF4BzHo'}[r['version']]
-                require(('data-embed="https://www.youtube-nocookie.com/embed/'+video_id+'"') in p.markup and ('https://www.youtube.com/watch?v='+video_id) in p.markup and 'cjm3-player.js' in p.markup and ('cjm3-'+r['version'].replace('.','')+'-live.jpg') in p.markup and '-live.mp4' not in p.markup, 'Invalid CJM3 player or direct link')
+                expected_src='https://www.youtube-nocookie.com/embed/'+video_id+'?playsinline=1&rel=0'
+                require(len(p.players)==1 and p.players[0].get('src')==expected_src and p.players[0].get('title'), f'Incorrect native YouTube player: {p.path}')
+                require('https://www.youtube.com/watch?v='+video_id in p.links and ('cjm3-'+r['version'].replace('.','')+'-live.jpg') in p.markup, f'Missing CJM3 link or artwork: {p.path}')
+                require(not any(x in p.markup for x in ('data-embed=', 'cjm3-player.js', '-live.mp4')), f'Unexpected extra CJM3 playback step: {p.path}')
                 if r['version']=='v1.23':
                     require('cjm3-v123-live.jpg' in p.markup and '0.11.1' in p.markup and 'class="cjm-history"' in p.markup and p.markup.count('class="item"')==27, 'Missing v1.23 poster or version history')
             elif r['category']=='development':

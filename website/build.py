@@ -933,9 +933,11 @@ def cjm3_player(zh,version,alt):
     label=('播放视频 · ' if zh else 'Play video · ')+alt
     direct='在 YouTube 观看' if zh else 'Watch on YouTube'
     return f"""<div class="cjm3-media">
-<a href="{watch}" data-embed="https://www.youtube-nocookie.com/embed/{video_id}" target="_blank" rel="noopener" aria-label="{html.escape(label,quote=True)}" style="position:relative;display:block;aspect-ratio:910/512;border-radius:16px;overflow:hidden;background:#071421">
-<img src="{poster}" width="910" height="512" alt="{html.escape(alt,quote=True)}" style="display:block;width:100%;height:100%;margin:0;object-fit:cover">
-<span aria-hidden="true" style="position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:76px;height:50px;background:#091723df;border-radius:14px;color:white;font:24px sans-serif">▶</span></a>
+<iframe class="cjm3-youtube" width="910" height="512" title="{html.escape(label,quote=True)}"
+ src="https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&amp;rel=0"
+ data-poster="{poster}" data-poster-alt="{html.escape(alt,quote=True)}"
+ style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:16px;background:#071421"
+ referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <div style="text-align:right;font-size:14px;margin-top:.4rem"><a href="{watch}" target="_blank" rel="noopener">{direct} ↗</a></div>
 </div>"""
 
@@ -1571,7 +1573,7 @@ for film, digest in {
     if checksum.hexdigest() != digest:
         raise ValueError('S1 film integrity check failed: '+film)
 
-for asset_name in ('cjm3-player.js','portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
+for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
     shutil.copyfile(Path(__file__).resolve().parent/asset_name,OUT/asset_name)
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
@@ -1580,8 +1582,6 @@ for dest in dict.fromkeys(portal_pages):
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
-    if 'class="cjm3-media"' in themed:
-        themed=themed.replace('</head>',f'<script defer src="{relative(dest,"cjm3-player.js")}"></script></head>',1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:

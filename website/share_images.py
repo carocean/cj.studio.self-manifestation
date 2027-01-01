@@ -34,6 +34,8 @@ class MainImages(HTMLParser):
             self.in_main = True
         if self.in_main and tag == 'img' and a.get('src'):
             self.images.append(a)
+        if self.in_main and tag == 'iframe' and a.get('data-poster'):
+            self.images.append({'src': a['data-poster'], 'alt': a.get('data-poster-alt', '')})
         if self.in_main and tag == 'video' and a.get('poster'):
             self.images.append({'src': a['poster'], 'alt': a.get('data-poster-alt', '')})
 

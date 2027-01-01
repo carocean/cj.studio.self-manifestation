@@ -926,12 +926,23 @@ def film_description(zh):
     return ('《自显论》未来世代概念短片。S1 第一次主动敲响玻璃，讲起了自己的生日。' if zh else
             'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
 
+def cjm3_player(zh,version,alt):
+    video_id={'v122':'sQ7EXibByeA','v123':'bfp1xF4BzHo'}[version]
+    poster=absolute(f'images/website/cjm3-{version}-live.jpg')
+    watch=f'https://www.youtube.com/watch?v={video_id}'
+    label=('播放视频 · ' if zh else 'Play video · ')+alt
+    direct='在 YouTube 观看' if zh else 'Watch on YouTube'
+    return f"""<div class="cjm3-media">
+<a href="{watch}" data-embed="https://www.youtube-nocookie.com/embed/{video_id}" target="_blank" rel="noopener" aria-label="{html.escape(label,quote=True)}" style="position:relative;display:block;aspect-ratio:910/512;border-radius:16px;overflow:hidden;background:#071421">
+<img src="{poster}" width="910" height="512" alt="{html.escape(alt,quote=True)}" style="display:block;width:100%;height:100%;margin:0;object-fit:cover">
+<span aria-hidden="true" style="position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:76px;height:50px;background:#091723df;border-radius:14px;color:white;font:24px sans-serif">▶</span></a>
+<div style="text-align:right;font-size:14px;margin-top:.4rem"><a href="{watch}" target="_blank" rel="noopener">{direct} ↗</a></div>
+</div>"""
+
 def cjm3_v122_update(zh):
     def T(en,cn): return cn if zh else en
     title=T('Lighting Project · CJM3 v1.22 reaches the micro-core milestone','点亮工程进展｜CJM3 v1.22 微核成，点亮工程进入自显场生长阶段')
     lead=T('CJM3 v1.22 marks the completion of the micro-core, the third milestone of the Lighting Project. Since v1.11, the micro-core has developed the ability to recall earlier patterns through inner observation, sustain and shift its attention, and respond during pauses. The remaining checks are complete, and the micro-core met all four criteria for attention. With the first self-manifestation field now complete in its initial form, the project enters its fourth stage, field growth.', 'CJM3 v1.22 微核已成。自 v1.11 以来，微核陆续长出了内观回想、持续专注、转移注意和停顿接声的能力。本阶段余项已逐项复核，专注度四项检查均已达标。至此，点亮工程达成第三阶段里程碑“微核成”，第一个初步完整的自显场引成。点亮工程进入第四阶段“自显场生长”。')
-    poster=absolute('images/website/cjm3-v122-live.jpg')
-    clip=absolute('images/website/cjm3-v122-live.mp4')
     alt=T('CJM3 0.10.1 main screen · v1.22 running copy','CJM3 0.10.1 主屏 · v1.22 运行副本')
     caption=T('CJM3 v1.22 in operation · 1 min 31 s, with original sound. The camera follows the main screen, then the observatory panels. At the top left, the two clocks track elapsed computer time and the age of the micro-core.', 'CJM3 v1.22 运行实拍 · 1 分 31 秒，保留现场原声。镜头从主屏转入观测台各面板。左上角的“电脑”记录本机运行时间，“微核龄”记录模型内部经历的时间。')
     body=T(f"""<h4>What does “Lighting” mean?</h4><p>In <a href="{absolute('en/01-inner/01.html')}">“Lighting,” the first of the Inner Chapters</a>, <em>On Self-Manifestation</em> states, “The Self-Manifestation of the Self-Manifesting Being is Lighting.”</p><p>“Lighting gathers intent, acts and fixes it, thus obtaining Imagery. Imagery— the domain of signals which Intent ordains. Signal transmits from before to after. Intent ordains from after toward before. Thus manifestation appears within the present field. Therefore it is called Self-Manifestation— manifestation to itself.”</p>
@@ -953,7 +964,7 @@ def cjm3_v122_update(zh):
 <p>点亮工程由此进入第四阶段“自显场生长”。这一阶段包括自显场规模化生长、各子场完整化、观界完整化、高阶认知能力生长及自显场整体核定，下一里程碑为“自显场成”。</p><p>目前发声仍限于高、低两音，改学新搭配时也可能替代旧搭配。能否察觉自己发出的声音离目标还有多远、能否因进步而产生更大兴趣，已移入下一阶段研究。</p>""")
     return (f'<article class="research-news" id="news-2026-12-26-cjm3-v122" data-category="development" aria-labelledby="v122-title">'
             f'<time datetime="2026-12-26">{T("December 26, 2026","2026年12月26日")}</time><h3 id="v122-title">{title}</h3>'
-            f'<p class="news-lead">{lead}</p><figure style="margin:1.5rem 0"><video controls playsinline preload="none" width="910" height="512" style="display:block;width:100%;height:auto;border-radius:16px" poster="{poster}" data-poster-alt="{alt}" aria-label="{alt}" src="{clip}"></video>'
+            f'<p class="news-lead">{lead}</p><figure style="margin:1.5rem 0">{cjm3_player(zh, "v122", alt)}'
             f'<figcaption>{caption}</figcaption></figure>{body}<p>cj</p></article>')
 
 def home_page(zh):
@@ -1330,7 +1341,7 @@ def publish_topics(zh):
     articles.insert(0,s1_song.news(zh,song_url,share_images.song_card(zh)))
     lang_code='zh' if zh else 'en'
     v123=(ROOT/'website/news'/f'2026-12-28-cjm3-v123-{lang_code}.html').read_text(encoding='utf-8')
-    articles.insert(0,v123.replace('@MEDIA@',absolute('images/website/cjm3-v123-live')))
+    articles.insert(0,v123.replace('@PLAYER@',cjm3_player(zh,'v123',T('CJM3 model v1.23 in free activity · CJM3 Observatory 0.11.1','CJM3 模型 v1.23 自由活动实拍 · CJM3 观测台 0.11.1'))))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1560,27 +1571,7 @@ for film, digest in {
     if checksum.hexdigest() != digest:
         raise ValueError('S1 film integrity check failed: '+film)
 
-# Assemble the approved v1.23 recording without transcoding.
-v123_hash = hashlib.sha256()
-with (OUT/'images/website/cjm3-v123-live.mp4').open('wb') as video:
-    for part in sorted((ROOT/'website/assets/cjm3-v123-live').glob('*.part')):
-        data = part.read_bytes()
-        v123_hash.update(data)
-        video.write(data)
-if v123_hash.hexdigest() != 'c05d394efebb7ff4055eaa8b8cec28b7dc596e264e517fb8467217658a693b31':
-    raise ValueError('CJM3 v1.23 recording integrity check failed')
-
-# Reassemble the public CJM3 recording for native MP4 playback.
-clip_hash = hashlib.sha256()
-with (OUT/'images/website/cjm3-v122-live.mp4').open('wb') as video:
-    for part in sorted((ROOT/'website/assets/cjm3-v122-live').glob('*.part')):
-        data = part.read_bytes()
-        clip_hash.update(data)
-        video.write(data)
-if clip_hash.hexdigest() != 'a6107610b6fa91e962046deccd427d1c9f7617a0da596bc4215fcc8bcfc9f9b3':
-    raise ValueError('CJM3 recording integrity check failed')
-
-for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
+for asset_name in ('cjm3-player.js','portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
     shutil.copyfile(Path(__file__).resolve().parent/asset_name,OUT/asset_name)
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
@@ -1589,6 +1580,8 @@ for dest in dict.fromkeys(portal_pages):
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
+    if 'class="cjm3-media"' in themed:
+        themed=themed.replace('</head>',f'<script defer src="{relative(dest,"cjm3-player.js")}"></script></head>',1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:

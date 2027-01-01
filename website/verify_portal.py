@@ -156,7 +156,9 @@ def main():
         for r in records:
             p=pages[r['url']]
             if r.get('micro_core_assessment')=='confirmed':
-                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and ('cjm3-'+r['version'].replace('.','')+'-live.mp4') in p.markup, 'Missing assessment or observatory clip')
+                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup, 'Missing assessment')
+                video_id={'v1.22':'sQ7EXibByeA','v1.23':'bfp1xF4BzHo'}[r['version']]
+                require(('data-embed="https://www.youtube-nocookie.com/embed/'+video_id+'"') in p.markup and ('https://www.youtube.com/watch?v='+video_id) in p.markup and 'cjm3-player.js' in p.markup and ('cjm3-'+r['version'].replace('.','')+'-live.jpg') in p.markup and '-live.mp4' not in p.markup, 'Invalid CJM3 player or direct link')
                 if r['version']=='v1.23':
                     require('cjm3-v123-live.jpg' in p.markup and '0.11.1' in p.markup and 'class="cjm-history"' in p.markup and p.markup.count('class="item"')==27, 'Missing v1.23 poster or version history')
             elif r['category']=='development':

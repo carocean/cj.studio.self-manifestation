@@ -6,6 +6,58 @@ on:
     paths: ['.github/workflows/verify-cjm3-playback.yml']
 permissions: {}
 jobs:
+  interaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check WebKit touch layout and event handling with a simulated player
+        run: |
+          python3 -m venv /tmp/cjm3-touch
+          /tmp/cjm3-touch/bin/pip install --quiet playwright==1.55.0
+          /tmp/cjm3-touch/bin/playwright install --with-deps webkit
+          /tmp/cjm3-touch/bin/python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          # Isolate first-tap behaviour from the external media service.
+          api = """window.calls = 0;
+          window.YT = {Player: class {
+            constructor(frame, opts) {
+              window.readyNow = () => opts.events.onReady({target:this});
+              if (!window.delayed) window.readyNow();
+            }
+            playVideo(){ window.calls++; }
+          }};
+          window.onYouTubeIframeAPIReady();"""
+          with sync_playwright() as pw:
+              browser = pw.webkit.launch()
+              for lang in ('zh/', ''):
+                  for slug in ('26-cjm3-v122','28-cjm3-v123'):
+                      for width, delayed in [(390,False),(320,True)]:
+                          page = browser.new_page(viewport={'width':width,'height':844},is_mobile=True,has_touch=True)
+                          page.set_default_timeout(15000)
+                          if delayed:
+                              page.add_init_script('window.delayed=true')
+                          page.route('https://www.youtube.com/iframe_api', lambda r:r.fulfill(body=api,content_type='text/javascript'))
+                          page.route('https://www.youtube-nocookie.com/embed/**', lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
+                          page.goto('https://carocean.github.io/'+lang+'news/2026-12-'+slug+'.html',wait_until='domcontentloaded')
+                          page.wait_for_function('!!window.readyNow')
+                          cover = page.locator('.cjm3-cover')
+                          frame = page.locator('iframe.cjm3-youtube')
+                          assert cover.is_visible() and frame.is_hidden()
+                          assert page.locator('.cjm3-media a').count()==1
+                          rect = cover.bounding_box()
+                          assert 0 <= rect['x'] and rect['width']+rect['x'] <= width+1
+                          assert abs(rect['width']/rect['height']-16/9)<0.02
+                          assert cover.locator('.cjm3-play').bounding_box()['width'] >= 44
+                          assert page.evaluate('window.calls')==0
+                          cover.tap()
+                          if delayed:
+                              page.evaluate('window.readyNow()')
+                          assert page.evaluate('window.calls')==1 and frame.is_visible() and cover.is_hidden()
+                          assert abs(frame.bounding_box()['height']-rect['height'])<1
+                          print('PASS WebKit simulated API, one tap',lang or 'en',slug,width,delayed)
+                          page.close()
+              browser.close()
+          PY
   playback:
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -17,7 +69,6 @@ jobs:
           /tmp/cjm3-playback/bin/python -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from time import monotonic, sleep
-          import re
           
           videos = {'26-cjm3-v122':'sQ7EXibByeA','28-cjm3-v123':'bfp1xF4BzHo'}
           failures = []
@@ -32,19 +83,19 @@ jobs:
                       print(url, flush=True)
                       try:
                           page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                          iframe = page.locator('article iframe.cjm3-youtube')
-                          assert iframe.count() == 1 and page.locator('article a[data-embed]').count() == 0
-                          assert iframe.get_attribute('src') == 'https://www.youtube-nocookie.com/embed/' + video_id + '?playsinline=1&rel=0'
-                          assert page.locator('article .cjm3-media a').get_attribute('href') == 'https://www.youtube.com/watch?v=' + video_id
-                          iframe.scroll_into_view_if_needed()
+                          media = page.locator('article .cjm3-media')
+                          cover = media.locator('.cjm3-cover')
+                          iframe = media.locator('iframe.cjm3-youtube')
+                          assert iframe.count() == 1 and iframe.is_hidden()
+                          assert iframe.get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/' + video_id + '?enablejsapi=1&')
+                          assert media.locator('a').count() == 1 and cover.get_attribute('href') == 'https://www.youtube.com/watch?v=' + video_id
+                          assert cover.locator('img').is_visible() and cover.locator('.cjm3-play').is_visible()
+                          assert cover.locator('.cjm3-duration').inner_text() == ('1:31' if 'v122' in slug else '0:46')
                           player = page.frame_locator('article iframe.cjm3-youtube')
-                          prompt = player.get_by_text('Sign in to confirm', exact=False).first
-                          play = player.get_by_role('button', name=re.compile(r'^(Play( video)?|播放(视频)?)( \(k\))?$', re.I)).first
-                          play.or_(prompt).first.wait_for(state='visible')
-                          if prompt.is_visible():
-                              raise RuntimeError('YouTube requires sign-in to confirm visitor')
-                          play.click()
-                          print('Clicked native player once', flush=True)
+                          cover.click()
+                          print('Clicked cover once', flush=True)
+                          iframe.wait_for(state='visible')
+                          assert cover.is_hidden()
                           video = player.locator('video').first
                           start = None
                           deadline = monotonic() + 40

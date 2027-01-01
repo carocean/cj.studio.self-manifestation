@@ -1404,8 +1404,17 @@ def publish_topics(zh):
         if path in ('news.html','news-general.html','news-development.html'):
             html_title=T('Self-Manifestation '+title,'自显论'+title)+' | '+T('Xiangbin Zhao','赵向彬')
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
+        if path=='downloads.html':
+            # The downloads gallery uses a standalone stylesheet and the site share control.
+            document=document[:document.index('<link rel="stylesheet"')]+f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><link rel="stylesheet" href="{BASE}/downloads/cjm3-021/center.css"><script defer src="{BASE}/share-v1.js?v=2"></script><script defer src="{BASE}/downloads/cjm3-021/center.js"></script><script type="application/ld+json">{schema_text}</script></head><body>{body}{footer}</body></html>'
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
+    gallery=(ROOT/'website/downloads'/('zh.html' if zh else 'en.html')).read_text(encoding='utf-8')
+    write_topic('downloads.html',T('Downloads | CJM3 Observatory','下载中心 · CJM3 观测台'),
+                T('Explore CJM3 Observatory in ten screenshots, watch the neural field map demonstration and download the Field Guidance Reproduction Kit.',
+                  '浏览 CJM3 观测台的十张运行画面，观看神经场地图和第一人称脉冲导航演示，下载场引组式复算工具。'),
+                gallery.replace('@SHARE@',share_button(zh)))
+    SEO_LASTMOD[prefix+'downloads.html']='2026-12-30'
     write_topic(s1_song.PATH,*s1_song.film(zh,media,absolute(other_prefix+s1_song.PATH)),layout='song-page')
     SEO_LASTMOD[prefix+s1_song.PATH]=s1_song.DATE
     def intro(title,description):
@@ -1551,6 +1560,11 @@ def copy_portal_art(out):
     for name in ('portal-v19-lighting.webp','portal-v19-engineering.webp'):
         shutil.copyfile(Path(__file__).resolve().parent/'assets'/name,target/name)
 
+# Explicit public asset list. No app bundles, runtime records, models or code archives.
+gallery_target=OUT/'downloads/cjm3-021'
+gallery_target.mkdir(parents=True,exist_ok=True)
+for name in ['center.css','center.js','icon-cjm3.png']+[f'{lang}-{i:02d}.jpg' for lang in ('zh','en') for i in range(1,11)]:
+    shutil.copyfile(ROOT/'website/downloads'/name,gallery_target/name)
 copy_portal_art(OUT)
 s1_song.publish(OUT)
 # Publish only the approved S1 artwork and films. The HD masters are

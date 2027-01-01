@@ -28,8 +28,16 @@ def header(page, zh):
     mobile = ('<details class="portal-menu"><summary aria-label="'+tr(zh,'Open navigation','展开网站导航')+
               '"><span class="menu-lines" aria-hidden="true"></span></summary>'
               '<div class="portal-menu-panel">'+joined+'</div></details>')
-    nav=match[1]+brand+'<div class="portal-navlinks">'+joined+'</div><div class="portal-controls">'+language+share+mobile+'</div>'+match[3]
-    return page[:match.start()]+nav+page[match.end():]
+    downloads='<a class="portal-download" href="downloads.html">'+tr(zh,'Downloads','下载')+'</a>'
+    downloads_css="""<style>
+.home.portal-v19 .portal-controls .portal-download{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:12px;white-space:nowrap;color:#fff;padding:0 14px;background:linear-gradient(#202124,#202124) center/100% 28px no-repeat;clip-path:inset(8px 0 round 20px)}
+.home.portal-v19 .portal-controls .portal-download:hover,.home.portal-v19 .portal-controls .portal-download:focus-visible{background-color:#0066c5;background-image:none}
+@media(max-width:760px){.home.portal-v19 .portal-controls .portal-download{padding:0 8px;font-size:11px}}
+@media(max-width:365px){.home.portal-v19 .site-header nav .wordmark{overflow-wrap:anywhere}.home.portal-v19 .portal-controls .portal-download{padding:0 6px}}
+@media(min-width:1231px) and (max-width:1450px){.home.portal-v19 .site-header nav{gap:9px}.home.portal-v19 .portal-navlinks{gap:10px}.home.portal-v19 .portal-controls{gap:3px}}
+</style>"""
+    nav=match[1]+brand+'<div class="portal-navlinks">'+joined+'</div><div class="portal-controls">'+downloads+language+share+mobile+'</div>'+match[3]
+    return (page[:match.start()]+nav+page[match.end():]).replace('</head>',downloads_css+'</head>',1)
 
 def announcements(records, zh):
     """Latest R&D always first, latest general news second; manual navigation only."""

@@ -22,7 +22,18 @@
 .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .concept-figure figcaption{
   position:static;margin:8px 5px 0;color:#a4b0af;font-size:12px;text-align:center;
 }
+.home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle{
+  font-size:clamp(20px,2.07vw,30px);font-weight:600;line-height:1.28;letter-spacing:-.025em;
+}
+.home.portal-v19:not(.topic-page):lang(zh) .hero-classic.hero-s1 .subtitle{
+  font-size:clamp(26px,2.75vw,42px);letter-spacing:.01em;
+}
 @media(max-width:760px){
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle{font-size:clamp(19px,5.85vw,28px);line-height:1.26}
+  .home.portal-v19:not(.topic-page) .hero-classic.hero-s1 .subtitle .predicate{display:block}
+  .home.portal-v19:not(.topic-page):lang(zh) .hero-classic.hero-s1 .subtitle{
+    font-size:clamp(23px,6.45vw,32px);line-height:1.28;text-indent:.5em;
+  }
   .home.portal-v19:not(.topic-page) .hero .hero-grid.hero-classic.hero-s1 {
     grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "artwork" "description";grid-template-rows:auto auto auto;
     gap:18px;padding-block:34px 28px;

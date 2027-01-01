@@ -927,18 +927,19 @@ def film_description(zh):
             'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
 
 def cjm3_player(zh,version,alt):
-    video_id={'v122':'sQ7EXibByeA','v123':'bfp1xF4BzHo'}[version]
+    video_id,duration={'v122':('sQ7EXibByeA','1:31'),'v123':('bfp1xF4BzHo','0:46')}[version]
     poster=absolute(f'images/website/cjm3-{version}-live.jpg')
     watch=f'https://www.youtube.com/watch?v={video_id}'
-    label=('播放视频 · ' if zh else 'Play video · ')+alt
-    direct='在 YouTube 观看' if zh else 'Watch on YouTube'
+    label=html.escape(('播放视频 · ' if zh else 'Play video · ')+alt+' · '+duration+' · YouTube',quote=True)
+    origin=quote(urlsplit(BASE)._replace(path='',query='',fragment='').geturl(),safe='')
     return f"""<div class="cjm3-media">
-<iframe class="cjm3-youtube" width="910" height="512" title="{html.escape(label,quote=True)}"
- src="https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&amp;rel=0"
- data-poster="{poster}" data-poster-alt="{html.escape(alt,quote=True)}"
- style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:16px;background:#071421"
- referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<div style="text-align:right;font-size:14px;margin-top:.4rem"><a href="{watch}" target="_blank" rel="noopener">{direct} ↗</a></div>
+<a class="cjm3-cover" href="{watch}" aria-label="{label}">
+<img width="910" height="512" src="{poster}" alt="{html.escape(alt,quote=True)}">
+<span class="cjm3-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" focusable="false"><path d="M7 5.7c0-2.1 1.9-3.1 3.7-2.1l14 8.3c1.7 1 1.7 3.2 0 4.2l-14 8.3C8.9 25.4 7 24.4 7 22.3Z"/></svg></span>
+<span class="cjm3-duration" aria-hidden="true">{duration}</span></a>
+<iframe hidden id="cjm3-{version}" class="cjm3-youtube" width="910" height="512" title="{label}"
+ src="https://www.youtube-nocookie.com/embed/{video_id}?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin={origin}"
+ referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </div>"""
 
 def cjm3_v122_update(zh):
@@ -1573,7 +1574,7 @@ for film, digest in {
     if checksum.hexdigest() != digest:
         raise ValueError('S1 film integrity check failed: '+film)
 
-for asset_name in ('portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
+for asset_name in ('cjm3-media.css','cjm3-media.js','portal-v19.css','portal-v19.js','portal-home-hero.css','s1-hero.css','s1-hero.js','lighting-tree-v1.css'):
     shutil.copyfile(Path(__file__).resolve().parent/asset_name,OUT/asset_name)
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
@@ -1582,6 +1583,8 @@ for dest in dict.fromkeys(portal_pages):
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
+    if 'class="cjm3-media"' in themed:
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"cjm3-media.css")}"><script defer src="{relative(dest,"cjm3-media.js")}"></script></head>',1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:

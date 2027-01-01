@@ -3,7 +3,7 @@
 import argparse,json,mimetypes,re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote,urljoin,urlsplit
+from urllib.parse import quote,unquote,urljoin,urlsplit
 
 class Page(HTMLParser):
     def __init__(self,path):
@@ -159,10 +159,13 @@ def main():
             if r.get('micro_core_assessment')=='confirmed':
                 require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup, 'Missing assessment')
                 video_id={'v1.22':'sQ7EXibByeA','v1.23':'bfp1xF4BzHo'}[r['version']]
-                expected_src='https://www.youtube-nocookie.com/embed/'+video_id+'?playsinline=1&rel=0'
-                require(len(p.players)==1 and p.players[0].get('src')==expected_src and p.players[0].get('title'), f'Incorrect native YouTube player: {p.path}')
-                require('https://www.youtube.com/watch?v='+video_id in p.links and ('cjm3-'+r['version'].replace('.','')+'-live.jpg') in p.markup, f'Missing CJM3 link or artwork: {p.path}')
-                require(not any(x in p.markup for x in ('data-embed=', 'cjm3-player.js', '-live.mp4')), f'Unexpected extra CJM3 playback step: {p.path}')
+                origin=quote(urlsplit(base)._replace(path='',query='',fragment='').geturl(),safe='')
+                expected_src=f'https://www.youtube-nocookie.com/embed/{video_id}?enablejsapi=1&playsinline=1&rel=0&origin={origin}'
+                require(len(p.players)==1 and p.players[0].get('src')==expected_src and 'hidden' in p.players[0] and 'autoplay' in p.players[0].get('allow',''),f'Incorrect standby player: {p.path}')
+                poster='cjm3-'+r['version'].replace('.','')+'-live.jpg'
+                duration={'v1.22':'1:31','v1.23':'0:46'}[r['version']]
+                require(p.links.count('https://www.youtube.com/watch?v='+video_id)==1 and poster in p.markup and p.markup.count('class="cjm3-cover"')==1 and '>'+duration+'</span>' in p.markup, f'Invalid video cover: {p.path}')
+                require(all(x in p.markup for x in ('cjm3-media.css','cjm3-media.js')) and not any(x in p.markup for x in ('data-embed=', 'cjm3-player.js', '-live.mp4')), f'Invalid player assets: {p.path}')
                 if r['version']=='v1.23':
                     require('cjm3-v123-live.jpg' in p.markup and '0.11.1' in p.markup and 'class="cjm-history"' in p.markup and p.markup.count('class="item"')==27, 'Missing v1.23 poster or version history')
             elif r['category']=='development':

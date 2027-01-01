@@ -7,8 +7,8 @@ from html import escape
 PATH = 's1-song/index.html'
 DATE = '2026-12-28'
 ASSETS = Path(__file__).parent / 'assets' / 's1-song'
-FILMS = {'en':'d5eb590cc33a87a4783769c8ef43647e0a4f96abd13aee0d2ae522f58c3efedf',
-         'zh':'111981e1bfdb5b903f1ea53256d335c8a0421b3b530e7ff912968dd2f698883d'}
+FILMS = {'en':'0f0da7355d4381d19b30ffe43af866f1c309d9995c76412e398a2531ee980f5c',
+         'zh':'5def079ca72c709fcb0a68b9ea0a17ebb08d611233e91099cd8583540fa5fea9'}
 
 def publish(out):
     dest = out / 'media/s1-song'

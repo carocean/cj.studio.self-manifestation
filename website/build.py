@@ -1110,6 +1110,10 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 # A dated snapshot accompanies every R&D update. Keep existing records immutable
 # when reporting a later version; percentages refer only to observation-domain growth.
 NEWS_PROGRESS = {
+    'news-2026-12-28-cjm3-v123': {
+        'version': 'v1.23', 'assessment': 'confirmed', 'roadmap_revision': 3,
+        'tree_done': [], 'public_active': ('Field growth','自显场生长'),
+    },
     'news-2026-12-26-cjm3-v122': {
         'version': 'v1.22', 'assessment': 'confirmed', 'roadmap_revision': 3,
         'tree_done': [], 'public_active': ('Field growth','自显场生长'),
@@ -1155,6 +1159,25 @@ RD_FLASH_CSS = """
 (OUT/'rd-flash-v1.css').write_text(RD_FLASH_CSS, encoding='utf-8')
 (OUT/'rd-flash-v2.css').write_text(RD_FLASH_CSS, encoding='utf-8')
 
+CJM123_CSS = """
+#news-2026-12-28-cjm3-v123 .cjm-guide{border-left:3px solid #25746e;padding-left:1em;margin:24px 0}
+#news-2026-12-28-cjm3-v123 .cjm-guide b{color:#124e4b}
+#news-2026-12-28-cjm3-v123 table{display:table;width:100%;border-collapse:collapse;margin:20px 0 8px;font-variant-numeric:tabular-nums}
+#news-2026-12-28-cjm3-v123 :is(th,td){padding:10px 4px;text-align:center;overflow-wrap:anywhere}
+#news-2026-12-28-cjm3-v123 th{background:#eaf2f1}
+#news-2026-12-28-cjm3-v123 tr:last-child{color:#145e54;font-weight:bold}
+#news-2026-12-28-cjm3-v123 :is(aside,figcaption){display:block;font-size:14px;line-height:1.75;color:#50636a;margin:8px 0}
+#news-2026-12-28-cjm3-v123 .cjm-history h4{font-size:19px;margin:28px 0 0;padding-bottom:10px;color:#205659;border-bottom:2px solid #1d615e}
+#news-2026-12-28-cjm3-v123 .cjm-history .item{display:grid;grid-template-columns:158px 1fr;gap:12px;line-height:1.7;padding:17px 0;border-bottom:1px solid #d9e2e0;font-size:16px}
+#news-2026-12-28-cjm3-v123 .key b{font-size:18px;color:#145957}
+#news-2026-12-28-cjm3-v123 .key span{display:block;color:#516669;font-size:14px}
+#news-2026-12-28-cjm3-v123 summary{padding:14px 0;cursor:pointer;color:#145957;font-weight:600;font-size:15px}
+@media(max-width:600px){
+#news-2026-12-28-cjm3-v123 .cjm-history .item{display:block}
+#news-2026-12-28-cjm3-v123 .key{display:flex;gap:15px;align-items:baseline;margin-bottom:5px}
+#news-2026-12-28-cjm3-v123 table{font-size:14px}
+}
+"""
 NEWS_PROGRESS_CSS = """
 .home.news-detail-page .news-archive{padding:36px 0 76px}
 .home.news-detail-page .research-news{max-width:820px;margin:0 auto 40px}
@@ -1305,6 +1328,9 @@ def publish_topics(zh):
     update_section=extract_section('updates')
     articles=re.findall(r'<article class="research-news" id="news-[^"]+"[^>]*>.*?</article>',update_section,re.S)
     articles.insert(0,s1_song.news(zh,song_url,share_images.song_card(zh)))
+    lang_code='zh' if zh else 'en'
+    v123=(ROOT/'website/news'/f'2026-12-28-cjm3-v123-{lang_code}.html').read_text(encoding='utf-8')
+    articles.insert(0,v123.replace('@MEDIA@',absolute('images/website/cjm3-v123-live')))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1534,6 +1560,16 @@ for film, digest in {
     if checksum.hexdigest() != digest:
         raise ValueError('S1 film integrity check failed: '+film)
 
+# Assemble the approved v1.23 recording without transcoding.
+v123_hash = hashlib.sha256()
+with (OUT/'images/website/cjm3-v123-live.mp4').open('wb') as video:
+    for part in sorted((ROOT/'website/assets/cjm3-v123-live').glob('*.part')):
+        data = part.read_bytes()
+        v123_hash.update(data)
+        video.write(data)
+if v123_hash.hexdigest() != 'c05d394efebb7ff4055eaa8b8cec28b7dc596e264e517fb8467217658a693b31':
+    raise ValueError('CJM3 v1.23 recording integrity check failed')
+
 # Reassemble the public CJM3 recording for native MP4 playback.
 clip_hash = hashlib.sha256()
 with (OUT/'images/website/cjm3-v122-live.mp4').open('wb') as video:
@@ -1553,6 +1589,8 @@ for dest in dict.fromkeys(portal_pages):
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
+    if dest.endswith('news/2026-12-28-cjm3-v123.html'):
+        themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=3"></head>',1)
     if dest in ('index.html', ZH_HOME, s1_song.PATH, 'zh/'+s1_song.PATH):

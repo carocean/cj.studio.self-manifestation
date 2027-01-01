@@ -70,7 +70,7 @@ def main():
                     require(chapter_url+'#'+anchor in links and anchor in resource_page.ids, f'Missing {anchor} on {url}')
                 require(all(f'fg-{i:03}' in resource_page.ids for i in range(1,396)), 'Incomplete resource anchors')
         # The current roadmap and the dated archive use different snapshots.
-        if latest and latest.get('version')=='v1.22' and latest.get('micro_core_assessment')=='confirmed':
+        if latest and latest.get('version') in ('v1.22','v1.23') and latest.get('micro_core_assessment')=='confirmed':
             zh=lang=='zh-CN'
             forms=['计算组式','场具化组式','势引组式','场引组式'] if zh else ['Computation','Field-Concretization','Field-Induction','Field Guidance']
             article=pages[latest['url']].markup
@@ -156,7 +156,9 @@ def main():
         for r in records:
             p=pages[r['url']]
             if r.get('micro_core_assessment')=='confirmed':
-                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and 'cjm3-v122-live.mp4' in p.markup, 'Missing assessment or observatory clip')
+                require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup and ('cjm3-'+r['version'].replace('.','')+'-live.mp4') in p.markup, 'Missing assessment or observatory clip')
+                if r['version']=='v1.23':
+                    require('cjm3-v123-live.jpg' in p.markup and '0.11.1' in p.markup and 'class="cjm-history"' in p.markup and p.markup.count('class="item"')==27, 'Missing v1.23 poster or version history')
             elif r['category']=='development':
                 require(f'value="{r["observation_domain_estimate_percent"]}"' in p.markup,f'Invalid dated R&D status {r["url"]}')
             else:

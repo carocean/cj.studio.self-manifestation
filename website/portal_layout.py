@@ -59,7 +59,11 @@ def news_card(row, zh, progress, absolute, featured=False):
     date,preview,article,url,category,headline=row
     article_id=re.search(r'\bid="([^"]+)"',article).group(1)
     visual=''
-    if article_id=='news-2026-12-26-cjm3-v122':
+    if article_id=='news-2026-12-28-cjm3-v123':
+        figure=absolute('images/website/cjm3-v123-live.jpg')
+        label=tr(zh,'CJM3 model v1.23 · Observatory 0.11.1 · 46 s','CJM3 模型 v1.23 · 观测台 0.11.1 · 46 秒')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{figure}" alt="{label}" width="910" height="512" loading="lazy"><figcaption>{label}</figcaption></figure>'
+    elif article_id=='news-2026-12-26-cjm3-v122':
         figure=absolute('images/website/cjm3-v122-live.jpg')
         label=tr(zh,'CJM3 v1.22 · Live recording · 1 min 31 s','CJM3 v1.22 · 运行实拍 · 1 分 31 秒')
         visual=f'<figure class="news-visual news-editorial-visual"><img src="{figure}" alt="{label}" width="910" height="512" loading="lazy"><figcaption>{label}</figcaption></figure>'

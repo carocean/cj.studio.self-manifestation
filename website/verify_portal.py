@@ -103,7 +103,7 @@ def main():
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
-            require('portal-v19.css?v=19.4' in p.markup and 'portal-v19.js?v=19.2' in p.markup,f'Portal assets not included {u}')
+            require('portal-v19.css?v=19.5' in p.markup and 'portal-v19.js?v=19.3' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
             for group in ('portal-navlinks','portal-menu-panel'):
                 block=re.search(r'<div class="'+group+r'">(.*?)</div>',p.markup,re.S)
@@ -200,14 +200,14 @@ def main():
         browser=pw.chromium.launch(**opt)
         for lang,prefix in [('en',''),('zh-CN','zh/')]:
             home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
-            for width,height in [(1440,900),(1280,800),(1231,900),(1230,900),(1024,768),(932,430),(834,1194),(768,1024),(761,1024),(760,1024),(667,375),(600,390),(599,375),(430,932),(390,844),(320,568)]:
+            for width,height in [(1440,900),(1280,800),(1231,900),(1230,900),(1024,768),(1020,768),(954,587),(932,430),(834,1194),(768,1024),(761,1024),(760,1024),(760,390),(667,375),(600,900),(600,390),(599,375),(430,932),(390,844),(320,568)]:
                 page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
                 page.route('**/*',handle)
                 for url,kind in [(home,'home'),*[(base+prefix+x,'section') for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[(r['url'],'detail' if r['category']=='development' else 'article') for r in status[lang]['records']]]:
                     page.goto(url,wait_until='load')
                     require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {lang} {width} {kind}')
                     require(page.locator('.portal-menu summary').count()==1,f'Menu missing {url}')
-                    direct=width>=1021
+                    direct=width>=761 or (width>=600 and width>height)
                     nav=page.locator('.portal-navlinks')
                     menu=page.locator('.portal-menu')
                     require(nav.is_visible()==direct and menu.is_visible()!=direct,f'Wrong navigation mode: {lang} {width}x{height} {url}')

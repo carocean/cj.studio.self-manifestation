@@ -125,7 +125,7 @@
 .home.portal-v19 .resource-links .updates-grid article h3{font-size:20px}
 .home.portal-v19 .site-footer .wrap{padding-block:4px}
 
-@media(max-width:1020px){
+@media(max-width:760px) and (orientation:portrait), (max-width:599px){
  .home.portal-v19 .portal-navlinks{display:none}
  .home.portal-v19 .portal-menu{display:block}
  .home.portal-v19 .portal-menu-panel{inset-inline:auto 0;width:min(510px,100%);max-height:calc(100dvh - 60px);overflow:auto}
@@ -314,7 +314,7 @@
 /* Keep the full bilingual navigation visible on expanded/landscape devices.
    At intermediate widths the brand and controls occupy the first row, with
    navigation on a second, wrapping row instead of collapsing into a menu. */
-@media(min-width:1021px) and (max-width:1230px){
+@media(min-width:761px) and (max-width:1230px), (min-width:600px) and (max-width:760px) and (orientation:landscape){
  .home.portal-v19 .site-header nav{flex-wrap:wrap;gap:0 12px;min-height:0;padding-block:6px 0}
  .home.portal-v19 .site-header nav .wordmark{order:1;min-height:44px}
  .home.portal-v19 .wordmark small{display:block}
@@ -337,7 +337,7 @@
 @media(max-width:480px){.home.news-detail-page .research-news .micro-core-brand{gap:12px}.home.news-detail-page .micro-core-brand img{width:64px;height:64px;flex-basis:64px}.home.news-detail-page .micro-core-brand strong{font-size:21px}.home.news-detail-page .micro-core-brand span,.home.news-detail-page .micro-core-brand a{font-size:14px}}
 
 /* Keep controls clear of the wordmark on narrow screens. */
-@media(max-width:1020px){
+@media(max-width:760px) and (orientation:portrait), (max-width:599px){
  .home.portal-v19 .portal-menu .portal-menu-panel a.header-link:last-child{justify-content:flex-end;color:#718080;font-size:13px;gap:5px;padding-inline-end:0}
  .home.portal-v19 .portal-menu-panel a.header-link:last-child svg{width:15px;height:15px}
  .home.portal-v19 .site-header nav{padding-block:0;min-height:60px;flex-wrap:nowrap;gap:6px}
@@ -364,4 +364,9 @@
  .home.portal-v19 .portal-menu summary{width:34px}
  .home.portal-v19 .portal-menu-panel{padding-inline:12px;column-gap:10px}
  .home.portal-v19 .portal-menu-panel:lang(en) .header-link{font-size:13px}
+}
+
+@media(min-width:761px) and (max-width:1020px), (min-width:600px) and (max-width:760px) and (orientation:landscape){
+ .home.portal-v19:lang(en) .portal-navlinks{flex-wrap:nowrap;column-gap:clamp(5px,calc(3vw - 13px),12px)}
+ .home.portal-v19:lang(en) .portal-navlinks .header-link{white-space:normal;text-align:center;justify-content:center;line-height:1.15}
 }

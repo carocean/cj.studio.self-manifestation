@@ -34,7 +34,7 @@ function setFrame(n){
  const len=scene().length;idx=(n+len)%len;
  let [label,desc]=scene()[idx];$('screen').src=pics[+en][idx];$('screen').alt=label;$('frameTitle').textContent=label;$('frameText').textContent=desc;$('zoom').setAttribute('aria-label',t('放大查看','Enlarge')+' '+label);
  document.querySelectorAll('[data-n]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.n===idx));$('big').src=$('screen').src;$('big').alt=label;$('caption').textContent=label+'   ·   '+(idx+1)+' / '+len}
-const wideMenu=matchMedia('(min-width:1021px)');
+const wideMenu=matchMedia('(min-width:761px), (min-width:600px) and (orientation:landscape)');
 wideMenu.addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
 function toggleMenu(open){$('menu').innerHTML=open?icon('close'):icon('menu');$('links').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open)}
 function render(){

@@ -1497,6 +1497,11 @@ def publish_topics(zh):
     for category,(category_path,_,_) in categories.items():
         newest=next((row[0] for row in records if row[4]==category),SEO_TOPIC_REVISION)
         SEO_LASTMOD[prefix+category_path]=max(newest,SEO_TOPIC_REVISION)
+    # The English film and its entries changed after the original premiere.
+    if not zh:
+        for film_page in (s1_song.PATH, home_dest, 'news.html', 'news-general.html',
+                          f'news/{s1_song.DATE}-s1-song.html'):
+            SEO_LASTMOD[film_page] = max(SEO_LASTMOD.get(film_page, ''), '2027-01-01')
     SEO_LASTMOD[prefix+'research-engineering.html']=max(DISCOVERY_REVISION,'2026-12-27')
     # The banner and news cards derive from the same dated public news records.
     flash=portal_layout.announcements(records,zh)

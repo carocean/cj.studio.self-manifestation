@@ -7,7 +7,7 @@ on:
 permissions: {}
 jobs:
   interaction:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - name: Check WebKit touch layout and event handling with a simulated player
@@ -59,6 +59,9 @@ jobs:
               browser.close()
           PY
   playback:
+    # YouTube can require visitor sign-in from hosted runners. Keep real playback
+    # available as a separate explicit test, independent of the simulated UI check.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:

@@ -38,15 +38,39 @@ def require(ok,msg):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('out',type=Path);parser.add_argument('--base',default='https://carocean.github.io')
-    parser.add_argument('--baseline',type=Path);parser.add_argument('--browser',action='store_true');parser.add_argument('--chromium')
+    parser.add_argument('--baseline',type=Path);parser.add_argument('--chromium')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--browser',action='store_true',help='Portal checks plus offline isolation player tests')
+    mode.add_argument('--isolation-only',action='store_true',help='Only offline player tests against generated files in OUT')
+    mode.add_argument('--isolation-live',action='store_true',help='Only live playback at --base (OUT unused, network required)')
     parser.add_argument('--screenshots',type=Path,default=Path('portal-screenshots'))
     args=parser.parse_args();root=args.out.resolve();base=args.base.rstrip('/')+'/'
-    status_path=root/'research-status.json'
-    status=json.loads(status_path.read_text())['languages'] if status_path.exists() else json.loads((root/'research-status-preview.json').read_text())
     def local(url):
         require(url.startswith(base),f'Not an internal generated path: {url}')
         rel=unquote(urlsplit(url).path[len(urlsplit(base).path):])
         return root/(rel+'index.html' if not rel or rel.endswith('/') else rel)
+    def handle(route):
+        url=route.request.url
+        if not url.startswith(base):return route.abort()
+        p=local(url).resolve()
+        if p.is_relative_to(root) and p.is_file():
+            return route.fulfill(path=str(p),content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
+        return route.abort()
+    def launch(pw):
+        opt={'args':['--no-sandbox']}
+        if args.chromium:opt['executable_path']=args.chromium
+        return pw.chromium.launch(**opt)
+
+    if args.isolation_only or args.isolation_live:
+        from playwright.sync_api import sync_playwright
+        from verify_isolation import verify
+        with sync_playwright() as pw:
+            with launch(pw) as browser:
+                verify(browser,base,None if args.isolation_live else handle)
+        return
+
+    status_path=root/'research-status.json'
+    status=json.loads(status_path.read_text())['languages'] if status_path.exists() else json.loads((root/'research-status-preview.json').read_text())
     checked=[]
     for lang,prefix in [('en',''),('zh-CN','zh/')]:
         home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
@@ -195,18 +219,11 @@ def main():
     if not args.browser:return
     from playwright.sync_api import sync_playwright
     args.screenshots.mkdir(exist_ok=True,parents=True)
-    def handle(route):
-        url=route.request.url
-        if not url.startswith(base):return route.abort()
-        p=local(url)
-        if p.is_relative_to(root) and p.is_file():
-            return route.fulfill(path=str(p),content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
-        return route.abort()
     results=[]
     with sync_playwright() as pw:
-        opt={'args':['--no-sandbox']}
-        if args.chromium:opt['executable_path']=args.chromium
-        browser=pw.chromium.launch(**opt)
+        browser=launch(pw)
+        from verify_isolation import verify
+        verify(browser,base,handle)
         for lang,prefix in [('en',''),('zh-CN','zh/')]:
             home=base+('zh/home.html' if prefix and base!='https://carocean.github.io/' else prefix)
             for width,height in [(1440,900),(1280,800),(1231,900),(1230,900),(1024,768),(1020,768),(954,587),(932,430),(834,1194),(768,1024),(761,1024),(760,1024),(760,390),(667,375),(600,900),(600,390),(599,375),(430,932),(390,844),(320,568)]:

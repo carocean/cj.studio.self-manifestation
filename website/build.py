@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, urlunsplit, quote, unquote, urljoin
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 import discovery
 import portal_layout
+import isolation
 import s1_song
 import guidance_reproduction
 from share_images import ShareImages
@@ -1389,6 +1390,8 @@ def publish_topics(zh):
             category_path,category_title,_=category
             breadcrumb+=f' · <a href="{absolute(prefix+category_path)}">{esc(category_title)}</a>'
         breadcrumb+='</div></div>'
+        if path==isolation.PATH:
+            breadcrumb=''
         schema={'@context':'https://schema.org','@type':'NewsArticle' if article_date else 'WebPage','name':title,'description':description,'url':canonical,'inLanguage':lang,'author':{'@type':'Person','name':'Xiangbin Zhao','alternateName':'赵向彬'},'isPartOf':{'@type':'WebSite','@id':BASE+'/#website'}}
         if article_date:
             schema.update({'headline':title,'datePublished':article_date,'mainEntityOfPage':canonical,'dateModified':max(article_date,'2026-12-20'),'image':[absolute('images/website/observer-field-share.jpg')]})
@@ -1442,6 +1445,7 @@ def publish_topics(zh):
     }
     def categories_nav(active=None):
         entries=[('all','news.html',T('All updates','全部动态'))]+[(key,data[0],data[1]) for key,data in categories.items()]
+        entries.append(('isolation',isolation.PATH,T('Isolation Tests','隔离测试')))
         items=[]
         for key,path,name in entries:
             current=' aria-current="page"' if key==active else ''
@@ -1528,6 +1532,12 @@ def publish_topics(zh):
     def archive_body(rows,active):
         return '<section class="news-archive news-list"><div class="wrap">'+categories_nav(active)+portal_layout.news_cards(rows,zh,NEWS_PROGRESS,absolute)+'</div></section>'
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+archive_body(records,'all'))
+    write_topic(isolation.PATH,T('CJM3 v1.24 Isolation Test','CJM3 v1.24 隔离测试'),
+                T('Watch the 28 tests in eight chapters, explore the methods and read the CJM3 v1.24 isolation test report.',
+                  '点亮工程 CJM3 v1.24 隔离测试，按八章 28 项观看完整实录，查阅测试方法和英文测试报告。'),
+                isolation.render(zh,categories_nav('isolation'),absolute),layout='isolation-page')
+    for item in (isolation.PATH,'news.html','news-general.html','news-development.html'):
+        SEO_LASTMOD[prefix+item]=max(isolation.DATE,SEO_LASTMOD.get(prefix+item,''))
     for category,(path,title,description) in categories.items():
         selected=[row for row in records if row[4]==category]
         write_topic(path,title,description,intro(title,description)+archive_body(selected,category))
@@ -1566,10 +1576,39 @@ def copy_portal_art(out):
         shutil.copyfile(Path(__file__).resolve().parent/'assets'/name,target/name)
 
 # Explicit public asset list. No app bundles, runtime records, models or code archives.
+test_assets=OUT/isolation.FOLDER
+test_assets.mkdir(parents=True,exist_ok=True)
+for name in ('cover.jpg','report.html','report.pdf','test.css','test.js'):
+    shutil.copyfile(ROOT/'website'/isolation.FOLDER/name,test_assets/name)
 gallery_target=OUT/'downloads/cjm3-021'
 gallery_target.mkdir(parents=True,exist_ok=True)
 for name in ['center.css','center.js','icon-cjm3.png']+[f'{lang}-{i:02d}.jpg' for lang in ('zh','en') for i in range(1,11)]:
     shutil.copyfile(ROOT/'website/downloads'/name,gallery_target/name)
+# Keep the report's 43 printable sheets separate from the site's navigation.
+report_path=isolation.FOLDER+'/report.html'
+report_file=OUT/report_path
+report=report_file.read_text(encoding='utf-8')
+report=report.replace('<footer>','<div class="sheet-end">').replace('</footer>','</div>').replace('footer','.sheet-end')
+report_title='CJM3 v1.24 Isolation Test Report'
+report_desc='English research record for all 28 CJM3 v1.24 tests, including methods, controls, observations and limitations.'
+report_url=absolute(report_path)
+report_meta=(f'<meta name="robots" content="index,follow"><meta name="description" content="{report_desc}">'
+             f'<link rel="canonical" href="{report_url}"><meta property="og:title" content="{report_title}">'
+             f'<meta property="og:description" content="{report_desc}"><meta property="og:url" content="{report_url}">'
+             f'<meta property="og:type" content="website">{share_metadata(False,report_title,report_desc)}'
+             f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script>'
+             '<style>.report-bar,.report-credit{display:flex;gap:14px;align-items:center;justify-content:space-between;'
+             'margin:auto;max-width:840px;padding:14px;font-size:14px;flex-wrap:wrap}'
+             '@media print{.report-bar,.report-credit{display:none}article:last-of-type{break-after:auto}}</style>')
+bar=(f'<nav class="report-bar"><a href="{absolute(isolation.PATH)}">← Isolation Tests</a>'
+     f'<a href="{absolute("zh/"+isolation.PATH)}">中文目录</a>'
+     f'<a href="{absolute(isolation.FOLDER+"/report.pdf")}" download="CJM3-v1.24-Isolation-Test-EN.pdf">Download PDF</a>{share_button(False)}</nav>')
+credit='<footer class="report-credit">© Xiangbin Zhao · CJ · 赵向彬 · <a href="https://philpeople.org/profiles/xiangbin-zhao">PhilPeople</a></footer>'
+report=report.replace('</head>',report_meta+'</head>').replace('<body>','<body>'+bar).replace('</body>',credit+'</body>')
+report_file.write_text(report,encoding='utf-8')
+pages.append(report_path)
+SEO_LASTMOD[report_path]=isolation.DATE
+
 # Public Mac distribution. Only this audited archive and its checksum are published.
 def publish_observatory():
     import hashlib, zipfile
@@ -1620,6 +1659,9 @@ for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
     markup=p.read_text(encoding='utf-8')
     themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.5',relative(dest,'portal-v19.js')+'?v=19.3')
+    if dest in (isolation.PATH,'zh/'+isolation.PATH):
+        directory=absolute(isolation.FOLDER)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{directory}/test.css"><script defer src="{directory}/test.js"></script></head>',1)
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)

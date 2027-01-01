@@ -1,0 +1,124 @@
+#isolation{--dim:#5c706f;--acc:#225f5c;--rule:#d8dcd5;--text:#172d2e;color:var(--text);padding:42px 0 64px;line-height:1.48}
+#isolation h1,#isolation h2,#isolation h3,#isolation p,#isolation dl,#isolation dd{margin:0;font-family:inherit}
+#isolation .mast{display:flex;gap:60px;align-items:center;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+#isolation h1{font-size:40px;letter-spacing:-.045em;line-height:1.2;padding-bottom:21px}
+#isolation .news-category-nav{margin:0;align-self:stretch;gap:34px}
+#isolation .news-category-nav a{display:flex;align-items:center;font-size:16px;padding:5px 0 18px}
+#isolation .news-category-nav a[aria-current]{color:var(--acc);border-bottom-width:3px;border-color:var(--acc)}
+#isolation .film{display:grid;grid-template-columns:56% minmax(0,1fr);grid-template-rows:auto auto;column-gap:4%;align-items:center}
+.poster{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;aspect-ratio:16/9;align-self:center;width:100%;grid-area:1/1/3/2;background:#061526;color:white}
+#isolation .poster img{width:100%;max-width:none;position:absolute;inset:0;height:auto;display:block}
+.scrim{position:absolute;inset:0;background:linear-gradient(transparent 55%,#04182829 72%,#041729 96%)}
+.control,.eyebrow,.spec,.reportmeta,.read,.read a,.cue,.ends,.labelbar,.labelbar button,.archive div{display:flex;align-items:center}
+.control{position:absolute;bottom:6.4%;inset-inline:4.3%;gap:12px;font-size:16px;font-weight:bold}
+.control i{display:grid;place-items:center;width:46px;height:46px;background:#fffffff0;color:#102a31;border-radius:50%}
+.control i svg{width:23px;height:23px}
+.control time,.cue time,.ends time,.part summary time{margin-left:auto;font-variant-numeric:tabular-nums;font-family:Arial,sans-serif}
+.control time{letter-spacing:.035em;font-size:15px;font-weight:500}
+.summary{align-self:end}
+.eyebrow,.spec{font-size:14px;gap:12px;color:var(--dim)}
+.eyebrow{color:var(--acc);font-weight:bold;letter-spacing:.025em}
+.eyebrow em,.spec em{background:currentColor;width:3px;height:3px;border-radius:50%;opacity:.72}
+#isolation .summary h2{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.038em;line-height:1.22;margin:11px 0 13px}
+.extra{align-self:start}
+#isolation .extra p{color:#425759;font-size:16px;line-height:1.83;margin:19px 0 22px;text-wrap:pretty}
+.report{border-top:1px solid var(--rule);padding-top:19px}
+.reportmeta{gap:8px;font-size:16px}
+.reportmeta svg{color:var(--acc)}
+.reportmeta span{font-size:13px;margin-left:5px;color:var(--dim)}
+.read{gap:13px;margin-top:15px}
+.read a{justify-content:center;font-size:14px;gap:9px;color:#fff;border-radius:24px;background:var(--acc);height:43px;padding:0 23px;font-weight:600}
+.read a:first-child svg{width:15px}
+.read a+a{background:none;border:1px solid #a8bbb5;color:var(--acc)}
+.below{display:grid;grid-template-columns:60% minmax(0,1fr);gap:6%;margin-top:43px;border-top:1px solid var(--rule);padding-top:31px}
+#isolation .below h2{font-size:24px;letter-spacing:-.025em;line-height:1.35}
+#isolation aside{padding-left:11%;border-left:1px solid var(--rule)}
+.labelbar{justify-content:space-between;margin-bottom:17px}
+.labelbar button{font-size:14px;gap:6px;color:var(--acc)}
+.ends,.part{border-bottom:1px solid var(--rule)}
+.ends{font-size:15px;gap:15px;height:48px;color:var(--acc);padding-inline:15px 50px;font-weight:bold}
+.ends svg{width:16px}
+.part summary{display:flex;align-items:center;list-style:none;padding:0 14px;min-height:59px;gap:16px;line-height:1.4}
+.part summary b{font:600 15px Arial;color:var(--acc)}
+.part summary strong{font-size:16px;letter-spacing:-.01em}
+.part summary span{font-size:13px;color:var(--dim);white-space:nowrap}
+#isolation .part summary time,.ends time,.cue time{color:var(--dim);font-size:14px;font-weight:400}
+.part summary svg{color:var(--dim);flex:none}
+.part[open] summary{background:#e2ece7;border-radius:8px;color:#174e4b}
+.part[open] summary svg{transform:rotate(180deg)}
+.nested{padding:6px 0 8px 47px}
+.cue{height:44px;gap:16px;font-size:15px;color:#3f5655;padding-right:15px}
+.cue small{color:#6a807c;font:13px Arial}
+.cue svg{color:var(--acc);width:16px}
+#isolation dl{font-size:15px;margin-top:18px}
+dl div,.archive div{display:flex;justify-content:space-between;gap:13px;padding:12px 0;border-bottom:1px solid var(--rule)}
+dt,.archive span{color:var(--dim)}
+#isolation dd{text-align:right;max-width:66%}
+#isolation aside p{color:var(--dim);font-size:15px;line-height:1.8;margin-top:20px}
+#isolation .archive h3{font-size:20px;margin-top:30px}
+.archive div{font-size:14px}
+@media(max-width:1030px){#isolation .film{grid-template-columns:50% minmax(0,1fr)}.poster{align-self:center;width:100%}.below{grid-template-columns:56% minmax(0,1fr);gap:4%}#isolation aside{padding-left:7%}}
+@media(max-width:760px){
+#isolation{padding:24px 0 40px}
+#isolation .mast{display:block;margin-bottom:22px}
+#isolation h1{font-size:30px;padding-bottom:10px}
+#isolation .news-category-nav{gap:0;justify-content:space-between;flex-wrap:nowrap}
+#isolation .news-category-nav a{font-size:14px;padding:9px 0 11px}
+#isolation:lang(en) .news-category-nav a{font-size:12.8px;letter-spacing:-.03em}
+#isolation .film{display:flex;flex-direction:column;align-items:stretch}
+.summary{order:-1;align-self:stretch}
+.eyebrow,.spec{font-size:13px;gap:10px}
+#isolation .summary h2{font-size:26px;margin:8px 0 9px}
+.poster{margin-top:17px;border-radius:12px}
+.control{font-size:13px;gap:9px}
+.control i{width:34px;height:34px}
+.control i svg{width:17px;height:17px}
+.control time{font-size:13px}
+#isolation .extra p{font-size:15px;line-height:1.74;margin:15px 0 18px}
+.report{padding-top:16px}
+.read{margin-top:12px;gap:10px}
+.read a{flex:1;padding:0 6px;gap:7px;height:42px;font-size:14px}
+.below{display:block;margin-top:26px;padding-top:23px}
+#isolation .below h2{font-size:21px}
+.labelbar{margin-bottom:9px}
+.labelbar button{font-size:13px}
+.part summary{min-height:54px;padding:11px 7px;gap:9px}
+.part summary strong{font-size:15px}
+.part summary b{font-size:14px}
+.part summary span{font-size:12px}
+.part summary svg{width:16px}
+.ends{padding-inline:7px 32px;gap:9px;font-size:14px}
+.nested{padding-left:31px}
+.cue{font-size:14px;gap:10px;padding-right:7px;height:auto;min-height:44px}
+#isolation .part summary time,.ends time,.cue time{font-size:13px}
+#isolation aside{padding:0;border:0;margin-top:32px}
+#isolation dl{margin-top:10px;font-size:14px}
+#isolation aside p{font-size:14px}
+}
+@media(max-width:380px){#isolation:lang(en) .news-category-nav a{font-size:11.2px}.spec{font-size:12px;gap:7px}.part summary{gap:6px}.part summary span{display:none}}
+#isolation{font-family:Arial,"PingFang SC","Noto Sans CJK SC",sans-serif}
+#isolation [hidden]{display:none!important}
+#isolation .poster iframe,#isolation .launch{display:block;position:absolute;inset:0;width:100%;height:100%;color:white;border:0}
+#isolation .control{z-index:1}
+#isolation .labelbar button{font-family:inherit;border:none;background:transparent;padding:8px 0;cursor:pointer}
+#isolation .labelbar button[aria-expanded=true] svg{transform:rotate(180deg)}
+#isolation a{text-decoration:none}
+#isolation .read a:first-child{color:white}
+#isolation .read a+a{color:var(--acc)}
+#isolation .part summary{cursor:pointer}
+#isolation .part summary::-webkit-details-marker{display:none}
+#isolation .part summary strong{min-width:0}
+#isolation .part summary time,#isolation .cue svg,#isolation .cue small{flex:none}
+#isolation .ends,#isolation .cue:hover,#isolation .cue[aria-current=true],#isolation .archive a{color:var(--acc)}
+#isolation .cue[aria-current=true],#isolation .ends[aria-current=true]{font-weight:bold;background:#e2ece7}
+#isolation .cue:hover span,#isolation .ends:hover span,#isolation button:hover{text-decoration:underline}
+#isolation .launch:hover i{background:#fff;transform:scale(1.06)}
+#isolation #watch-external{font-size:14px;margin-top:10px;display:inline-block;color:var(--acc)}
+#isolation :focus-visible{outline:2px solid #ac7632;outline-offset:-2px}
+#isolation .reportmeta{flex-wrap:wrap}
+#isolation .spec{flex-wrap:wrap;row-gap:4px}
+#isolation .read a{white-space:nowrap}
+#isolation aside{min-width:0}
+@media(max-width:1100px){#isolation .read a{padding-inline:12px}}
+@media(max-width:760px){#isolation .read a{padding-inline:4px}#isolation .part summary span:lang(en){display:none}}
+@media(max-width:358px){#isolation .read a{font-size:12px;gap:4px}#isolation:lang(en) .news-category-nav{flex-wrap:wrap;gap:4px 12px}}

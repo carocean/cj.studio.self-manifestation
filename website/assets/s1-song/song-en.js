@@ -13,7 +13,7 @@
     if (play) video.play().catch(() => video.focus({preventScroll:true}));
   }
   const requested = Number(new URLSearchParams(location.search).get('t'));
-  if (requested > 0 && requested < 419.416 && !/\/zh\/s1-song\//.test(document.referrer)) move(requested, false);
+  if (requested > 0 && requested < 346 && !/\/zh\/s1-song\//.test(document.referrer)) move(requested, false);
   reader.addEventListener('click', e => {
     const line = e.target.closest('[data-start]');
     if (!line) return;

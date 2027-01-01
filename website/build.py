@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, urlunsplit, quote, unquote, urljoin
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 import discovery
 import portal_layout
+import s1_song
 import guidance_reproduction
 from share_images import ShareImages
 
@@ -50,6 +51,7 @@ def target(p):
     if p == 'zh/README.md': return ZH_TOC
     return p[:-3] + '.html' if not p.endswith('README.md') else p[:-9] + 'index.html'
 def absolute(p):
+    if p in (s1_song.PATH, 'zh/'+s1_song.PATH): return BASE+'/'+p.removesuffix('index.html')
     if p == 'index.html': return BASE+'/'
     if ROOT_SITE and p == ZH_HOME: return BASE+'/zh/'
     return BASE + '/' + path_url(p)
@@ -1296,8 +1298,13 @@ def publish_topics(zh):
         match=re.search(pattern,page,re.S)
         if not match: raise ValueError('Missing section: '+key)
         return match.group(0)
+    song_url=absolute(prefix+s1_song.PATH)
+    media=absolute('media/s1-song/')
+    marker='</figcaption></figure><div class="hero-description">'
+    page=portal_layout.replace_once(page,marker,'</figcaption>'+s1_song.home_link(zh,song_url)+'</figure><div class="hero-description">')
     update_section=extract_section('updates')
     articles=re.findall(r'<article class="research-news" id="news-[^"]+"[^>]*>.*?</article>',update_section,re.S)
+    articles.insert(0,s1_song.news(zh,song_url,media+'cover.jpg'))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1355,6 +1362,8 @@ def publish_topics(zh):
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
+    write_topic(s1_song.PATH,*s1_song.film(zh,media,absolute(other_prefix+s1_song.PATH)),layout='song-page')
+    SEO_LASTMOD[prefix+s1_song.PATH]=s1_song.DATE
     def intro(title,description):
         return f'<section class="topic-intro"><div class="wrap"><h1 class="topic-title">{esc(title)}</h1><p>{esc(description)}</p></div></section>'
     theory=extract_section('theory')
@@ -1498,6 +1507,7 @@ def copy_portal_art(out):
         shutil.copyfile(Path(__file__).resolve().parent/'assets'/name,target/name)
 
 copy_portal_art(OUT)
+s1_song.publish(OUT)
 # Publish only the approved S1 artwork and films. The HD masters are
 # stored in numbered parts, joined here so Pages can serve native MP4 ranges.
 import hashlib
@@ -1544,6 +1554,8 @@ for dest in dict.fromkeys(portal_pages):
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
     if 'class="news-progress"' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"lighting-tree-v1.css")}?v=3"></head>',1)
+    if dest in ('index.html', ZH_HOME, s1_song.PATH, 'zh/'+s1_song.PATH):
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{absolute("media/s1-song/song.css")}"></head>',1)
     if themed!=markup:
         p.write_text(themed,encoding='utf-8')
 discovery.export(OUT,absolute,CATALOG,TERMS,PUBLIC_NEWS,DOI,sources,target,SOURCE_CONTEXT)

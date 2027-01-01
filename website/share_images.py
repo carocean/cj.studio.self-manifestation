@@ -15,6 +15,10 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from PIL import Image, ImageOps
 
+# The two localized social layouts contain this exact film poster. A new
+# poster should fall back to the normal page image until its cards are ready.
+SONG_POSTER_SHA256 = '97f19301aeff885229f95424d3ca15fb3d85ff4fbfa84611dc79ca0274e18a2f'
+
 
 class MainImages(HTMLParser):
     def __init__(self, markup):
@@ -109,6 +113,13 @@ class ShareImages:
     def select(self, canonical, markup, zh):
         default_alt = 'S1 · 自显体概念形象' if zh else 'S1 · Self-manifesting being, conceptual illustration'
         for path, alt in candidate_images(self.out, self.base, canonical, markup):
+            if (path == self.out / 'media/s1-song/cover.jpg'
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == SONG_POSTER_SHA256):
+                lang = 'zh' if zh else 'en'
+                card = Path(__file__).parent / 'assets/share' / f's1-song-{lang}.jpg'
+                if card not in self.cache:
+                    self.cache[card] = self._write(card.read_bytes(), 'page')
+                return (*self.cache[card], alt or default_alt)
             cover = self._cover(path)
             if cover:
                 return (*cover, alt or ('本页正文配图' if zh else 'Illustration from this page'))

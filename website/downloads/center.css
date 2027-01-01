@@ -73,8 +73,8 @@ dialog{padding:0;border:0;width:min(490px,93vw);max-height:90vh;border-radius:26
  .nav .links.open a{font-size:15px;min-height:44px;letter-spacing:-.01em;color:#263638;line-height:1.24;white-space:normal}
  .nav .links.open:lang(en) a{font-size:14px;letter-spacing:-.02em}
  .nav .links.open a:nth-child(-n+6){border-bottom:1px solid #e6eaea}
- .nav .links.open #current{grid-column:1/-1;justify-content:center;gap:7px;border-top:1px solid #e6eaea;min-height:46px}
- .nav .links.open #current svg{display:block}
+ .nav .links.open #current{grid-column:1/-1;justify-content:flex-end;color:#718080;font-size:13px;gap:5px;padding-inline-end:0;border-top:1px solid #e6eaea;min-height:46px}
+ .nav .links.open #current svg{display:block;width:15px;height:15px}
 }
 @media(max-width:389px){
  .nav .links.open{padding-inline:15px;column-gap:16px}

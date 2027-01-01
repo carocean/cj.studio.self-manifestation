@@ -1406,7 +1406,7 @@ def publish_topics(zh):
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         if path=='downloads.html':
             # The downloads gallery uses a standalone stylesheet and the site share control.
-            document=document[:document.index('<link rel="stylesheet"')]+f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><link rel="stylesheet" href="{BASE}/downloads/cjm3-021/center.css?v=212"><script defer src="{BASE}/share-v1.js?v=2"></script><script defer src="{BASE}/downloads/cjm3-021/center.js?v=212"></script><script type="application/ld+json">{schema_text}</script></head><body>{body}{footer}</body></html>'
+            document=document[:document.index('<link rel="stylesheet"')]+f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><link rel="stylesheet" href="{BASE}/downloads/cjm3-021/center.css?v=213"><script defer src="{BASE}/share-v1.js?v=2"></script><script defer src="{BASE}/downloads/cjm3-021/center.js?v=212"></script><script type="application/ld+json">{schema_text}</script></head><body>{body}{footer}</body></html>'
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     gallery=(ROOT/'website/downloads'/('zh.html' if zh else 'en.html')).read_text(encoding='utf-8')
@@ -1614,7 +1614,7 @@ for asset_name in ('cjm3-media.css','cjm3-media.js','portal-v19.css','portal-v19
 for dest in dict.fromkeys(portal_pages):
     p=OUT/dest
     markup=p.read_text(encoding='utf-8')
-    themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.3',relative(dest,'portal-v19.js')+'?v=19.2')
+    themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.4',relative(dest,'portal-v19.js')+'?v=19.2')
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)

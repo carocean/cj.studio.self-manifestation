@@ -103,7 +103,7 @@ def main():
         for u,p in pages.items():
             require(p.canonical==[u],f'Canonical mismatch {u}')
             require(len(set(p.ids))==len(p.ids),f'Duplicate IDs {u}')
-            require('portal-v19.css?v=19.3' in p.markup and 'portal-v19.js?v=19.2' in p.markup,f'Portal assets not included {u}')
+            require('portal-v19.css?v=19.4' in p.markup and 'portal-v19.js?v=19.2' in p.markup,f'Portal assets not included {u}')
             require(p.markup.count('class="portal-menu"')==1,f'Missing or duplicate responsive navigation {u}')
             for group in ('portal-navlinks','portal-menu-panel'):
                 block=re.search(r'<div class="'+group+r'">(.*?)</div>',p.markup,re.S)
@@ -223,6 +223,14 @@ def main():
                         require(all(rows[i][0]==rows[i+1][0] and rows[i][1]<rows[i+1][1] for i in range(0,8,2)),f'Two-column menu: {url}')
                         require(rows[-1][2]>=2*rows[0][2] and rows[-1][0]>rows[-2][0] and min(r[3] for r in rows)>=44,f'Downloads row or tap targets: {url}')
                         require(menu.locator('a').last.evaluate("e=>parseFloat(getComputedStyle(e).borderTopWidth)>0"),f'Missing Downloads divider: {url}')
+                        style=menu.locator('a').last.evaluate("""e => {
+                            const s=getComputedStyle(e), icon=e.querySelector('svg').getBoundingClientRect();
+                            const label=document.createRange();
+                            label.selectNodeContents(e.lastChild);
+                            return [s.color,s.fontSize,icon.width,icon.height,
+                                    Math.abs(label.getBoundingClientRect().right-e.getBoundingClientRect().right)<=1];
+                        }""")
+                        require(style==['rgb(113, 128, 128)','13px',15,15,True],f'Mobile Downloads appearance: {url} {style}')
                         page.keyboard.press('Escape')
                         require(menu.get_attribute('open') is None,'Mobile escape did not close')
                     if kind=='home':

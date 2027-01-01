@@ -338,6 +338,8 @@
 
 /* Keep controls clear of the wordmark on narrow screens. */
 @media(max-width:1020px){
+ .home.portal-v19 .portal-menu .portal-menu-panel a.header-link:last-child{justify-content:flex-end;color:#718080;font-size:13px;gap:5px;padding-inline-end:0}
+ .home.portal-v19 .portal-menu-panel a.header-link:last-child svg{width:15px;height:15px}
  .home.portal-v19 .site-header nav{padding-block:0;min-height:60px;flex-wrap:nowrap;gap:6px}
  .home.portal-v19 .portal-controls{gap:2px}
  .home.portal-v19 .site-header nav .wordmark{white-space:normal;font-size:14px;line-height:1.2;letter-spacing:-.025em;gap:9px}

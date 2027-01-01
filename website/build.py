@@ -1584,7 +1584,7 @@ for dest in dict.fromkeys(portal_pages):
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
     if 'class="cjm3-media"' in themed:
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"cjm3-media.css")}"><script defer src="{relative(dest,"cjm3-media.js")}"></script></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"cjm3-media.css")}?v=2"><script defer src="{relative(dest,"cjm3-media.js")}"></script></head>',1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:

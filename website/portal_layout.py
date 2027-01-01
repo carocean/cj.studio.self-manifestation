@@ -25,19 +25,15 @@ def header(page, zh):
         raise ValueError('Unexpected primary navigation; review portal header mapping')
     # Both desktop and mobile use the same public URLs. Native details opens even without JS.
     joined=''.join(links)
-    mobile = ('<details class="portal-menu"><summary aria-label="'+tr(zh,'Open navigation','展开网站导航')+
+    label=tr(zh,'Downloads','下载中心')
+    icon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>'
+    download='<a class="header-link" href="downloads.html">'+label+'</a>'
+    mobile = ('<details class="portal-menu"><summary aria-label="'+tr(zh,'Navigation','网站导航')+
               '"><span class="menu-lines" aria-hidden="true"></span></summary>'
-              '<div class="portal-menu-panel">'+joined+'</div></details>')
-    downloads='<a class="portal-download" href="downloads.html">'+tr(zh,'Downloads','下载')+'</a>'
-    downloads_css="""<style>
-.home.portal-v19 .portal-controls .portal-download{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:12px;white-space:nowrap;color:#fff;padding:0 14px;background:linear-gradient(#202124,#202124) center/100% 28px no-repeat;clip-path:inset(8px 0 round 20px)}
-.home.portal-v19 .portal-controls .portal-download:hover,.home.portal-v19 .portal-controls .portal-download:focus-visible{background-color:#0066c5;background-image:none}
-@media(max-width:760px){.home.portal-v19 .portal-controls .portal-download{padding:0 8px;font-size:11px}}
-@media(max-width:365px){.home.portal-v19 .site-header nav .wordmark{overflow-wrap:anywhere}.home.portal-v19 .portal-controls .portal-download{padding:0 6px}}
-@media(min-width:1231px) and (max-width:1450px){.home.portal-v19 .site-header nav{gap:9px}.home.portal-v19 .portal-navlinks{gap:10px}.home.portal-v19 .portal-controls{gap:3px}}
-</style>"""
-    nav=match[1]+brand+'<div class="portal-navlinks">'+joined+'</div><div class="portal-controls">'+downloads+language+share+mobile+'</div>'+match[3]
-    return (page[:match.start()]+nav+page[match.end():]).replace('</head>',downloads_css+'</head>',1)
+              '<div class="portal-menu-panel">'+joined+'<a class="header-link" href="downloads.html">'+icon+label+'</a></div></details>')
+    nav=(match[1]+brand+'<div class="portal-navlinks">'+joined+download+'</div>'
+         '<div class="portal-controls">'+language+share+mobile+'</div>'+match[3])
+    return page[:match.start()]+nav+page[match.end():]
 
 def announcements(records, zh):
     """Latest R&D always first, latest general news second; manual navigation only."""

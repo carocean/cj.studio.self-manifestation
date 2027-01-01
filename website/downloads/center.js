@@ -34,7 +34,9 @@ function setFrame(n){
  const len=scene().length;idx=(n+len)%len;
  let [label,desc]=scene()[idx];$('screen').src=pics[+en][idx];$('screen').alt=label;$('frameTitle').textContent=label;$('frameText').textContent=desc;$('zoom').setAttribute('aria-label',t('放大查看','Enlarge')+' '+label);
  document.querySelectorAll('[data-n]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.n===idx));$('big').src=$('screen').src;$('big').alt=label;$('caption').textContent=label+'   ·   '+(idx+1)+' / '+len}
-function toggleMenu(open){$('links').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open)}
+const wideMenu=matchMedia('(min-width:1021px)');
+wideMenu.addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
+function toggleMenu(open){$('menu').innerHTML=open?icon('close'):icon('menu');$('links').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open)}
 function render(){
  $('lang').hash=kit?'research-tools':'';toggleMenu(false);document.documentElement.lang=t('zh-CN','en');
  $('software').textContent=t('科研软件','Research Software');$('tools').textContent=t('研究工具','Research Tools');$('software').setAttribute('aria-pressed',!kit);$('tools').setAttribute('aria-pressed',kit);
@@ -44,7 +46,7 @@ function render(){
 $('menu').onclick=()=>toggleMenu(!$('links').classList.contains('open'));
 function select(k){kit=k;history.replaceState(null,'',location.pathname+location.search+(kit?'#research-tools':''));render();window.scrollTo(0,0)}
 $('tools').onclick=()=>select(true);$('software').onclick=()=>select(false);$('current').onclick=e=>{e.preventDefault();select(false)};
-document.addEventListener('click',e=>{if(!e.target.closest('header'))toggleMenu(false);if(e.target.tagName==='DIALOG'){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}})
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('menu'))&&!e.target.closest('header'))toggleMenu(false);if(e.target.tagName==='DIALOG'){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false);if(kit)return;if(e.key==='ArrowRight')setFrame(idx+1);if(e.key==='ArrowLeft')setFrame(idx-1)});
 document.addEventListener('touchstart',e=>{begin=e.changedTouches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(kit||!e.target.closest('.gallery,#large'))return;let dx=e.changedTouches[0].clientX-begin;if(Math.abs(dx)>40)setFrame(idx-Math.sign(dx))},{passive:true});render()
 

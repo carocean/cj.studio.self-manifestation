@@ -82,9 +82,9 @@ def news_card(row, zh, progress, absolute, featured=False):
         film=absolute(('zh/' if zh else '')+'s1-song/')
         visual=f'<figure class="news-visual news-editorial-visual"><a href="{film}"><img src="{figure}" alt="{label}" width="1920" height="804" style="object-fit:contain;background:#05070b" loading="lazy"></a><figcaption>{label}</figcaption></figure>'
     elif article_id=='news-2026-12-27-why-self-manifestation-matters':
-        figure=absolute('images/website/s1-milky-way-20261227.webp')
-        label=tr(zh,'S1 holding up the Milky Way · Concept artwork','S1 托起银河系 · 概念艺术图')
-        visual=f'<figure class="news-visual news-editorial-visual"><img src="{escape(figure,quote=True)}" alt="{label}" width="1734" height="907" loading="lazy"><figcaption>{label}</figcaption></figure>'
+        figure=absolute('images/website/s1-song-20261227-water-0146.png')
+        label=tr(zh,'S1 cups water as a galaxy unfolds in her hands','S1 掬水，星河在指间展开')
+        visual=f'<figure class="news-visual news-editorial-visual"><img src="{escape(figure,quote=True)}" alt="{label}" width="1920" height="804" style="object-fit:contain;background:#05070b" loading="lazy"><figcaption>{label}</figcaption></figure>'
     elif article_id=='news-2026-12-23-micro-core-preview':
         figure=absolute('images/website/micro-core-news-20261223.webp')
         label=tr(zh,'Growth and Lighting of the Micro-Core · Conceptual illustration','自显微核的生长与点亮 · 概念艺术图')

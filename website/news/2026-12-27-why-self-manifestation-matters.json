@@ -3,7 +3,7 @@
   "date": "2026-12-27",
   "category": "news",
   "publication_status": "published",
-  "cover": "images/website/s1-milky-way-20261227.webp",
+  "cover": "images/website/s1-song-20261227-water-0146.png",
   "official_logo": "images/logo.svg",
   "official_url": "https://carocean.github.io/",
   "translations": {
@@ -200,7 +200,7 @@
         }
       ],
       "date": "2026年12月27日",
-      "cover_alt": "S1 托起银河系 · 概念艺术图"
+      "cover_alt": "S1 掬水，星河在指间展开"
     },
     "en": {
       "title": "Why On Self-Manifestation Deserves Attention — From How Reality Is Established to How Intelligence Grows",
@@ -464,11 +464,11 @@
         }
       ],
       "date": "December 27, 2026",
-      "cover_alt": "S1 holding up the Milky Way · Concept artwork"
+      "cover_alt": "S1 cups water as a galaxy unfolds in her hands"
     }
   },
   "cover_size": [
-    1734,
-    907
+    1920,
+    804
   ]
 }

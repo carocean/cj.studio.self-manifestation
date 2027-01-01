@@ -1661,7 +1661,7 @@ for dest in dict.fromkeys(portal_pages):
     themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.5',relative(dest,'portal-v19.js')+'?v=19.3')
     if dest in (isolation.PATH,'zh/'+isolation.PATH):
         directory=absolute(isolation.FOLDER)
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{directory}/test.css"><script defer src="{directory}/test.js"></script></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{directory}/test.css?v=2"><script defer src="{directory}/test.js?v=2"></script></head>',1)
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)

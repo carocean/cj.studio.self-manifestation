@@ -122,3 +122,18 @@ dt,.archive span{color:var(--dim)}
 @media(max-width:1100px){#isolation .read a{padding-inline:12px}}
 @media(max-width:760px){#isolation .read a{padding-inline:4px}#isolation .part summary span:lang(en){display:none}}
 @media(max-width:358px){#isolation .read a{font-size:12px;gap:4px}#isolation:lang(en) .news-category-nav{flex-wrap:wrap;gap:4px 12px}}
+/* Maintain the existing 16:9 slot in engines without aspect-ratio support. */
+@supports not (aspect-ratio:16/9){
+  #isolation .poster::before{content:"";display:block;padding-top:56.25%}
+}
+@supports not (inset:0){
+  #isolation .poster iframe,#isolation .launch,#isolation .poster img,#isolation .scrim{top:0;right:0;bottom:0;left:0}
+}
+@supports not (inset-inline:0){
+  #isolation .control{left:4.3%;right:4.3%}
+}
+/* A queued tap gets feedback inside the existing button, without moving the cover. */
+#isolation .launch[aria-busy="true"] i svg{display:none}
+#isolation .launch[aria-busy="true"] i::after{content:"";width:42%;height:42%;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:isolation-wait .8s linear infinite}
+@keyframes isolation-wait{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#isolation .launch[aria-busy="true"] i::after{animation:none}}

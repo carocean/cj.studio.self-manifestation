@@ -1,4 +1,6 @@
 """Public CJM3 isolation tests. Run data and the film master stay outside the site."""
+from urllib.parse import quote, urlsplit
+
 PATH = "news-isolation.html"
 FOLDER = "isolation/cjm3-v1.24"
 VIDEO = "Hf_ztd8YFVI"
@@ -15,6 +17,7 @@ def render(zh,nav,absolute):
         return cn if zh else en
 
     directory=absolute(FOLDER)
+    origin=quote(urlsplit(directory)._replace(path='',query='',fragment='').geturl(),safe='')
     def cue(k,kind='cue'):
         stamp,cn,en=TESTS[k]
         seconds=int(stamp[:2])*60+int(stamp[3:])
@@ -41,6 +44,10 @@ def render(zh,nav,absolute):
 <div class="mast"><h1>{T('科研动态','Research updates')}</h1>{nav}</div>
 <div class="film" id="v1-24">
 <div class="poster" id="film-player">
+<iframe id="isolation-video" title="{title}" loading="eager" style="visibility:hidden"
+ src="https://www.youtube-nocookie.com/embed/{VIDEO}?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin={origin}"
+ allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+ referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <a class="launch" data-start="0" href="https://youtu.be/{VIDEO}"><img src="{directory}/cover.jpg" width="1306" height="735" alt="">
 <span class="scrim"></span><span class="control"><i>{svg('play')}</i>{T('播放全片','Play full video')}<time datetime="PT56M56S">56:56</time></span></a>
 </div>

@@ -1,0 +1,75 @@
+name: Verify CJM3 playback on the public website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-cjm3-playback.yml']
+permissions: {}
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify bilingual playback as a signed-out visitor
+        run: |
+          python3 -m venv /tmp/cjm3-playback
+          /tmp/cjm3-playback/bin/pip install --quiet playwright==1.55.0
+          /tmp/cjm3-playback/bin/python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from time import monotonic, sleep
+          
+          videos = {'26-cjm3-v122':'sQ7EXibByeA','28-cjm3-v123':'bfp1xF4BzHo'}
+          failures = []
+          blocked = False
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel='chrome')
+              for lang in ('zh/', ''):
+                  for slug, video_id in videos.items():
+                      url = 'https://carocean.github.io/' + lang + 'news/2026-12-' + slug + '.html'
+                      page = browser.new_page(viewport={'width': 1280, 'height': 900})
+                      page.set_default_timeout(15000)
+                      print(url, flush=True)
+                      try:
+                          page.goto(url, wait_until='domcontentloaded', timeout=30000)
+                          cover = page.locator('article a[data-embed]')
+                          assert cover.get_attribute('href') == 'https://www.youtube.com/watch?v=' + video_id
+                          cover.click()
+                          iframe = page.locator('article iframe')
+                          assert iframe.get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/' + video_id + '?')
+                          player = page.frame_locator('article iframe')
+                          video = player.locator('video').first
+                          start = None
+                          deadline = monotonic() + 40
+                          verified = False
+                          while monotonic() < deadline:
+                              error = player.get_by_text("Sign in to confirm", exact=False)
+                              if error.count() and error.first.is_visible():
+                                  raise RuntimeError('YouTube requires sign-in to confirm visitor')
+                              if video.count():
+                                  now, width, height, ready, paused, frames = video.evaluate(
+                                      'v => [v.currentTime,v.videoWidth,v.videoHeight,v.readyState,v.paused,v.getVideoPlaybackQuality().totalVideoFrames]')
+                                  print('time=%.2f size=%dx%d ready=%d paused=%s frames=%d' % (now,width,height,ready,paused,frames), flush=True)
+                                  if width and height and ready >= 2 and not paused and frames:
+                                      if not start:
+                                          start = now, frames
+                                      elif now >= start[0] + 3 and frames > start[1] + 10:
+                                          verified = True
+                                          break
+                              sleep(2)
+                          if not verified:
+                              raise RuntimeError('No sustained decoded playback')
+                          print('PASS', video_id, flush=True)
+                      except Exception as exc:
+                          print('FAIL', type(exc).__name__, str(exc).splitlines()[0][:140], flush=True)
+                          failures.append(url)
+                          if 'requires sign-in' in str(exc):
+                              blocked = True
+                              break
+                      finally:
+                          page.close()
+                  if blocked:
+                      break
+              browser.close()
+          if failures:
+              raise SystemExit('Playback not confirmed: ' + ', '.join(failures))
+          PY

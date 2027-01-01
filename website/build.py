@@ -1304,7 +1304,7 @@ def publish_topics(zh):
     page=portal_layout.replace_once(page,marker,'</figcaption>'+s1_song.home_link(zh,song_url)+'</figure><div class="hero-description">')
     update_section=extract_section('updates')
     articles=re.findall(r'<article class="research-news" id="news-[^"]+"[^>]*>.*?</article>',update_section,re.S)
-    articles.insert(0,s1_song.news(zh,song_url,media+'cover.jpg'))
+    articles.insert(0,s1_song.news(zh,song_url,share_images.song_card(zh)))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1495,6 +1495,7 @@ def publish_topics(zh):
     home_file.write_text(page,encoding='utf-8')
     return made
 
+share_images=ShareImages(OUT, BASE, ROOT/'website/assets/share/s1.jpg')
 portal_pages=[home_page(False),home_page(True)]
 portal_pages.extend(publish_topics(False))
 portal_pages.extend(publish_topics(True))
@@ -1594,7 +1595,6 @@ TOP_JS = """
 """
 (OUT/'back-to-top-v2.css').write_text(TOP_CSS,encoding='utf-8')
 (OUT/'back-to-top-v1.js').write_text(TOP_JS,encoding='utf-8')
-share_images=ShareImages(OUT, BASE, ROOT/'website/assets/share/s1.jpg')
 # Keep previously shared S1 URLs playable, with their existing noindex policy.
 def share_viewer(markup, dest, zh):
     title = html.unescape(re.search(r'<title>(.*?)</title>', markup)[1])

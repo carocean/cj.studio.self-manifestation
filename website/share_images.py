@@ -110,16 +110,22 @@ class ShareImages:
                 self.cache[path] = None
         return self.cache[path]
 
+    def song_card(self, zh):
+        """Publish the approved JPEG once for both the news artwork and social cards."""
+        lang = 'zh' if zh else 'en'
+        card = Path(__file__).parent / 'assets/share' / f's1-song-{lang}.jpg'
+        if card not in self.cache:
+            self.cache[card] = self._write(card.read_bytes(), 'page')
+        return self.cache[card]
+
     def select(self, canonical, markup, zh):
         default_alt = 'S1 · 自显体概念形象' if zh else 'S1 · Self-manifesting being, conceptual illustration'
         for path, alt in candidate_images(self.out, self.base, canonical, markup):
+            if path.parent == self.dir and path.name == self.song_card(zh)[0].rsplit('/', 1)[-1]:
+                return (*self.song_card(zh), alt or default_alt)
             if (path == self.out / 'media/s1-song/cover.jpg'
                     and hashlib.sha256(path.read_bytes()).hexdigest() == SONG_POSTER_SHA256):
-                lang = 'zh' if zh else 'en'
-                card = Path(__file__).parent / 'assets/share' / f's1-song-{lang}.jpg'
-                if card not in self.cache:
-                    self.cache[card] = self._write(card.read_bytes(), 'page')
-                return (*self.cache[card], alt or default_alt)
+                return (*self.song_card(zh), alt or default_alt)
             cover = self._cover(path)
             if cover:
                 return (*cover, alt or ('本页正文配图' if zh else 'Illustration from this page'))

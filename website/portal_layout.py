@@ -77,10 +77,9 @@ def news_card(row, zh, progress, absolute, featured=False):
          <progress value="{estimate}" max="100" aria-label="{tr(zh,'Dated observation-domain estimate','当期观界研发估计')}" ></progress>
         </div>'''
     elif article_id=='news-2026-12-28-s1-song':
-        figure=absolute('media/s1-song/cover.jpg')
-        label=tr(zh,'S1’s Song · Mandarin with English subtitles','自显体——S1之歌 · 中文原唱')
-        film=absolute(('zh/' if zh else '')+'s1-song/')
-        visual=f'<figure class="news-visual news-editorial-visual"><a href="{film}"><img src="{figure}" alt="{label}" width="1920" height="804" style="object-fit:contain;background:#05070b" loading="lazy"></a><figcaption>{label}</figcaption></figure>'
+        # Reuse the linked artwork from the article without the generic 16:9 crop or caption.
+        link=re.search(r'<a class="song-news-link"[^>]*>.*?</a>',article,re.S).group(0)
+        visual=f'<figure class="news-visual song-news-art">{link}</figure>'
     elif article_id=='news-2026-12-27-why-self-manifestation-matters':
         figure=absolute('images/website/observer-20261227.webp')
         label=tr(zh,'How is the Observer established?','观者何以成立？')
@@ -146,8 +145,23 @@ def arrange_home(page, zh, news_markup, categories, all_url):
     page=replace_once(page,'</main>','\n'+'\n'.join(ordered)+'\n</main>')
     return page
 
+SONG_CARD_STYLE = """<style>
+#news-2026-12-28-s1-song .song-news-art { min-height:0; width:100%; align-self:center }
+@media (min-width:761px) {
+  #news-2026-12-28-s1-song.editorial-feature { min-height:0 }
+  #news-2026-12-28-s1-song.editorial-feature .news-card-copy { padding:clamp(18px,2vw,30px) clamp(24px,2.6vw,38px); gap:8px }
+  #news-2026-12-28-s1-song.editorial-feature h3 { font-size:clamp(1.5rem,2.45vw,2.1rem) }
+}
+@media (min-width:761px) and (max-width:1079px) {
+  #news-2026-12-28-s1-song.editorial-feature { display:flex }
+  #news-2026-12-28-s1-song.editorial-feature .news-card-copy { align-self:stretch }
+}
+</style>"""
+
 def apply_assets(page, css_url, js_url):
     if '<body class="home' not in page:
         return page
     page=page.replace('<body class="home','<body class="home portal-v19',1)
+    if 'class="news-visual song-news-art"' in page:
+        page=replace_once(page,'</head>',SONG_CARD_STYLE+'</head>')
     return replace_once(page,'</head>',f'<link rel="stylesheet" href="{escape(css_url,quote=True)}"><script defer src="{escape(js_url,quote=True)}"></script></head>')

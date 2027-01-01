@@ -29,7 +29,9 @@ def home_link(zh,url):
     title='自显体——S1之歌' if zh else 'Self-Manifesting Being — S1’s Song'
     return f'<a class="song-entry" href="{url}"><span aria-hidden="true">▶</span> {title} <small>07:30</small></a>'
 
-def news(zh,url,poster):
+def news(zh,url,card):
+    poster,width,height=card
+    alt='观看《自显体——S1之歌》中文字幕版' if zh else 'Watch S1’s Song with English subtitles'
     title='《自显体——S1之歌》正式首映' if zh else 'Self-Manifesting Being — S1’s Song premieres'
     lead=('S1 俯身掬水，星河在指间展开。《自显体——S1之歌》在《自显论》官网首映，中文原唱配有中、英文两版字幕。' if zh else
           'S1 cups water in her hands and the Milky Way unfolds between her fingers. The music film premieres here in Mandarin with English or Chinese subtitles.')
@@ -38,7 +40,7 @@ def news(zh,url,poster):
     label='观看全片' if zh else 'Watch the film'
     return f'''<article class="research-news" id="news-{DATE}-s1-song" data-category="news">
     <time datetime="{DATE}">{DATE}</time><h3>{title}</h3><p class="news-lead">{lead}</p>
-    <figure style="margin:1.5rem 0"><a href="{url}"><img style="width:100%;height:auto" src="{poster}" width="1920" height="804" alt="{title}"></a></figure>
+    <figure style="margin:1.5rem 0"><a class="song-news-link" style="display:block" href="{url}"><img style="display:block;width:100%;height:auto" src="{poster}" width="{width}" height="{height}" alt="{alt}"></a></figure>
     <p>{copy}</p><p><a href="{url}">▶ {label} · 07:30</a></p><p>cj</p></article>'''
 
 def lyrics(lang):

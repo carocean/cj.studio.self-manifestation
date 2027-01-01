@@ -8,13 +8,13 @@ permissions: {}
 jobs:
   interaction:
     runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright/python:v1.55.0-noble
     timeout-minutes: 6
     steps:
       - name: Check WebKit touch layout and event handling with a simulated player
         run: |
           python3 -m venv /tmp/cjm3-touch
           /tmp/cjm3-touch/bin/pip install --quiet playwright==1.55.0
-          /tmp/cjm3-touch/bin/playwright install --with-deps webkit
           /tmp/cjm3-touch/bin/python -u - <<'PY'
           from playwright.sync_api import sync_playwright
           # Isolate first-tap behaviour from the external media service.
@@ -44,6 +44,9 @@ jobs:
                           frame = page.locator('iframe.cjm3-youtube')
                           assert cover.is_visible() and frame.is_hidden()
                           assert page.locator('.cjm3-media a').count()==1
+                          bounds = lambda node: node.evaluate('el => {const r=el.getBoundingClientRect(); return [r.width,r.height]}')
+                          slot = page.locator('.cjm3-media')
+                          before = bounds(slot)
                           rect = cover.bounding_box()
                           assert 0 <= rect['x'] and rect['width']+rect['x'] <= width+1
                           assert abs(rect['width']/rect['height']-16/9)<0.02
@@ -53,7 +56,12 @@ jobs:
                           if delayed:
                               page.evaluate('window.readyNow()')
                           assert page.evaluate('window.calls')==1 and frame.is_visible() and cover.is_hidden()
-                          assert abs(frame.bounding_box()['height']-rect['height'])<1
+                          after = bounds(slot)
+                          actual = bounds(frame)
+                          print('CSS layout:',lang,slug,width,before,after,actual)
+                          assert abs(actual[1]-before[1]) < 1 and abs(before[1]-after[1]) < 1
+                          assert abs(actual[0]-before[0]) < 1
+                          assert abs(rect['height']-before[1]) < 1
                           print('PASS WebKit simulated API, one tap',lang or 'en',slug,width,delayed)
                           page.close()
               browser.close()

@@ -212,30 +212,45 @@ def main():
             for width,height in [(1440,900),(1280,800),(1231,900),(1230,900),(1024,768),(1020,768),(954,587),(932,430),(834,1194),(768,1024),(761,1024),(760,1024),(760,390),(667,375),(600,900),(600,390),(599,375),(430,932),(390,844),(320,568)]:
                 page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
                 page.route('**/*',handle)
-                for url,kind in [(home,'home'),*[(base+prefix+x,'section') for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[(r['url'],'detail' if r['category']=='development' else 'article') for r in status[lang]['records']]]:
+                for url,kind in [(home,'home'),(base+prefix+'downloads.html','downloads'),*[(base+prefix+x,'section') for x in ('news.html','news-general.html','news-development.html','research-theory.html','research-engineering.html','overview.html')],*[(r['url'],'detail' if r['category']=='development' else 'article') for r in status[lang]['records']]]:
                     page.goto(url,wait_until='load')
-                    require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {lang} {width} {kind}')
-                    require(page.locator('.portal-menu summary').count()==1,f'Menu missing {url}')
+                    case=f'{lang} {width}x{height} {url}'
+                    require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),f'Horizontal page overflow {case}')
+                    downloads=kind=='downloads'
                     direct=width>=761 or (width>=600 and width>height)
-                    nav=page.locator('.portal-navlinks')
-                    menu=page.locator('.portal-menu')
-                    require(nav.is_visible()==direct and menu.is_visible()!=direct,f'Wrong navigation mode: {lang} {width}x{height} {url}')
-                    if direct:
-                        links=nav.locator('a')
-                        require(links.count()==9,f'Direct navigation missing entries: {url}')
-                        for link in links.all():
-                            box=link.bounding_box()
-                            require(box and box['width']>0 and box['height']>=44 and box['x']>=-1 and box['x']+box['width']<=width+1,f'Clipped navigation entry: {lang} {width} {link.inner_text()}')
-                    else:
-                        page.locator('.portal-menu summary').click()
-                        require(menu.get_attribute('open') is not None,'Mobile menu failed to open')
-                        require(menu.locator('a').count()==9,'Mobile menu missing entries')
+                    nav=page.locator('#links' if downloads else '.portal-navlinks')
+                    toggle=page.locator('#menu' if downloads else '.portal-menu summary')
+                    menu=nav if downloads else page.locator('.portal-menu')
+                    require(toggle.count()==1 and nav.is_visible()==direct and toggle.is_visible()!=direct,f'Wrong navigation mode: {case}')
+                    if kind=='home':
+                        home_links=nav.locator('a').evaluate_all('links=>links.map(a=>a.href)')
+                    if downloads:
+                        other=base+('' if prefix else 'zh/')+'downloads.html'
+                        require(page.locator('html').get_attribute('lang')==lang and page.locator('#lang').evaluate('a=>a.href')==other,f'Wrong Downloads language: {case}')
+                        targets=nav.locator('a').evaluate_all('links=>links.map(a=>a.href)')
+                        require(targets==home_links[:8]+[url+'#software'] and nav.locator('#current[aria-current="page"]:last-child').count()==1,f'Wrong Downloads entries: {case}')
+                    if not direct:
+                        toggle.click()
+                        opened=toggle.get_attribute('aria-expanded')=='true' if downloads else menu.get_attribute('open') is not None
+                        require(opened,f'Mobile menu failed to open: {case}')
+                    links=(nav if direct else menu).locator('a')
+                    require(links.count()==9,f'Navigation missing entries: {case}')
+                    # Only the single-row Downloads header uses 40px targets.
+                    min_height=40 if downloads and width>1230 else 44
+                    clipped=links.evaluate_all("""(links, minHeight) => links.filter(a => {
+                        const r=a.getBoundingClientRect();
+                        return !r.width || r.height<minHeight || r.left < -1 || r.right>innerWidth+1 ||
+                            r.top < -1 || r.bottom>innerHeight+1 ||
+                            !a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+                    }).map(a=>a.textContent)""",min_height)
+                    require(not clipped,f'Clipped or obscured navigation: {case} {clipped}')
+                    if not direct:
                         dividers=menu.locator('a').evaluate_all('(links) => links.map(link => parseFloat(getComputedStyle(link).borderBottomWidth))')
-                        require(all(w>0 for w in dividers[:6]) and dividers[6:]==[0,0,0],f'Mobile row dividers: {url}')
+                        require(all(w>0 for w in dividers[:6]) and dividers[6:]==[0,0,0],f'Mobile row dividers: {case}')
                         rows=menu.locator('a').evaluate_all('(items)=>items.map(a=>[a.offsetTop,a.offsetLeft,a.offsetWidth,a.offsetHeight])')
-                        require(all(rows[i][0]==rows[i+1][0] and rows[i][1]<rows[i+1][1] for i in range(0,8,2)),f'Two-column menu: {url}')
-                        require(rows[-1][2]>=2*rows[0][2] and rows[-1][0]>rows[-2][0] and min(r[3] for r in rows)>=44,f'Downloads row or tap targets: {url}')
-                        require(menu.locator('a').last.evaluate("e=>parseFloat(getComputedStyle(e).borderTopWidth)>0"),f'Missing Downloads divider: {url}')
+                        require(all(rows[i][0]==rows[i+1][0] and rows[i][1]<rows[i+1][1] for i in range(0,8,2)),f'Two-column menu: {case}')
+                        require(rows[-1][2]>=2*rows[0][2] and rows[-1][0]>rows[-2][0] and min(r[3] for r in rows)>=44,f'Downloads row or tap targets: {case}')
+                        require(menu.locator('a').last.evaluate("e=>parseFloat(getComputedStyle(e).borderTopWidth)>0"),f'Missing Downloads divider: {case}')
                         style=menu.locator('a').last.evaluate("""e => {
                             const s=getComputedStyle(e), icon=e.querySelector('svg').getBoundingClientRect();
                             const label=document.createRange();
@@ -243,9 +258,10 @@ def main():
                             return [s.color,s.fontSize,icon.width,icon.height,
                                     Math.abs(label.getBoundingClientRect().right-e.getBoundingClientRect().right)<=1];
                         }""")
-                        require(style==['rgb(113, 128, 128)','13px',15,15,True],f'Mobile Downloads appearance: {url} {style}')
+                        require(style==['rgb(113, 128, 128)','13px',15,15,True],f'Mobile Downloads appearance: {case} {style}')
                         page.keyboard.press('Escape')
-                        require(menu.get_attribute('open') is None,'Mobile escape did not close')
+                        closed=toggle.get_attribute('aria-expanded')=='false' if downloads else menu.get_attribute('open') is None
+                        require(closed and not menu.locator('a:visible').count(),f'Mobile escape did not close: {case}')
                     if kind=='home':
                         items=page.locator('[data-announcement-item]')
                         if items.count()>1:

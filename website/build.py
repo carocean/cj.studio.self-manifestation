@@ -1126,6 +1126,10 @@ with ThreadPoolExecutor(max_workers=min(6,os.cpu_count() or 2)) as pool: pages=l
 # A dated snapshot accompanies every R&D update. Keep existing records immutable
 # when reporting a later version; percentages refer only to observation-domain growth.
 NEWS_PROGRESS = {
+    'news-2026-12-29-cjm3-v124': {
+        'version': 'v1.24', 'assessment': 'confirmed', 'roadmap_revision': 3,
+        'tree_done': [], 'public_active': ('Field growth','自显场生长'),
+    },
     'news-2026-12-28-cjm3-v123': {
         'version': 'v1.23', 'assessment': 'confirmed', 'roadmap_revision': 3,
         'tree_done': [], 'public_active': ('Field growth','自显场生长'),
@@ -1349,6 +1353,7 @@ def publish_topics(zh):
     articles.insert(0,v123.replace('@PLAYER@',cjm3_player(zh,'v123',T('CJM3 model v1.23 in free activity · CJM3 Observatory 0.11.1','CJM3 模型 v1.23 自由活动实拍 · CJM3 观测台 0.11.1'))))
     field_map=(ROOT/'website/news'/f'2026-12-29-cjm3-neural-field-map-{lang_code}.html').read_text(encoding='utf-8')
     articles.insert(0,field_map.replace('@PLAYER@',cjm3_player(zh,'map',T('CJM3 neural field map and first-person pulse navigation','CJM3 神经场地图与第一人称脉冲导航'))))
+    articles.insert(0,(ROOT/'website/news'/f'2026-12-29-cjm3-v124-{lang_code}.html').read_text(encoding='utf-8'))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1629,6 +1634,19 @@ for dest in dict.fromkeys(portal_pages):
 #news-2026-12-29-cjm3-neural-field-map th{width:41%;font-weight:600;color:#165454}
 #news-2026-12-29-cjm3-neural-field-map thead{background:#ebf3f3}
 </style></head>""",1)
+    if dest.endswith('news/2026-12-29-cjm3-v124.html'):
+        style=CJM123_CSS.replace('news-2026-12-28-cjm3-v123','news-2026-12-29-cjm3-v124')+"""
+#v124-title span{white-space:nowrap}
+#news-2026-12-29-cjm3-v124 .model-update dl{margin:16px 0 22px;border-top:2px solid #23615f}
+#news-2026-12-29-cjm3-v124 .model-update dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #d7e0de;font-size:17px;line-height:1.75}
+#news-2026-12-29-cjm3-v124 .model-update dt{font-weight:650;color:#155953}
+#news-2026-12-29-cjm3-v124 .model-update dd{margin:0;text-wrap:pretty}
+:lang(en)#news-2026-12-29-cjm3-v124 .model-update dl div{grid-template-columns:10.7em 1fr}
+@media(max-width:600px){
+#news-2026-12-29-cjm3-v124 .model-update dl div{grid-template-columns:5.2em 1fr;gap:9px;padding:13px 0;font-size:16px}
+:lang(en)#news-2026-12-29-cjm3-v124 .model-update dl div{display:block}
+}"""
+        themed=themed.replace('</head>','<style>'+style+'</style></head>',1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:

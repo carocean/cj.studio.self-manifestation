@@ -71,7 +71,7 @@ def main():
                     require(chapter_url+'#'+anchor in links and anchor in resource_page.ids, f'Missing {anchor} on {url}')
                 require(all(f'fg-{i:03}' in resource_page.ids for i in range(1,396)), 'Incomplete resource anchors')
         # The current roadmap and the dated archive use different snapshots.
-        if latest and latest.get('version') in ('v1.22','v1.23') and latest.get('micro_core_assessment')=='confirmed':
+        if latest and latest.get('version') in ('v1.22','v1.23','v1.24') and latest.get('micro_core_assessment')=='confirmed':
             zh=lang=='zh-CN'
             forms=['计算组式','场具化组式','势引组式','场引组式'] if zh else ['Computation','Field-Concretization','Field-Induction','Field Guidance']
             article=pages[latest['url']].markup
@@ -163,6 +163,10 @@ def main():
             p=pages[r['url']]
             if r.get('micro_core_assessment')=='confirmed':
                 require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup, 'Missing assessment')
+                if r['version']=='v1.24':
+                    require(not p.players and 'class="model-update"' in p.markup and p.markup.count('<dt>')==4, f'Expected the four-part model update: {p.path}')
+                    require('class="cjm-history"' in p.markup and 'class="key"><b>v1.24</b>' in p.markup and p.markup.count('class="item"')==25, f'Incomplete model history: {p.path}')
+                    continue
                 video_id={'v1.22':'sQ7EXibByeA','v1.23':'bfp1xF4BzHo'}[r['version']]
                 origin=quote(urlsplit(base)._replace(path='',query='',fragment='').geturl(),safe='')
                 expected_src=f'https://www.youtube-nocookie.com/embed/{video_id}?enablejsapi=1&playsinline=1&rel=0&origin={origin}'

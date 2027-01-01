@@ -75,6 +75,13 @@ def news_card(row, zh, progress, absolute, featured=False):
         figure=absolute('images/website/cjm3-v122-live.jpg')
         label=tr(zh,'CJM3 v1.22 · Live recording · 1 min 31 s','CJM3 v1.22 · 运行实拍 · 1 分 31 秒')
         visual=f'<figure class="news-visual news-editorial-visual"><img src="{figure}" alt="{label}" width="910" height="512" loading="lazy"><figcaption>{label}</figcaption></figure>'
+    elif category=='development' and progress[article_id].get('assessment')=='confirmed':
+        version=escape(progress[article_id]['version'])
+        visual=f'''<div class="news-visual news-rd-visual">
+         <div class="news-rd-top"><span>CJM3</span><span>{tr(zh,'Model update','模型更新')}</span></div>
+         <div class="news-version">{version}</div>
+         <div class="news-stat"><span>{tr(zh,'Lighting Project','点亮工程')}</span><strong>{tr(zh,'Field growth','自显场生长')}</strong></div>
+        </div>'''
     elif category=='development':
         state=progress[article_id]
         version=escape(state['version'])

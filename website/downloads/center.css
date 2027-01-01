@@ -44,7 +44,13 @@ dialog{padding:0;border:0;width:min(490px,93vw);max-height:90vh;border-radius:26
 .nav .share-button{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;width:28px;min-width:28px;height:38px;background:none;box-shadow:none;border:none;flex:none;color:var(--ink)}
 .nav .share-symbol{width:18px;height:18px}
 .lang-link{white-space:nowrap}.links.open{z-index:80}
-.actions .pending{font-size:15px;font-weight:500;color:#505156;background:#e8e9ed;cursor:default}
+
 @media(max-width:1350px){.nav{gap:10px}.controls{gap:10px}}
-@media(max-width:480px){.nav{gap:6px}.controls{gap:10px}.brand small{display:none}.actions .pending{font-size:13px;padding:0 14px}.actions{gap:15px}.nav .share-button{width:22px;min-width:22px}}
-@media(max-width:365px){.nav .brand{font-size:12px}.controls{gap:6px}.actions{flex-wrap:wrap;gap:10px}.actions .pending{padding:0 9px}}
+@media(max-width:480px){.nav{gap:6px}.controls{gap:10px}.brand small{display:none}.actions{gap:15px}.nav .share-button{width:22px;min-width:22px}}
+@media(max-width:365px){.nav .brand{font-size:12px}.controls{gap:6px}.actions{flex-wrap:wrap;gap:10px}}
+
+.hero .fine.edition{max-width:780px;padding:0 18px}
+.previewLabel{font-size:13px;font-weight:600;margin:30px 0 0;color:var(--secondary)}
+.hero .previewLabel+.gallery{margin-top:12px}
+.info code{overflow-wrap:anywhere;white-space:normal}
+.info details a{color:var(--blue,#06c)}

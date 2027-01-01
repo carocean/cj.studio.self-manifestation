@@ -1406,13 +1406,13 @@ def publish_topics(zh):
         document=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>{esc(html_title)}</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><meta name="author" content="Xiangbin Zhao"><meta property="og:site_name" content="On Self-Manifestation · 自显论"><meta property="og:type" content="{'article' if article_date else 'website'}"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{canonical}">{share_metadata(zh, title, description)}<link rel="icon" href="{BASE}/images/logo.png"><link rel="stylesheet" href="{BASE}/style.css"><link rel="stylesheet" href="{BASE}/research-v17.css"><link rel="stylesheet" href="{BASE}/news-progress-v7.css"><link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><script defer src="{BASE}/share-v1.js?v=2"></script><script type="application/ld+json">{schema_text}</script></head><body class="home topic-page{(" "+layout) if layout else ""}">{nav}<main>{breadcrumb}{body}</main>{footer}</body></html>'''
         if path=='downloads.html':
             # The downloads gallery uses a standalone stylesheet and the site share control.
-            document=document[:document.index('<link rel="stylesheet"')]+f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><link rel="stylesheet" href="{BASE}/downloads/cjm3-021/center.css"><script defer src="{BASE}/share-v1.js?v=2"></script><script defer src="{BASE}/downloads/cjm3-021/center.js"></script><script type="application/ld+json">{schema_text}</script></head><body>{body}{footer}</body></html>'
+            document=document[:document.index('<link rel="stylesheet"')]+f'<link rel="stylesheet" href="{BASE}/share-v3.css?v=2"><link rel="stylesheet" href="{BASE}/downloads/cjm3-021/center.css?v=211"><script defer src="{BASE}/share-v1.js?v=2"></script><script defer src="{BASE}/downloads/cjm3-021/center.js?v=211"></script><script type="application/ld+json">{schema_text}</script></head><body>{body}{footer}</body></html>'
         out=OUT/dest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(document,encoding='utf-8')
         made.append(dest)
     gallery=(ROOT/'website/downloads'/('zh.html' if zh else 'en.html')).read_text(encoding='utf-8')
     write_topic('downloads.html',T('Downloads | CJM3 Observatory','下载中心 · CJM3 观测台'),
-                T('Explore CJM3 Observatory in ten screenshots, watch the neural field map demonstration and download the Field Guidance Reproduction Kit.',
-                  '浏览 CJM3 观测台的十张运行画面，观看神经场地图和第一人称脉冲导航演示，下载场引组式复算工具。'),
+                T('Download CJM3 Observatory 0.21.1 for Mac, replay your neural field recordings and explore the Field Guidance Reproduction Kit.',
+                  '下载 CJM3 观测台 0.21.1 Mac 版，回放自己的神经场记录，观看脉冲导航演示，获取场引组式复算工具。'),
                 gallery.replace('@SHARE@',share_button(zh)))
     SEO_LASTMOD[prefix+'downloads.html']='2026-12-30'
     write_topic(s1_song.PATH,*s1_song.film(zh,media,absolute(other_prefix+s1_song.PATH)),layout='song-page')
@@ -1565,6 +1565,23 @@ gallery_target=OUT/'downloads/cjm3-021'
 gallery_target.mkdir(parents=True,exist_ok=True)
 for name in ['center.css','center.js','icon-cjm3.png']+[f'{lang}-{i:02d}.jpg' for lang in ('zh','en') for i in range(1,11)]:
     shutil.copyfile(ROOT/'website/downloads'/name,gallery_target/name)
+# Public Mac distribution. Only this audited archive and its checksum are published.
+def publish_observatory():
+    import hashlib, zipfile
+    package=ROOT/'website/downloads'/'CJM3_Observatory_Mac_0.21.1.zip'
+    expected='a483c7218654d127229be017a07f234bea02d94cd6c7172156c2fd6b7e8f92c5'
+    checksum=package.with_suffix('.zip.sha256')
+    if hashlib.sha256(package.read_bytes()).hexdigest()!=expected or checksum.read_text().strip()!=expected+'  '+package.name:
+        raise ValueError('Observatory download hash mismatch')
+    prefix='CJM3 Observatory.app/Contents/'
+    allowed={prefix+x for x in ('Info.plist','Resources/Core.icns','MacOS/CJM3','_CodeSignature/CodeResources')}
+    with zipfile.ZipFile(package) as z:
+        files=[v.filename for v in z.infolist() if not v.is_dir()]
+        if len(files)!=4 or set(files)!=allowed or z.testzip() or z.read(prefix+'MacOS/CJM3')[:4].hex()!='cafebabe':
+            raise ValueError('Unexpected public application contents')
+    for f in (package,checksum):
+        shutil.copyfile(f,OUT/'downloads'/f.name)
+publish_observatory()
 copy_portal_art(OUT)
 s1_song.publish(OUT)
 # Publish only the approved S1 artwork and films. The HD masters are

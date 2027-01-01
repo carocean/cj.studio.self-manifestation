@@ -19,7 +19,20 @@
   const frame = root.querySelector('#isolation-video');
   const cover = root.querySelector('.launch');
   const watch = root.querySelector('#watch-external');
-  if (!frame) return;
+  if (!frame || !cover || !watch) return;
+  const embed = frame.src;
+  const external = watch.href;
+  function nativePlay(seconds) {
+    pending = null;
+    failed = true;
+    clearTimeout(timer);
+    const url = new URL(embed);
+    url.searchParams.delete('enablejsapi');
+    url.searchParams.set('autoplay','1');
+    url.searchParams.set('start',String(seconds));
+    frame.src = url.href;
+    reveal();
+  }
   let player, timer;
   let pending = null;
   let failed = false;
@@ -35,11 +48,7 @@
   function unavailable() {
     failed = true;
     clearTimeout(timer);
-    // The original links still work if the API is blocked or unavailable.
-    if (pending !== null) {
-      pending = null;
-      reveal();
-    }
+    if (pending !== null) nativePlay(pending);
   }
   function play() {
     const seconds = pending;
@@ -51,26 +60,27 @@
       if (!first || seconds !== 0) player.seekTo(seconds, true);
       player.playVideo();
     } catch {
-      unavailable();
+      nativePlay(seconds);
     }
     frame.focus({preventScroll:true});
   }
   root.addEventListener('click', e => {
-    const link = e.target.closest('a[data-start]');
+    const link = e.target.closest('button[data-start]');
     if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const start = Number(link.dataset.start);
-    if (failed || !Number.isInteger(start) || start < 0 || start >= 3416) return;
+    if (!Number.isInteger(start) || start < 0 || start >= 3416) return;
     e.preventDefault();
     pending = start;
     mutedRetry = false;
-    watch.href = link.href;
-    if (player) play();
+    watch.href = external + (start ? '?t=' + start : '');
+    if (failed) nativePlay(start);
+    else if (player) play();
     else {
       // Preserve an early tap, including a chapter selected before onReady.
       cover.setAttribute('aria-busy', 'true');
       clearTimeout(timer);
-      // Expose native controls on slow networks without discarding the pending tap.
-      timer = setTimeout(reveal, 15000);
+      // If the SDK hangs, request the same timestamp in the embedded player.
+      timer = setTimeout(unavailable, 8000);
     }
     root.querySelectorAll('[data-start]').forEach(el => el.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
@@ -85,8 +95,6 @@
           if (failed) return;
           player = event.target;
           root.dataset.ready = 'true';
-          // Never restart a video the visitor already started via the native controls.
-          if (cover.hidden && [0, 1, 2, 3].includes(player.getPlayerState())) pending = null;
           if (pending !== null) play();
         },
         onAutoplayBlocked(event) {
@@ -100,6 +108,8 @@
       }});
     } catch { unavailable(); }
   }
+  frame.style.visibility='hidden';
+  cover.hidden=false;
   if (window.YT && window.YT.Player) connect();
   else {
     window.onYouTubeIframeAPIReady = connect;

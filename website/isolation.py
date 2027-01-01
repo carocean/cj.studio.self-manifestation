@@ -12,6 +12,35 @@ def svg(name):
  d={'play':'<path d="M6 4.8c0-1 1-1.6 2-1.1l12 7.2q1.3 1.1 0 2.2L8 20.3c-1 .5-2-.1-2-1.1z" stroke="none" fill="currentColor"/>','down':'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>','chev':'<path d="m6 9 6 6 6-6"/>','doc':'<path d="M5 3q0-1 1-1h8l5 5v14q0 1-1 1H6q-1 0-1-1zm9-1v6h5M9 12h6M9 16h5"/>','out':'<path d="M5 19 19 5M5 5h14v14"/>','time':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}[name]
  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'
 
+def headline(zh):
+    return 'CJM3 v1.24 隔离测试' if zh else 'CJM3 v1.24 Isolation Test'
+
+def description(zh):
+    return ('没有触觉、光和声音输入时，CJM3 内部会发生什么？从自由活动开始，观察同一个运行副本如何感受、回想和行动。' if zh else
+            'What happens inside CJM3 without touch, light or sound? Follow one running copy from spontaneous activity through perception, recall and action.')
+
+def record(zh, absolute, prefix):
+    """One dated publication for the homepage, announcements, archive and public status."""
+    title, lead = headline(zh), description(zh)
+    url, directory = absolute(prefix+PATH), absolute(FOLDER)
+    label = '隔离测试' if zh else 'Isolation Tests'
+    stats = (f'{len(CHAPTERS)} 章 · {len(TESTS)-2} 项测试' if zh else
+             f'{len(CHAPTERS)} chapters · {len(TESTS)-2} tests') + ' · 56:56'
+    watch = '观看测试' if zh else 'Watch test'
+    report = '阅读报告' if zh else 'Read report'
+    article = (f'<article id="news-isolation" data-category="isolation">'
+               f'<img src="{directory}/cover.jpg" width="1306" height="735" alt="{title}" loading="lazy">'
+               f'<p class="news-lead">{lead}</p></article>')
+    preview = (f'<article class="news-preview" id="news-isolation" data-category="isolation">'
+               f'<div class="news-meta"><a class="news-category-label" href="{url}">{label}</a> '
+               f'<span class="news-meta-separator" aria-hidden="true">·</span> <time datetime="{DATE}">{DATE}</time></div>'
+               f'<h3><a href="{url}">{title}</a></h3>'
+               f'<strong style="color:#235f5c;font-size:15px">{stats}</strong><p>{lead}</p>'
+               f'<div style="display:flex;flex-wrap:wrap;gap:0 24px">'
+               f'<a class="news-read" href="{url}">{watch}</a>'
+               f'<a class="news-read" href="{directory}/report.html">{report}</a></div></article>')
+    return DATE, preview, article, url, 'isolation', title
+
 def render(zh,nav,absolute):
     def T(cn,en):
         return cn if zh else en
@@ -23,8 +52,8 @@ def render(zh,nav,absolute):
         seconds=int(stamp[:2])*60+int(stamp[3:])
         marker=f'<small>{k:02}</small>' if kind=='cue' else svg('play')
         end=svg('play') if kind=='cue' else ''
-        return (f'<a class="{kind}" data-start="{seconds}" href="https://youtu.be/{VIDEO}?t={seconds}">'
-                f'{marker}<span>{T(cn,en)}</span><time datetime="PT{seconds}S">{stamp}</time>{end}</a>')
+        return (f'<button type="button" class="{kind}" data-start="{seconds}">'
+                f'{marker}<span>{T(cn,en)}</span><time datetime="PT{seconds}S">{stamp}</time>{end}</button>')
 
     rows=[]
     for i,(s,cn,en) in enumerate(CHAPTERS):
@@ -38,24 +67,24 @@ def render(zh,nav,absolute):
           ('运行环境','Environment',T('Linux 兼容环境','Linux compatibility environment')),
           ('刺激输入','Inputs',T('模拟触觉、光与声音','Simulated touch, light and sound'))]
     facts=''.join(f'<div><dt>{T(a,b)}</dt><dd>{v}</dd></div>' for a,b,v in info)
-    title=T('CJM3 v1.24 隔离测试','CJM3 v1.24 Isolation Test')
+    title=headline(zh)
     return f"""
 <div id="isolation" data-film="{VIDEO}"><div class="wrap">
 <div class="mast"><h1>{T('科研动态','Research updates')}</h1>{nav}</div>
 <div class="film" id="v1-24">
 <div class="poster" id="film-player">
-<iframe id="isolation-video" title="{title}" loading="eager" style="visibility:hidden"
+<iframe id="isolation-video" title="{title}" loading="eager"
  src="https://www.youtube-nocookie.com/embed/{VIDEO}?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin={origin}"
  allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<a class="launch" data-start="0" href="https://youtu.be/{VIDEO}"><img src="{directory}/cover.jpg" width="1306" height="735" alt="">
-<span class="scrim"></span><span class="control"><i>{svg('play')}</i>{T('播放全片','Play full video')}<time datetime="PT56M56S">56:56</time></span></a>
+<button type="button" class="launch" data-start="0" hidden><img src="{directory}/cover.jpg" width="1306" height="735" alt="">
+<span class="scrim"></span><span class="control"><i>{svg('play')}</i>{T('播放全片','Play full video')}<time datetime="PT56M56S">56:56</time></span></button>
 </div>
 <div class="summary">
-<div class="eyebrow">{T('点亮工程','The Lighting Project')}<em></em>2026.12.30</div>
+<div class="eyebrow">{T('点亮工程','The Lighting Project')}<em></em>{DATE.replace("-",".")}</div>
 <h2>{title}</h2><div class="spec">{T('8 章','8 chapters')}<em></em>{T('28 项能力测试','28 tests')}<em></em>{T('英文解说与字幕','English audio and captions')}</div>
 </div>
-<div class="extra"><p>{T('没有触觉、光和声音输入时，CJM3 内部会发生什么？从自由活动开始，观察同一个运行副本如何感受、回想和行动。','What happens inside CJM3 without touch, light or sound? Follow one running copy from spontaneous activity through perception, recall and action.')}</p>
+<div class="extra"><p>{description(zh)}</p>
 <div class="report"><div class="reportmeta">{svg('doc')}<strong>{T('隔离测试报告','Isolation test report')}</strong><span>{T('英文 · 43 页','PDF · 43 pages')}</span></div>
 <div class="read"><a href="{directory}/report.html" target="_blank" rel="noopener">{T('在线阅读','Read report')}{svg('out')}</a>
 <a href="{directory}/report.pdf" download="CJM3-v1.24-Isolation-Test-EN.pdf">{svg('down')}{T('下载 PDF','Download PDF')}</a></div></div></div>

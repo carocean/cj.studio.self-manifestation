@@ -36,9 +36,9 @@ def header(page, zh):
     return page[:match.start()]+nav+page[match.end():]
 
 def announcements(records, zh):
-    """Latest R&D always first, latest general news second; manual navigation only."""
+    """R&D leads, followed by isolation tests and general news. Manual navigation only."""
     selected=[]
-    for kind in ('development','news'):
+    for kind in ('development','isolation','news'):
         row=next((r for r in records if r[4]==kind),None)
         if row is not None:
             selected.append(row)
@@ -46,7 +46,8 @@ def announcements(records, zh):
         return ''
     items=[]
     for i, (date,_,_,url,kind,headline) in enumerate(selected):
-        label=tr(zh,'R&D update','研发快讯') if kind=='development' else tr(zh,'News','新闻')
+        label={'development':tr(zh,'R&D update','研发快讯'), 'isolation':tr(zh,'Isolation Tests','隔离测试'),
+               'news':tr(zh,'News','新闻')}[kind]
         hidden=' hidden' if i else ''
         items.append(f'<a class="rd-flash-link" data-announcement-item{hidden} href="{escape(url,quote=True)}"><span class="rd-flash-meta"><strong class="rd-flash-label">{label}</strong> · <time datetime="{date}">{date}</time></span><span class="rd-flash-title">{escape(headline)} <span aria-hidden="true">↗</span></span></a>')
     prev=tr(zh,'Previous update','上一条消息')
@@ -63,7 +64,12 @@ def news_card(row, zh, progress, absolute, featured=False):
     date,preview,article,url,category,headline=row
     article_id=re.search(r'\bid="([^"]+)"',article).group(1)
     visual=''
-    if article_id=='news-2026-12-29-cjm3-neural-field-map':
+    if category=='isolation':
+        cover=re.search(r'<img [^>]*>',article).group(0)
+        visual=(f'<figure class="news-visual isolation-art">'
+                f'<a style="display:block;line-height:0" href="{escape(url,quote=True)}">'
+                +cover.replace('<img ', '<img style="display:block;width:100%;height:auto;max-height:none" ')+ '</a></figure>')
+    elif article_id=='news-2026-12-29-cjm3-neural-field-map':
         figure=absolute('images/website/cjm3-map-live.jpg' if zh else 'images/website/cjm3-map-en-live.jpg')
         label=tr(zh,'CJM3 v1.24 · Observatory 0.21.0 · 1 min 02 s','CJM3 v1.24 · 观测台 0.21.0 · 1 分 02 秒')
         visual=f'<figure class="news-visual news-editorial-visual" style="background:#0e2338"><a style="display:block;position:absolute;inset:0" href="{escape(url,quote=True)}"><img style="object-fit:contain" src="{figure}" alt="{label}" width="1280" height="720" loading="lazy"></a><figcaption>{label}</figcaption></figure>'
@@ -122,7 +128,7 @@ def news_cards(rows,zh,progress,absolute,home=False):
     if home:
         # Pin newest of each category, then fill spare positions chronologically.
         selected=[rows[0]]
-        for category in ('development','news'):
+        for category in ('development','news','isolation'):
             item=next((r for r in rows if r[4]==category),None)
             if item and item not in selected: selected.append(item)
         selected+= [r for r in rows if r not in selected][:max(0,3-len(selected))]
@@ -177,10 +183,23 @@ SONG_CARD_STYLE = """<style>
 }
 </style>"""
 
+ISOLATION_CARD_STYLE = """<style>
+#news-isolation .isolation-art { min-height:0; width:100%; align-self:center }
+#news-isolation.editorial-feature { min-height:0 }
+#news-isolation.editorial-feature .news-card-copy { gap:8px; padding:clamp(20px,2.2vw,32px) }
+#news-isolation.editorial-feature h3 { font-size:clamp(1.55rem,2.3vw,2.1rem) }
+@media (min-width:761px) and (max-width:1030px) {
+  #news-isolation.editorial-feature { display:flex }
+  #news-isolation.editorial-feature .news-card-copy { align-self:stretch }
+}
+</style>"""
+
 def apply_assets(page, css_url, js_url):
     if '<body class="home' not in page:
         return page
     page=page.replace('<body class="home','<body class="home portal-v19',1)
+    if 'class="news-visual isolation-art"' in page:
+        page=replace_once(page,'</head>',ISOLATION_CARD_STYLE+'</head>')
     if 'class="news-visual song-news-art"' in page:
         page=replace_once(page,'</head>',SONG_CARD_STYLE+'</head>')
     return replace_once(page,'</head>',f'<link rel="stylesheet" href="{escape(css_url,quote=True)}"><script defer src="{escape(js_url,quote=True)}"></script></head>')

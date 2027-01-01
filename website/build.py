@@ -1489,6 +1489,7 @@ def publish_topics(zh):
         preview=f'<article class="news-preview" id="{article_id}" data-category="{category}">{meta}<h3><a href="{item_url}">{headline_markup}</a></h3><p>{esc(lead)}</p>{summary}<a class="news-read" href="{item_url}">{read_label}</a></article>'
         records.append((date,preview,article,item_url,category,headline))
     if not records: raise ValueError('No research update records')
+    records.append(isolation.record(zh,absolute,prefix))
     if len({row[3] for row in records})!=len(records): raise ValueError('Duplicate research update IDs')
     records.sort(key=lambda row:row[0],reverse=True)
     SEO_LASTMOD[home_dest]=max(records[0][0],DISCOVERY_REVISION,BRAND_SEO_REVISION)
@@ -1526,13 +1527,13 @@ def publish_topics(zh):
     write_topic('overview.html',overview['title'],overview['description'],
                 intro(overview['title'],overview['description'])+
                 discovery.overview_body(zh,CATALOG,TERMS,absolute,PUBLIC_NEWS[lang],DOI))
-    SEO_LASTMOD[prefix+'overview.html']=max(DISCOVERY_REVISION,BRAND_SEO_REVISION,records[0][0])
+    SEO_LASTMOD[prefix+'overview.html']=max(DISCOVERY_REVISION,BRAND_SEO_REVISION,next(row[0] for row in records if row[4]!='isolation'))
     news_title=T('Research updates','科研动态')
     news_desc=T('News on Self-Manifestation research and dated R&D updates from the Lighting Project.','发布自显论研究新闻及点亮工程研发进展。')
     def archive_body(rows,active):
         return '<section class="news-archive news-list"><div class="wrap">'+categories_nav(active)+portal_layout.news_cards(rows,zh,NEWS_PROGRESS,absolute)+'</div></section>'
     write_topic('news.html',news_title,news_desc,intro(news_title,news_desc)+archive_body(records,'all'))
-    write_topic(isolation.PATH,T('CJM3 v1.24 Isolation Test','CJM3 v1.24 隔离测试'),
+    write_topic(isolation.PATH,isolation.headline(zh),
                 T('Watch the 28 tests in eight chapters, explore the methods and read the CJM3 v1.24 isolation test report.',
                   '点亮工程 CJM3 v1.24 隔离测试，按八章 28 项观看完整实录，查阅测试方法和英文测试报告。'),
                 isolation.render(zh,categories_nav('isolation'),absolute),layout='isolation-page')
@@ -1661,7 +1662,7 @@ for dest in dict.fromkeys(portal_pages):
     themed=portal_layout.apply_assets(markup,relative(dest,'portal-v19.css')+'?v=19.5',relative(dest,'portal-v19.js')+'?v=19.3')
     if dest in (isolation.PATH,'zh/'+isolation.PATH):
         directory=absolute(isolation.FOLDER)
-        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{directory}/test.css?v=2"><script defer src="{directory}/test.js?v=2"></script></head>',1)
+        themed=themed.replace('</head>',f'<link rel="stylesheet" href="{directory}/test.css?v=3"><script defer src="{directory}/test.js?v=3"></script></head>',1)
     if dest in ('index.html', ZH_HOME) and 'hero-classic' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"portal-home-hero.css")}?v=3"></head>',1)
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)

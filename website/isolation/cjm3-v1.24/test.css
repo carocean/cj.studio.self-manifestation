@@ -100,6 +100,11 @@ dt,.archive span{color:var(--dim)}
 #isolation [hidden]{display:none!important}
 #isolation .poster iframe,#isolation .launch{display:block;position:absolute;inset:0;width:100%;height:100%;color:white;border:0}
 #isolation .control{z-index:1}
+#isolation button[data-start]{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;background:transparent;font-family:inherit;text-align:left;line-height:inherit;cursor:pointer;border:0}
+#isolation button.launch{padding:0}
+#isolation button.cue{padding:0 15px 0 0}
+@media(max-width:760px){#isolation button.cue{padding-right:7px}}
+#isolation button.ends{border-bottom:1px solid var(--rule)}
 #isolation .labelbar button{font-family:inherit;border:none;background:transparent;padding:8px 0;cursor:pointer}
 #isolation .labelbar button[aria-expanded=true] svg{transform:rotate(180deg)}
 #isolation a{text-decoration:none}
@@ -111,7 +116,7 @@ dt,.archive span{color:var(--dim)}
 #isolation .part summary time,#isolation .cue svg,#isolation .cue small{flex:none}
 #isolation .ends,#isolation .cue:hover,#isolation .cue[aria-current=true],#isolation .archive a{color:var(--acc)}
 #isolation .cue[aria-current=true],#isolation .ends[aria-current=true]{font-weight:bold;background:#e2ece7}
-#isolation .cue:hover span,#isolation .ends:hover span,#isolation button:hover{text-decoration:underline}
+#isolation .cue:hover span,#isolation .ends:hover span,#isolation .labelbar button:hover{text-decoration:underline}
 #isolation .launch:hover i{background:#fff;transform:scale(1.06)}
 #isolation #watch-external{font-size:14px;margin-top:10px;display:inline-block;color:var(--acc)}
 #isolation :focus-visible{outline:2px solid #ac7632;outline-offset:-2px}

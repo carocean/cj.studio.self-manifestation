@@ -146,22 +146,31 @@ def main():
             expected=base+'images/website/s1/birthday-'+lang[:2]+suffix
             require(url==expected and local(url).is_file(),f'Incorrect or missing S1 film for {home}: {url}')
         require(h.section_ids[:2]==['updates','engineering'],f'Latest updates and engineering are not first after hero: {home}')
-        require(h.cards and h.cards[0][0]=='news-'+records[0]['url'].split('/')[-1].removesuffix('.html'),f'Wrong lead story {home}')
+        def card_id(row):
+            return 'news-isolation' if row['category']=='isolation' else 'news-'+row['url'].split('/')[-1].removesuffix('.html')
+        require(h.cards and h.cards[0][0]==card_id(records[0]),f'Wrong lead story {home}')
         for kind in set(r['category'] for r in records):
             require(any(c==kind for _,c in h.cards),f'Latest category absent {kind} {home}')
         # Author's permanent editorial priority: newest R&D leads, even if news is newer.
         news=next((row for row in records if row['category']=='news'),None)
-        ordered=[row for row in (latest,news) if row is not None]
+        tests=[row for row in records if row['category']=='isolation']
+        require(len(tests)==1 and tests[0]['url']==base+prefix+'news-isolation.html','Missing isolation test publication')
+        ordered=[row for row in (latest,tests[0],news) if row is not None]
         expected_announcements=[(row['url'],i!=0) for i,row in enumerate(ordered)]
-        require(h.announcements==expected_announcements,f'R&D must be the default announcement; latest news is secondary: {home}')
+        require(h.announcements==expected_announcements,f'R&D must be the default announcement; isolation and general news must remain accessible: {home}')
         for path,kind in [('news.html',None),('news-general.html','news'),('news-development.html','development')]:
             p=pages[base+prefix+path]
             selected=[r for r in records if kind is None or r['category']==kind]
-            expected=[('news-'+r['url'].split('/')[-1].removesuffix('.html'),r['category']) for r in selected]
+            expected=[(card_id(r),r['category']) for r in selected]
             require(p.cards==expected,f'Wrong archive membership/order {p.path}')
         for r in records:
             p=pages[r['url']]
-            if r.get('micro_core_assessment')=='confirmed':
+            if r['category']=='isolation':
+                for u in (home,base+prefix+'news.html'):
+                    card=re.search(r'<article [^>]*data-category="isolation"[^>]*>.*?</article>',pages[u].markup,re.S)
+                    require(card and all(value in card[0] for value in (r['title'],r['date'],r['url'],r['summary'],'56:56','28','8','/cover.jpg','/report.html')),f'Incomplete isolation card: {u}')
+                require('class="news-progress"' not in p.markup and 'id="isolation-video"' in p.markup,'Invalid isolation page')
+            elif r.get('micro_core_assessment')=='confirmed':
                 require('data-assessment="confirmed"' in p.markup and p.markup.count('data-milestone=')==5 and p.markup.count('data-milestone="done"')==3 and '<progress ' not in p.markup, 'Missing assessment')
                 if r['version']=='v1.24':
                     require(not p.players and 'class="model-update"' in p.markup and p.markup.count('<dt>')==4, f'Expected the four-part model update: {p.path}')
@@ -244,6 +253,9 @@ def main():
                             require(items.nth(0).get_attribute('href')==status[lang]['latest_development']['url'],'Latest R&D is not the default announcement')
                             page.locator('[data-announcement-next]').click()
                             require(items.nth(1).is_visible() and not items.nth(0).is_visible(),'Announcement next failed')
+                            page.locator('[data-announcement-next]').click()
+                            require(items.nth(2).is_visible() and not items.nth(1).is_visible(),'News announcement missing')
+                            page.locator('[data-announcement-prev]').click()
                             page.locator('[data-announcement-prev]').click()
                             require(items.nth(0).is_visible(),'Announcement previous failed')
                     if kind=='detail':

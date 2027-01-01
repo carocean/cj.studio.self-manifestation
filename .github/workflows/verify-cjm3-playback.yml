@@ -13,9 +13,8 @@ jobs:
     steps:
       - name: Check WebKit touch layout and event handling with a simulated player
         run: |
-          python3 -m venv /tmp/cjm3-touch
-          /tmp/cjm3-touch/bin/pip install --quiet playwright==1.55.0
-          /tmp/cjm3-touch/bin/python -u - <<'PY'
+          python3 -m pip install --quiet --target /tmp/cjm3-touch playwright==1.55.0
+          PYTHONPATH=/tmp/cjm3-touch python3 -u - <<'PY'
           from playwright.sync_api import sync_playwright
           # Isolate first-tap behaviour from the external media service.
           api = """window.calls = 0;

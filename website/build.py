@@ -927,7 +927,7 @@ def film_description(zh):
             'In this short film from On Self-Manifestation, S1 remembers the day she tapped on the glass first.')
 
 def cjm3_player(zh,version,alt):
-    video_id,duration={'v122':('sQ7EXibByeA','1:31'),'v123':('bfp1xF4BzHo','0:46')}[version]
+    video_id,duration={'v122':('sQ7EXibByeA','1:31'),'v123':('bfp1xF4BzHo','0:46'),'map':('Ox_bAwP0EVs','1:02')}[version]
     poster=absolute(f'images/website/cjm3-{version}-live.jpg')
     watch=f'https://www.youtube.com/watch?v={video_id}'
     label=html.escape(('播放视频 · ' if zh else 'Play video · ')+alt+' · '+duration+' · YouTube',quote=True)
@@ -1345,6 +1345,8 @@ def publish_topics(zh):
     lang_code='zh' if zh else 'en'
     v123=(ROOT/'website/news'/f'2026-12-28-cjm3-v123-{lang_code}.html').read_text(encoding='utf-8')
     articles.insert(0,v123.replace('@PLAYER@',cjm3_player(zh,'v123',T('CJM3 model v1.23 in free activity · CJM3 Observatory 0.11.1','CJM3 模型 v1.23 自由活动实拍 · CJM3 观测台 0.11.1'))))
+    field_map=(ROOT/'website/news'/f'2026-12-29-cjm3-neural-field-map-{lang_code}.html').read_text(encoding='utf-8')
+    articles.insert(0,field_map.replace('@PLAYER@',cjm3_player(zh,'map',T('CJM3 neural field map and first-person pulse navigation','CJM3 神经场地图与第一人称脉冲导航'))))
     news_urls={}
     for article in articles:
         article_id=re.search(r'\bid="([^"]+)"',article).group(1)
@@ -1585,6 +1587,15 @@ for dest in dict.fromkeys(portal_pages):
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"s1-hero.css")}?v=6"><script defer src="{relative(dest,"s1-hero.js")}?v=6"></script></head>',1)
     if 'class="cjm3-media"' in themed:
         themed=themed.replace('</head>',f'<link rel="stylesheet" href="{relative(dest,"cjm3-media.css")}?v=2"><script defer src="{relative(dest,"cjm3-media.js")}"></script></head>',1)
+    if dest.endswith('news/2026-12-29-cjm3-neural-field-map.html'):
+        themed=themed.replace('</head>',"""<style>
+#news-2026-12-29-cjm3-neural-field-map :is(figcaption,aside){font-size:15px;line-height:1.7;color:#475d63}
+#news-2026-12-29-cjm3-neural-field-map aside{border-top:1px solid #dae3e5;margin-top:2rem;padding-top:1rem}
+#news-2026-12-29-cjm3-neural-field-map table{display:table;width:100%;border-collapse:collapse;table-layout:fixed;margin:1.6rem 0;font-variant-numeric:tabular-nums;font-size:clamp(15px,1.6vw,17px);line-height:1.55}
+#news-2026-12-29-cjm3-neural-field-map :is(td,th){text-align:left;vertical-align:top;padding:.7em;border-bottom:1px solid #dce6e5;overflow-wrap:anywhere;white-space:normal}
+#news-2026-12-29-cjm3-neural-field-map th{width:41%;font-weight:600;color:#165454}
+#news-2026-12-29-cjm3-neural-field-map thead{background:#ebf3f3}
+</style></head>""",1)
     if dest.endswith('news/2026-12-28-cjm3-v123.html'):
         themed=themed.replace('</head>', '<style>'+CJM123_CSS+'</style></head>', 1)
     if 'class="news-progress"' in themed:
